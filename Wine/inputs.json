@@ -528,5 +528,15 @@
     "url": "https://distfiles.macports.org/libmpeg2/libmpeg2-0.5.1.tar.gz",
     "sha256": "dee22e893cb5fc2b2b6ebd60b88478ab8556cb3b93f9a0d7ce8f3b61851871d4",
     "bytes": 524776
+  },
+  "historical/sudo-1.7.8p1.tar.gz": {
+    "url": "https://www.sudo.ws/dist/OLD/sudo-1.7.8p1.tar.gz",
+    "sha256": "d39749666c4adb37c0db60eac8dafb6f31f83c2563ce63fddf1986452bdc8964",
+    "bytes": 1157350
+  },
+  "historical/squashfs-tools-6113361.tar.gz": {
+    "url": "https://codeload.github.com/plougher/squashfs-tools/tar.gz/6113361316d5ce5bfdc118d188e5617a1fcd747c",
+    "sha256": "57c1accbfb3717c2ca249ee24fec39ac9cf4e2129faaa7f75c9624c431a3ee9c",
+    "bytes": 230304
   }
 }
