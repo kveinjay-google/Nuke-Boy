@@ -1,0 +1,150 @@
+--- a/core/io/resource_uid.cpp
++++ b/core/io/resource_uid.cpp
+@@ -438,6 +438,7 @@
+ 	singleton = this;
+ }
+ ResourceUID::~ResourceUID() {
++    singleton = nullptr; // NUKE BOY may start another imported game in the same app process.
+ 	if (crypto != nullptr) {
+ 		memdelete((CryptoCore::RandomGenerator *)crypto);
+ 	}
+--- a/core/os/thread.h
++++ b/core/os/thread.h
+@@ -91,7 +91,11 @@
+ 		void (*term)() = nullptr;
+ 	};
+ 
+-#if defined(__cpp_lib_hardware_interference_size) && !defined(ANDROID_ENABLED) // This would be OK with NDK >= 26.
++// Match the official 4.7.2 arm64 export template ABI. Newer Apple clang
++// reports 256 here, while the shipped template used 64-byte SpinLock storage.
++#if defined(IOS_ENABLED) && !defined(IOS_SIMULATOR)
++    static constexpr size_t CACHE_LINE_BYTES = 64;
++#elif defined(__cpp_lib_hardware_interference_size) && !defined(ANDROID_ENABLED) // This would be OK with NDK >= 26.
+ 	GODOT_GCC_WARNING_PUSH_AND_IGNORE("-Winterference-size")
+ 	static constexpr size_t CACHE_LINE_BYTES = std::hardware_destructive_interference_size;
+ 	GODOT_GCC_WARNING_POP
+--- a/drivers/apple/thread_apple.h
++++ b/drivers/apple/thread_apple.h
+@@ -61,7 +61,11 @@
+ 		Settings() { priority = PRIORITY_NORMAL; }
+ 	};
+ 
+-#if defined(__cpp_lib_hardware_interference_size)
++// Match the official 4.7.2 arm64 export template ABI. Newer Apple clang
++// reports 256 here, while the shipped template used 64-byte SpinLock storage.
++#if defined(IOS_ENABLED) && !defined(IOS_SIMULATOR)
++    static constexpr size_t CACHE_LINE_BYTES = 64;
++#elif defined(__cpp_lib_hardware_interference_size)
+ 	GODOT_GCC_WARNING_PUSH_AND_IGNORE("-Winterference-size")
+ 	static constexpr size_t CACHE_LINE_BYTES = std::hardware_destructive_interference_size;
+ 	GODOT_GCC_WARNING_POP
+--- a/drivers/apple_embedded/godot_view_apple_embedded.mm
++++ b/drivers/apple_embedded/godot_view_apple_embedded.mm
+@@ -218,18 +218,7 @@
+ 		return;
+ 	}
+ 
+-	if (self.useCADisplayLink) {
+-		// Pause the CADisplayLink to avoid recursion
+-		[self.displayLink setPaused:YES];
+-
+-		// Process all input events
+-		while (CFRunLoopRunInMode(kCFRunLoopDefaultMode, 0.0, TRUE) == kCFRunLoopRunHandledSource) {
+-			// Continue.
+-		}
+-
+-		// We are good to go, resume the CADisplayLink
+-		[self.displayLink setPaused:NO];
+-	}
++	// NUKE BOY is hosted by SwiftUI: never reenter UIKit while a Godot frame owns engine state.
+ 
+ 	[self.renderingLayer startRenderDisplayLayer];
+ 
+@@ -434,9 +423,9 @@
+ 	// your user to move the screen in all directions and want consistent
+ 	// output
+ #if defined(VISIONOS_ENABLED)
+-	UIInterfaceOrientation interfaceOrientation = [UIApplication sharedApplication].delegate.window.windowScene.effectiveGeometry.interfaceOrientation;
++	UIInterfaceOrientation interfaceOrientation = self.window.windowScene.effectiveGeometry.interfaceOrientation;
+ #else
+-	UIInterfaceOrientation interfaceOrientation = [UIApplication sharedApplication].delegate.window.windowScene.interfaceOrientation;
++	UIInterfaceOrientation interfaceOrientation = self.window.windowScene.interfaceOrientation;
+ #endif
+ 
+ 	switch (interfaceOrientation) {
+--- a/drivers/apple_embedded/godot_view_renderer.mm
++++ b/drivers/apple_embedded/godot_view_renderer.mm
+@@ -33,6 +33,7 @@
+ #include "core/config/project_settings.h"
+ #include "core/os/keyboard.h"
+ #include "core/os/os.h"
++#import "drivers/apple_embedded/godot_view_apple_embedded.h"
+ #import "drivers/apple_embedded/display_server_apple_embedded.h"
+ #import "drivers/apple_embedded/os_apple_embedded.h"
+ #include "main/main.h"
+@@ -113,7 +114,10 @@
+ 		return;
+ 	}
+ 
+-	OS_AppleEmbedded::get_singleton()->iterate();
++	if (OS_AppleEmbedded::get_singleton()->iterate()) {
++        [(GDTView *)view stopRendering];
++        dispatch_async(dispatch_get_main_queue(), ^{[[NSNotificationCenter defaultCenter] postNotificationName:@"NukeGodotExited" object:nil];});
++    }
+ }
+ 
+ @end
+--- a/drivers/apple_embedded/os_apple_embedded.mm
++++ b/drivers/apple_embedded/os_apple_embedded.mm
+@@ -394,6 +394,7 @@
+ }
+ 
+ String OS_AppleEmbedded::get_user_data_dir(const String &p_user_dir) const {
++    if (const char *nuke_user_dir = getenv("NUKE_GODOT_USER_DIR")) return String::utf8(nuke_user_dir);
+ 	static String ret;
+ 	if (ret.is_empty()) {
+ 		NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+@@ -683,6 +684,13 @@
+ }
+ 
+ String OS_AppleEmbedded::get_system_font_path(const String &p_font_name, int p_weight, int p_stretch, bool p_italic) const {
++	// NUKE BOY: imported Windows projects request CJK fonts whose iOS system
++	// collection files may not be readable by FreeType. Use our licensed font.
++	if (p_font_name.contains("Microsoft") || p_font_name.contains("PingFang") || p_font_name.contains("Noto Sans CJK")) {
++		NSURL *font = [[NSBundle mainBundle] URLForResource:@"NotoSansCJKtc-Regular" withExtension:@"otf" subdirectory:@"Web/NativeFonts"];
++		if (font) return String::utf8(font.path.UTF8String);
++	}
++
+ 	String ret;
+ 	String font_name = _get_default_fontname(p_font_name);
+ 
+@@ -886,3 +894,9 @@
+ 	return ret;
+ }
+ #endif // APPLE_EMBEDDED_ENABLED
++
++extern "C" void nuke_godot_set_focus(bool focused) {
++    if (!OS_AppleEmbedded::get_singleton()) return;
++    if(focused) OS_AppleEmbedded::get_singleton()->on_focus_in();
++    else OS_AppleEmbedded::get_singleton()->on_focus_out();
++}
+--- a/scene/main/scene_tree.cpp
++++ b/scene/main/scene_tree.cpp
+@@ -883,7 +883,17 @@
+ 	tweens.clear();
+ }
+ 
++// Embedded hosts end the game session without terminating the reusable loop.
++#if defined(APPLE_EMBEDDED_ENABLED)
++extern "C" void nuke_godot_request_exit() __attribute__((weak_import));
++#endif
+ void SceneTree::quit(int p_exit_code) {
++#if defined(APPLE_EMBEDDED_ENABLED)
++    if (OS::get_singleton()->get_environment("NUKE_GODOT_HOST") == "1" && nuke_godot_request_exit) {
++        nuke_godot_request_exit();
++        return;
++    }
++#endif
+ 	_THREAD_SAFE_METHOD_
+ 
+ 	OS::get_singleton()->set_exit_code(p_exit_code);

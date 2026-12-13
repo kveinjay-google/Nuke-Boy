@@ -34,3 +34,5 @@ Use San9WmaDecoder with FFmpeg 6.1.2 and Emscripten. The independent i386 FFmpeg
 ## Remaining build inputs
 
 Supply compatible Godot 4.7.2 iOS and MoltenVK static XCFrameworks under GodotNative/Templates. Additional Web runtime files, overlays, media and original interface assets are not included. Configure your own signing team and identifier for local development. No binary release is provided here.
+
+[Signed device validation and supplementary input manifest](Validation71/README.md)
