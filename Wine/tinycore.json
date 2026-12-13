@@ -1,0 +1,1462 @@
+{
+  "scope": "ELF outside opt and home. Exact indexed path is a lead only, not proof of package identity or source completeness.",
+  "index": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/provides.db.gz",
+  "sha256": "56048a391f71c811c2a0abd4be848b0de4af3b8195f02bcf4e11ea94dd59f4b2",
+  "files": {
+    "bin/busybox": [],
+    "bin/busybox.suid": [],
+    "lib/ld-linux.so.2": [],
+    "lib/libanl.so.1": [],
+    "lib/libblkid.so.1.1.0": [],
+    "lib/libc.so.6": [],
+    "lib/libcom_err.so.2.1": [],
+    "lib/libcrypt.so.1": [],
+    "lib/libdl.so.2": [],
+    "lib/libe2p.so.2.3": [],
+    "lib/libEGL.so.1": [],
+    "lib/libext2fs.so.2.4": [],
+    "lib/libGL.so.1": [],
+    "lib/libGLESv2.so.2": [],
+    "lib/libm.so.6": [],
+    "lib/libnsl.so.1": [],
+    "lib/libnss_dns.so.2": [],
+    "lib/libnss_files.so.2": [],
+    "lib/libpthread.so.0": [],
+    "lib/libresolv.so.2": [],
+    "lib/librt.so.1": [],
+    "lib/libutil.so.1": [],
+    "lib/libuuid.so.1.3.0": [],
+    "lib/udev/pcmcia-check-broken-cis": [],
+    "lib/udev/pcmcia-socket-startup": [],
+    "sbin/blkid": [],
+    "sbin/e2fsck": [],
+    "sbin/ldconfig": [],
+    "sbin/loadcpufreq": [],
+    "sbin/mke2fs": [],
+    "sbin/pccardctl": [],
+    "sbin/tune2fs": [],
+    "sbin/udevadm": [],
+    "sbin/udevd": [],
+    "usr/bin/autoscan-devices": [],
+    "usr/bin/bcrypt": [],
+    "usr/bin/locale": [],
+    "usr/bin/rotdash": [],
+    "usr/bin/sudo": [],
+    "usr/bin/uuidgen": [],
+    "usr/bin/zsync": [],
+    "usr/lib/gconv/ANSI_X3.110.so": [],
+    "usr/lib/gconv/ISO8859-1.so": [],
+    "usr/lib/gconv/ISO8859-15.so": [],
+    "usr/lib/gconv/ISO8859-2.so": [],
+    "usr/lib/gconv/UNICODE.so": [],
+    "usr/lib/libgcc_s.so.1": [],
+    "usr/lib/libstdc++.so.6.0.32": [],
+    "usr/lib/libsysfs.so.2.0.1": [],
+    "usr/lib/libz.so.1.3": [],
+    "usr/lib/sudo_noexec.so": [],
+    "usr/local/bin/asn1Coding": [
+      "libtasn1.tcz"
+    ],
+    "usr/local/bin/asn1Decoding": [
+      "libtasn1.tcz"
+    ],
+    "usr/local/bin/asn1Parser": [
+      "libtasn1.tcz"
+    ],
+    "usr/local/bin/attr": [
+      "attr.tcz"
+    ],
+    "usr/local/bin/cabextract": [
+      "cabextract.tcz"
+    ],
+    "usr/local/bin/certtool": [
+      "gnutls3.6.tcz",
+      "gnutls38.tcz"
+    ],
+    "usr/local/bin/chacl": [
+      "acl.tcz"
+    ],
+    "usr/local/bin/fc-cache": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-cat": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-conflist": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-list": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-match": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-pattern": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-query": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-scan": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-validate": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/gapplication": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gdbus": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/getfacl": [
+      "acl.tcz"
+    ],
+    "usr/local/bin/getfattr": [
+      "attr.tcz"
+    ],
+    "usr/local/bin/gio": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gio-querymodules": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/glib-compile-resources": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/glib-compile-schemas": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gnutls-cli": [
+      "gnutls3.6.tcz",
+      "gnutls38.tcz"
+    ],
+    "usr/local/bin/gnutls-cli-debug": [
+      "gnutls3.6.tcz",
+      "gnutls38.tcz"
+    ],
+    "usr/local/bin/gnutls-serv": [
+      "gnutls3.6.tcz",
+      "gnutls38.tcz"
+    ],
+    "usr/local/bin/gobject-query": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gresource": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gsettings": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gst-device-monitor-1.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/bin/gst-discoverer-1.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/bin/gst-inspect-1.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/bin/gst-launch-1.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/bin/gst-play-1.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/bin/gst-stats-1.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/bin/gst-typefind-1.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/bin/gtester": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/idn2": [
+      "libidn2.tcz"
+    ],
+    "usr/local/bin/jpgicc": [
+      "lcms2.tcz"
+    ],
+    "usr/local/bin/linkicc": [
+      "lcms2.tcz"
+    ],
+    "usr/local/bin/mksquashfs": [
+      "squashfs-tools.tcz"
+    ],
+    "usr/local/bin/mpg123": [
+      "mpg123.tcz"
+    ],
+    "usr/local/bin/mpg123-id3dump": [
+      "mpg123.tcz"
+    ],
+    "usr/local/bin/mpg123-strip": [
+      "mpg123.tcz"
+    ],
+    "usr/local/bin/nettle-hash": [
+      "nettle39.tcz",
+      "nettle3.tcz",
+      "nettle.tcz"
+    ],
+    "usr/local/bin/nettle-lfib-stream": [
+      "nettle39.tcz",
+      "nettle3.tcz",
+      "nettle.tcz"
+    ],
+    "usr/local/bin/nettle-pbkdf2": [
+      "nettle39.tcz",
+      "nettle3.tcz"
+    ],
+    "usr/local/bin/ocsptool": [
+      "gnutls3.6.tcz",
+      "gnutls38.tcz"
+    ],
+    "usr/local/bin/out123": [
+      "mpg123.tcz"
+    ],
+    "usr/local/bin/p11-kit": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/bin/p11tool": [
+      "gnutls3.6.tcz",
+      "gnutls38.tcz"
+    ],
+    "usr/local/bin/pkcs1-conv": [
+      "nettle39.tcz",
+      "nettle3.tcz",
+      "nettle.tcz"
+    ],
+    "usr/local/bin/psicc": [
+      "lcms2.tcz"
+    ],
+    "usr/local/bin/psktool": [
+      "gnutls3.6.tcz",
+      "gnutls38.tcz"
+    ],
+    "usr/local/bin/setfacl": [
+      "acl.tcz"
+    ],
+    "usr/local/bin/setfattr": [
+      "attr.tcz"
+    ],
+    "usr/local/bin/sexp-conv": [
+      "nettle39.tcz",
+      "nettle3.tcz",
+      "nettle.tcz"
+    ],
+    "usr/local/bin/srptool": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/bin/tificc": [
+      "lcms2.tcz"
+    ],
+    "usr/local/bin/transicc": [
+      "lcms2.tcz"
+    ],
+    "usr/local/bin/trust": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/bin/unsquashfs": [
+      "squashfs-tools.tcz"
+    ],
+    "usr/local/bin/xmlwf": [
+      "expat2.tcz"
+    ],
+    "usr/local/bin/xsltproc": [
+      "libxslt.tcz"
+    ],
+    "usr/local/lib/alsa-topology/libalsatplg_module_nhlt.so": [
+      "libasound.tcz"
+    ],
+    "usr/local/lib/glib-2.0/gio-launch-desktop": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/gst-plugin-scanner": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/gst-ptp-helper": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstadder.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstalsa.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstapp.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstaudioconvert.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstaudiomixer.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstaudiorate.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstaudioresample.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstaudiotestsrc.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstcdparanoia.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstcompositor.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstcoreelements.so": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstcoretracers.so": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstencoding.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstgio.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstogg.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstopengl.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstopus.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstoverlaycomposition.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstpango.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstpbtypes.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstplayback.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstrawparse.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstsubparse.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgsttcp.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgsttheora.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgsttypefindfunctions.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvideoconvert.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvideorate.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvideoscale.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvideotestsrc.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvolume.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvorbis.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstximagesink.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstxvimagesink.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libacl.so.1.1.2253": [
+      "acl.tcz"
+    ],
+    "usr/local/lib/libatomic.so.1.2.0": [
+      "gcc_libs.tcz"
+    ],
+    "usr/local/lib/libatopology.so.2.0.0": [
+      "libasound.tcz"
+    ],
+    "usr/local/lib/libattr.so.1.1.2448": [
+      "attr.tcz"
+    ],
+    "usr/local/lib/libcap.so.2.25": [
+      "libcap.tcz"
+    ],
+    "usr/local/lib/libcc1.so.0.0.0": [
+      "gcc_libs.tcz"
+    ],
+    "usr/local/lib/libexpat.so.1.8.10": [
+      "expat2.tcz"
+    ],
+    "usr/local/lib/libexslt.so.0.8.20": [
+      "libxslt.tcz"
+    ],
+    "usr/local/lib/libffi.so.7.1.0": [
+      "libffi.tcz"
+    ],
+    "usr/local/lib/libfontconfig.so.1.12.0": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/lib/libformw.so.6.4": [
+      "ncursesw.tcz"
+    ],
+    "usr/local/lib/libfreetype.so.6.18.1": [
+      "freetype.tcz"
+    ],
+    "usr/local/lib/libgio-2.0.so.0.7800.4": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/libglib-2.0.so.0.7800.4": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/libGLU.so.1.3.1": [
+      "glu.tcz"
+    ],
+    "usr/local/lib/libgmodule-2.0.so.0.7800.4": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/libgmp.so.10.5.0": [
+      "gmp.tcz"
+    ],
+    "usr/local/lib/libgmpxx.so.4.7.0": [
+      "gmp.tcz"
+    ],
+    "usr/local/lib/libgnutls.so.30.26.2": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/lib/libgnutlsxx.so.28.1.0": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/lib/libgobject-2.0.so.0.7800.4": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/libgstallocators-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstapp-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstaudio-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstbase-1.0.so.0.1602.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/libgstcheck-1.0.so.0.1602.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/libgstcontroller-1.0.so.0.1602.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/libgstfft-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstgl-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstnet-1.0.so.0.1602.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/libgstpbutils-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstreamer-1.0.so.0.1602.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/libgstriff-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstrtp-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstrtsp-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstsdp-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgsttag-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstvideo-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgthread-2.0.so.0.7800.4": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/libgudev-1.0.so.0.1.0": [
+      "udev-lib.tcz"
+    ],
+    "usr/local/lib/libhogweed.so.4.5": [
+      "nettle3.tcz"
+    ],
+    "usr/local/lib/libidn2.so.0.3.3": [
+      "libidn2.tcz"
+    ],
+    "usr/local/lib/libjpeg.so.62.4.0": [
+      "libjpeg-turbo.tcz"
+    ],
+    "usr/local/lib/liblcms2.so.2.0.8": [
+      "lcms2.tcz"
+    ],
+    "usr/local/lib/libltdl.so.7.3.2": [
+      "libltdl.tcz"
+    ],
+    "usr/local/lib/liblzma.so.5.2.5": [],
+    "usr/local/lib/liblzma.so.5.4.5": [
+      "liblzma.tcz"
+    ],
+    "usr/local/lib/liblzo2.so.2.0.0": [
+      "lzo.tcz"
+    ],
+    "usr/local/lib/libmenuw.so.6.4": [
+      "ncursesw.tcz"
+    ],
+    "usr/local/lib/libmpg123.so.0.47.0": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/libncurses++w.so.6.4": [
+      "ncursesw.tcz"
+    ],
+    "usr/local/lib/libncursesw.so.6.4": [
+      "ncursesw.tcz"
+    ],
+    "usr/local/lib/libnettle.so.6.5": [
+      "nettle3.tcz"
+    ],
+    "usr/local/lib/libogg.so.0.8.2": [
+      "libogg.tcz"
+    ],
+    "usr/local/lib/libopus.so.0.10.1": [
+      "libopus.tcz"
+    ],
+    "usr/local/lib/libout123.so.0.4.7": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/libp11-kit.so.0.3.0": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/lib/libpanelw.so.6.4": [
+      "ncursesw.tcz"
+    ],
+    "usr/local/lib/libpng16.so.16.40.0": [
+      "libpng.tcz"
+    ],
+    "usr/local/lib/libpopt.so.0.0.0": [
+      "popt.tcz"
+    ],
+    "usr/local/lib/libssp.so.0.0.0": [
+      "gcc_libs.tcz"
+    ],
+    "usr/local/lib/libsyn123.so.0.1.5": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/libtasn1.so.6.5.5": [
+      "libtasn1.tcz"
+    ],
+    "usr/local/lib/libtheora.so.0.3.10": [
+      "libtheora.tcz"
+    ],
+    "usr/local/lib/libtheoradec.so.1.1.4": [
+      "libtheora.tcz"
+    ],
+    "usr/local/lib/libtheoraenc.so.1.1.2": [
+      "libtheora.tcz"
+    ],
+    "usr/local/lib/libtiff.so.5.7.0": [
+      "libtiff.tcz"
+    ],
+    "usr/local/lib/libtiffxx.so.5.7.0": [
+      "libtiff.tcz"
+    ],
+    "usr/local/lib/libturbojpeg.so.0.3.0": [
+      "libjpeg-turbo.tcz"
+    ],
+    "usr/local/lib/libudev.so.0.13.0": [
+      "udev-lib.tcz"
+    ],
+    "usr/local/lib/libunistring.so.0.1.2": [
+      "libunistring.tcz"
+    ],
+    "usr/local/lib/libvorbis.so.0.4.7": [
+      "libvorbis.tcz"
+    ],
+    "usr/local/lib/libvorbisenc.so.2.0.10": [
+      "libvorbis.tcz"
+    ],
+    "usr/local/lib/libvorbisfile.so.3.3.6": [
+      "libvorbis.tcz"
+    ],
+    "usr/local/lib/libX11.so.6.4.0": [
+      "libX11.tcz"
+    ],
+    "usr/local/lib/libXcursor.so.1.0.2": [
+      "libXcursor.tcz"
+    ],
+    "usr/local/lib/libXext.so.6.4.0": [
+      "libXext.tcz"
+    ],
+    "usr/local/lib/libXi.so.6.1.0": [
+      "libXi.tcz"
+    ],
+    "usr/local/lib/libXinerama.so.1.0.0": [
+      "libXinerama.tcz"
+    ],
+    "usr/local/lib/libxml2.so.2.9.10": [
+      "libxml2.tcz"
+    ],
+    "usr/local/lib/libXrandr.so.2.2.0": [
+      "libXrandr.tcz"
+    ],
+    "usr/local/lib/libXrender.so.1.3.0": [
+      "libXrender.tcz"
+    ],
+    "usr/local/lib/libxslt.so.1.1.32": [
+      "libxslt.tcz"
+    ],
+    "usr/local/lib/libzstd.so.1.5.0": [],
+    "usr/local/lib/libzstd.so.1.5.5": [
+      "libzstd.tcz"
+    ],
+    "usr/local/lib/mpg123/output_alsa.so": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/mpg123/output_dummy.so": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/mpg123/output_pulse.so": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/mpg123/output_sdl.so": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/p11-kit/p11-kit-remote": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/lib/p11-kit/p11-kit-server": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/lib/pkcs11/p11-kit-client.so": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/lib/pkcs11/p11-kit-trust.so": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/sbin/capsh": [
+      "libcap.tcz"
+    ],
+    "usr/local/sbin/getcap": [
+      "libcap.tcz"
+    ],
+    "usr/local/sbin/getpcaps": [
+      "libcap.tcz"
+    ],
+    "usr/local/sbin/setcap": [
+      "libcap.tcz"
+    ],
+    "usr/sbin/mklost+found": [],
+    "usr/sbin/visudo": [],
+    "usr/local/lib/gstreamer-1.0/libgstasf.so": [
+      "gst-plugins-ugly.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstdeinterlace.so": [
+      "gst-plugins-good.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstlibav.so": [
+      "gst-libav.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvideofilter.so": [
+      "gst-plugins-good.tcz"
+    ],
+    "usr/local/lib/libavcodec.so.58.134.100": [],
+    "usr/local/lib/libavfilter.so.7.110.100": [],
+    "usr/local/lib/libavformat.so.58.76.100": [],
+    "usr/local/lib/libavutil.so.56.70.100": [],
+    "usr/local/lib/libpcre2-8.so.0.11.2": [
+      "pcre21042.tcz"
+    ],
+    "usr/local/lib/libswresample.so.3.9.100": [],
+    "usr/local/lib/libswscale.so.5.9.100": [],
+    "usr/local/lib/libXxf86vm.so.1": [
+      "libXxf86vm.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstwavparse.so": [
+      "gst-plugins-good.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstavi.so": [
+      "gst-plugins-good.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstaudioparsers.so": [
+      "gst-plugins-good.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstmpeg2dec.so": [],
+    "usr/local/lib/gstreamer-1.0/libgstmpegpsdemux.so": [
+      "gst-plugins-bad.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstmpg123.so": [],
+    "usr/local/lib/gstreamer-1.0/libgstvideoparsersbad.so": [
+      "gst-plugins-bad.tcz"
+    ],
+    "usr/local/lib/libgstcodecparsers-1.0.so.0.1602.0": [
+      "gst-plugins-bad.tcz"
+    ],
+    "usr/local/lib/libmpeg2.so.0.1.0": [
+      "libmpeg2.tcz"
+    ]
+  },
+  "core": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/distribution_files/core.gz",
+  "coreSha256": "a7272abcb624df6033ed09edbc465f8617f00343d75f046717eeec2df4db178a",
+  "exactCoreMatches": {
+    "usr/sbin/mklost+found": "6f87904a96362e6339081c485481eec0d36c010ed23bde05f9763757b7b253eb",
+    "usr/sbin/visudo": "051ca137e958182c2778937b18a41cb9c576a7c719d955e107fbbba396d738f2",
+    "usr/lib/sudo_noexec.so": "c454c14607b2acb7a4597d7e4f22078b200e14236c01f56cb37010ba6cbcd353",
+    "usr/lib/libsysfs.so.2.0.1": "fbeeaa61312f7f01647f2ac5faa7675a41b73dfa2f50838a4c09b9b6cffbf180",
+    "usr/lib/gconv/ISO8859-15.so": "6a99bacf897484e37d285662b11ce77595ec9b14d2839eebd4fc5e3be62e683f",
+    "usr/lib/gconv/ISO8859-2.so": "90dda1f0648f2eb4515adc77bb0720b8bbdabd4cd58cccfef387c01bacb9186e",
+    "usr/lib/gconv/UNICODE.so": "a2fe4acc8f610e8829d7512b03b597791e7e2338a2876799c864c08cf61e2ff1",
+    "usr/lib/gconv/ANSI_X3.110.so": "6d4a9f0ae5c731ef8f021d58451ad6bafc55693ee4334644ced936b92ead1430",
+    "usr/lib/gconv/ISO8859-1.so": "f3746d02c88347c737e741d29826f930301811980c13469856557412a0699fd2",
+    "usr/lib/libz.so.1.3": "437bb47e09f20ba3b790f77e029af0ce1eeeefb4eb7122a29916b2284563cea8",
+    "usr/lib/libgcc_s.so.1": "52594c765d301d0ba6b84bd04ecb1152717714461472c42c4374c0cb06bccfb3",
+    "usr/lib/libstdc++.so.6.0.32": "b6d96711ac4cc35e4feaaf4793aef08deb250dd9abfb03e417ba991392486fe3",
+    "usr/bin/zsync": "c487858b702eb34bf175776d65ad0debe6221d6b51b23c7081172d406486bd05",
+    "usr/bin/bcrypt": "8af6c2f361309b684a9be8ab05d7217058f4fbd6df289ea0480b15860e46d0ac",
+    "usr/bin/uuidgen": "1c3c109ecc7d1363df3f1f380144bfc56ec52701a533aa90bd9f9fa19f776261",
+    "usr/bin/locale": "d8d05fbc59fc20dfa067c735e578f677941218f1dbe7fb7fd4faf5d648ad34cf",
+    "usr/bin/autoscan-devices": "5148d0706ed0f5bc96b7b19ed79ba99bd34c53db7c025802c1e5d3e1234d8828",
+    "usr/bin/sudo": "b7e8a51e81ac975e326eeee8f268c54fe8b53d717d63e23dbf7c8c3b2c43dfcd",
+    "usr/bin/rotdash": "86d536db03864a88a71de8e1244df734e95263006ade0ec57495a9deb9bd586c",
+    "sbin/tune2fs": "dc682435b5b8b4a011e946687c8e11cd566e696c1f7d9833cc6fbf183661103e",
+    "sbin/mke2fs": "aec1f7146fc69452dd598443f5726057268f033a807cd41da5a374454624db89",
+    "sbin/udevadm": "aca7b0bb3ef0b2c17ccf34e2d6f4099c3c32350f31a602924fa55812eb023e09",
+    "sbin/udevd": "f58bbaff5f18dd68d9b421f7a250a95cee2f1317e369e59d069807030f77148f",
+    "sbin/blkid": "58b39b1d671d3913702d062ef996c1f0d2894c3f7f1d91c1c68d4b6077db0bcb",
+    "sbin/e2fsck": "71963cb3923d110ca438430caf3861af22b321871348326880aea34548bb228a",
+    "sbin/pccardctl": "0ad811acaabada25a4a4408eb41e0942beb6566da5391e01c321707a46db0f35",
+    "sbin/loadcpufreq": "a32aa3cd9b88857402daf0a533440b5597c99d2ef3723ef3b3982a361072b306",
+    "sbin/ldconfig": "6c48aec94935ff5ab78bf7e77903ef74f56552ce555f7ffafa780c7ea2755192",
+    "lib/libnss_files.so.2": "0f6d4b0f863cd270138607b69b841ca9c99d514b1c60ca09c143621f586265b5",
+    "lib/udev/pcmcia-check-broken-cis": "75d5835bcf255ee37c3fbf06e9fbe0576cd2a1e4545a0772aee4b6026b545551",
+    "lib/udev/pcmcia-socket-startup": "5368d3d3a93a5d710692b0cb97d6d24803a778d5cbb4b6569849b236af2cf2f0",
+    "lib/libext2fs.so.2.4": "fe250f74db6d46a4c450c8962093639581eaf2adb0e1c02de8ee8846870af068",
+    "lib/libe2p.so.2.3": "549e4a59fcad46929bad7d04737c6853e0cade5df1b433b92ebcd5e564cd170b",
+    "lib/libcrypt.so.1": "0b7025edad38948597667f02e5d1b6c338a0c6ba24befe1c5725667235e75d33",
+    "lib/libc.so.6": "141319771edb3c2ffbd91d7617dc133bc70eafa3bf718defa60d11ba5a729d7d",
+    "lib/libresolv.so.2": "2ffa60de273638148f27391d543ea671b3cf7d39d2c03c8264de193cf7dd10f6",
+    "lib/libutil.so.1": "e24d51b6725fd63a9d6f4b2fa4d7ffb09a5bdd84bb4b6b8bfe086b4a42d7b2f8",
+    "lib/ld-linux.so.2": "abb5be8939efb0524506261ca3614053ea4d8907a8989e84a90b592db573d928",
+    "lib/libblkid.so.1.1.0": "5311251146fab7668ec7767589c6b211af49cc9c073d56bd1083cafdc4265e09",
+    "lib/libpthread.so.0": "f37155b3e8cc02788158ef9efd1209f430910af2679a8609e24376b0f066ed90",
+    "lib/librt.so.1": "6bfb63268656690f84f477bc92cecbdcb78e2e201e231b3ec95c0aa27d20180f",
+    "lib/libnss_dns.so.2": "2e6d9350591048e8162b4c2a598755a8bfb3f19181fd51663ed9bbbcb8867972",
+    "lib/libanl.so.1": "34d46e35c3846eba5ad05a869554ac5716cdc58f9c0be5da777ee344209ca10e",
+    "lib/libuuid.so.1.3.0": "1e0c295730e8120656597143556eba8d5e5fc5d34eb1fbf9f23889b27f4141b5",
+    "lib/libdl.so.2": "e62cfa7f59f695b4e2e92d39599ae1eb09f1505f5ade53e78bca1cbc2aed08de",
+    "lib/libcom_err.so.2.1": "0048ae9562b11530c0fd9c78619433bb8fb2fac40965be1efaf4970b038e4bf7",
+    "lib/libnsl.so.1": "804b312dd66c109415b32a30dd0d3d1bc434d00a10b20b0931509f4d66615146",
+    "lib/libm.so.6": "2df42736ad831bd3bd559debabe15a4ad227cedea5a44e172b6df43777385ab0",
+    "bin/busybox.suid": "692e013984ca7040cffd2347a3f7fc3a15c3ca841b1d24bf5585c8b770c14acf",
+    "bin/busybox": "082512d149f75106967e89208955d9a2913678f27d7dd962a8f9e0ddfb4626f9"
+  },
+  "extensionMatches": {
+    "usr/local/bin/chacl": [
+      "acl.tcz"
+    ],
+    "usr/local/bin/getfacl": [
+      "acl.tcz"
+    ],
+    "usr/local/bin/setfacl": [
+      "acl.tcz"
+    ],
+    "usr/local/lib/libacl.so.1.1.2253": [
+      "acl.tcz"
+    ],
+    "usr/local/bin/attr": [
+      "attr.tcz"
+    ],
+    "usr/local/bin/getfattr": [
+      "attr.tcz"
+    ],
+    "usr/local/bin/setfattr": [
+      "attr.tcz"
+    ],
+    "usr/local/lib/libattr.so.1.1.2448": [
+      "attr.tcz"
+    ],
+    "usr/local/bin/cabextract": [
+      "cabextract.tcz"
+    ],
+    "usr/local/bin/xmlwf": [
+      "expat2.tcz"
+    ],
+    "usr/local/lib/libexpat.so.1.8.10": [
+      "expat2.tcz"
+    ],
+    "usr/local/bin/fc-cache": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-cat": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-conflist": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-list": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-match": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-pattern": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-query": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-scan": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/bin/fc-validate": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/lib/libfontconfig.so.1.12.0": [
+      "fontconfig.tcz"
+    ],
+    "usr/local/lib/libfreetype.so.6.18.1": [
+      "freetype.tcz"
+    ],
+    "usr/local/lib/libatomic.so.1.2.0": [
+      "gcc_libs.tcz"
+    ],
+    "usr/local/lib/libcc1.so.0.0.0": [
+      "gcc_libs.tcz"
+    ],
+    "usr/local/lib/libssp.so.0.0.0": [
+      "gcc_libs.tcz"
+    ],
+    "usr/local/bin/gapplication": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gdbus": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gio": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gio-querymodules": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/glib-compile-resources": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/glib-compile-schemas": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gobject-query": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gresource": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gsettings": [
+      "glib2.tcz"
+    ],
+    "usr/local/bin/gtester": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/glib-2.0/gio-launch-desktop": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/libgio-2.0.so.0.7800.4": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/libglib-2.0.so.0.7800.4": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/libgmodule-2.0.so.0.7800.4": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/libgobject-2.0.so.0.7800.4": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/libgthread-2.0.so.0.7800.4": [
+      "glib2.tcz"
+    ],
+    "usr/local/lib/libGLU.so.1.3.1": [
+      "glu.tcz"
+    ],
+    "usr/local/lib/libgmp.so.10.5.0": [
+      "gmp.tcz"
+    ],
+    "usr/local/lib/libgmpxx.so.4.7.0": [
+      "gmp.tcz"
+    ],
+    "usr/local/bin/certtool": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/bin/gnutls-cli": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/bin/gnutls-cli-debug": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/bin/gnutls-serv": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/bin/ocsptool": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/bin/p11tool": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/bin/psktool": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/bin/srptool": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/lib/libgnutls.so.30.26.2": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/lib/libgnutlsxx.so.28.1.0": [
+      "gnutls3.6.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstlibav.so": [
+      "gst-libav.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstmpegpsdemux.so": [
+      "gst-plugins-bad.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvideoparsersbad.so": [
+      "gst-plugins-bad.tcz"
+    ],
+    "usr/local/lib/libgstcodecparsers-1.0.so.0.1602.0": [
+      "gst-plugins-bad.tcz"
+    ],
+    "usr/local/bin/gst-device-monitor-1.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/bin/gst-discoverer-1.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/bin/gst-play-1.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstadder.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstalsa.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstapp.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstaudioconvert.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstaudiomixer.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstaudiorate.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstaudioresample.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstaudiotestsrc.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstcdparanoia.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstcompositor.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstencoding.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstgio.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstogg.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstopengl.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstopus.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstoverlaycomposition.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstpango.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstpbtypes.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstplayback.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstrawparse.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstsubparse.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgsttcp.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgsttheora.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgsttypefindfunctions.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvideoconvert.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvideorate.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvideoscale.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvideotestsrc.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvolume.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvorbis.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstximagesink.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstxvimagesink.so": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstallocators-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstapp-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstaudio-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstfft-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstgl-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstpbutils-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstriff-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstrtp-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstrtsp-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstsdp-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgsttag-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/libgstvideo-1.0.so.0.1602.0": [
+      "gst-plugins-base.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstaudioparsers.so": [
+      "gst-plugins-good.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstavi.so": [
+      "gst-plugins-good.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstdeinterlace.so": [
+      "gst-plugins-good.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstvideofilter.so": [
+      "gst-plugins-good.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstwavparse.so": [
+      "gst-plugins-good.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstasf.so": [
+      "gst-plugins-ugly.tcz"
+    ],
+    "usr/local/bin/gst-inspect-1.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/bin/gst-launch-1.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/bin/gst-stats-1.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/bin/gst-typefind-1.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/gst-plugin-scanner": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/gst-ptp-helper": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstcoreelements.so": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/gstreamer-1.0/libgstcoretracers.so": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/libgstbase-1.0.so.0.1602.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/libgstcheck-1.0.so.0.1602.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/libgstcontroller-1.0.so.0.1602.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/libgstnet-1.0.so.0.1602.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/lib/libgstreamer-1.0.so.0.1602.0": [
+      "gstreamer.tcz"
+    ],
+    "usr/local/bin/jpgicc": [
+      "lcms2.tcz"
+    ],
+    "usr/local/bin/linkicc": [
+      "lcms2.tcz"
+    ],
+    "usr/local/bin/psicc": [
+      "lcms2.tcz"
+    ],
+    "usr/local/bin/tificc": [
+      "lcms2.tcz"
+    ],
+    "usr/local/bin/transicc": [
+      "lcms2.tcz"
+    ],
+    "usr/local/lib/liblcms2.so.2.0.8": [
+      "lcms2.tcz"
+    ],
+    "usr/local/lib/alsa-topology/libalsatplg_module_nhlt.so": [
+      "libasound.tcz"
+    ],
+    "usr/local/lib/libatopology.so.2.0.0": [
+      "libasound.tcz"
+    ],
+    "usr/local/lib/libcap.so.2.25": [
+      "libcap.tcz"
+    ],
+    "usr/local/sbin/capsh": [
+      "libcap.tcz"
+    ],
+    "usr/local/sbin/getcap": [
+      "libcap.tcz"
+    ],
+    "usr/local/sbin/getpcaps": [
+      "libcap.tcz"
+    ],
+    "usr/local/sbin/setcap": [
+      "libcap.tcz"
+    ],
+    "usr/local/lib/libffi.so.7.1.0": [
+      "libffi.tcz"
+    ],
+    "usr/local/bin/idn2": [
+      "libidn2.tcz"
+    ],
+    "usr/local/lib/libidn2.so.0.3.3": [
+      "libidn2.tcz"
+    ],
+    "usr/local/lib/libjpeg.so.62.4.0": [
+      "libjpeg-turbo.tcz"
+    ],
+    "usr/local/lib/libturbojpeg.so.0.3.0": [
+      "libjpeg-turbo.tcz"
+    ],
+    "usr/local/lib/libltdl.so.7.3.2": [
+      "libltdl.tcz"
+    ],
+    "usr/local/lib/liblzma.so.5.4.5": [
+      "liblzma.tcz"
+    ],
+    "usr/local/lib/libmpeg2.so.0.1.0": [
+      "libmpeg2.tcz"
+    ],
+    "usr/local/lib/libogg.so.0.8.2": [
+      "libogg.tcz"
+    ],
+    "usr/local/lib/libopus.so.0.10.1": [
+      "libopus.tcz"
+    ],
+    "usr/local/lib/libpng16.so.16.40.0": [
+      "libpng.tcz"
+    ],
+    "usr/local/bin/asn1Coding": [
+      "libtasn1.tcz"
+    ],
+    "usr/local/bin/asn1Decoding": [
+      "libtasn1.tcz"
+    ],
+    "usr/local/bin/asn1Parser": [
+      "libtasn1.tcz"
+    ],
+    "usr/local/lib/libtasn1.so.6.5.5": [
+      "libtasn1.tcz"
+    ],
+    "usr/local/lib/libtheora.so.0.3.10": [
+      "libtheora.tcz"
+    ],
+    "usr/local/lib/libtheoradec.so.1.1.4": [
+      "libtheora.tcz"
+    ],
+    "usr/local/lib/libtheoraenc.so.1.1.2": [
+      "libtheora.tcz"
+    ],
+    "usr/local/lib/libtiff.so.5.7.0": [
+      "libtiff.tcz"
+    ],
+    "usr/local/lib/libtiffxx.so.5.7.0": [
+      "libtiff.tcz"
+    ],
+    "usr/local/lib/libunistring.so.0.1.2": [
+      "libunistring.tcz"
+    ],
+    "usr/local/lib/libvorbis.so.0.4.7": [
+      "libvorbis.tcz"
+    ],
+    "usr/local/lib/libvorbisenc.so.2.0.10": [
+      "libvorbis.tcz"
+    ],
+    "usr/local/lib/libvorbisfile.so.3.3.6": [
+      "libvorbis.tcz"
+    ],
+    "usr/local/lib/libxml2.so.2.9.10": [
+      "libxml2.tcz"
+    ],
+    "usr/local/bin/xsltproc": [
+      "libxslt.tcz"
+    ],
+    "usr/local/lib/libexslt.so.0.8.20": [
+      "libxslt.tcz"
+    ],
+    "usr/local/lib/libxslt.so.1.1.32": [
+      "libxslt.tcz"
+    ],
+    "usr/local/lib/libzstd.so.1.5.5": [
+      "libzstd.tcz"
+    ],
+    "usr/local/lib/liblzo2.so.2.0.0": [
+      "lzo.tcz"
+    ],
+    "usr/local/bin/mpg123": [
+      "mpg123.tcz"
+    ],
+    "usr/local/bin/mpg123-id3dump": [
+      "mpg123.tcz"
+    ],
+    "usr/local/bin/mpg123-strip": [
+      "mpg123.tcz"
+    ],
+    "usr/local/bin/out123": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/libmpg123.so.0.47.0": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/libout123.so.0.4.7": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/libsyn123.so.0.1.5": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/mpg123/output_alsa.so": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/mpg123/output_dummy.so": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/mpg123/output_pulse.so": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/mpg123/output_sdl.so": [
+      "mpg123.tcz"
+    ],
+    "usr/local/lib/libformw.so.6.4": [
+      "ncursesw.tcz"
+    ],
+    "usr/local/lib/libmenuw.so.6.4": [
+      "ncursesw.tcz"
+    ],
+    "usr/local/lib/libncurses++w.so.6.4": [
+      "ncursesw.tcz"
+    ],
+    "usr/local/lib/libncursesw.so.6.4": [
+      "ncursesw.tcz"
+    ],
+    "usr/local/lib/libpanelw.so.6.4": [
+      "ncursesw.tcz"
+    ],
+    "usr/local/bin/nettle-hash": [
+      "nettle3.tcz"
+    ],
+    "usr/local/bin/nettle-lfib-stream": [
+      "nettle3.tcz"
+    ],
+    "usr/local/bin/nettle-pbkdf2": [
+      "nettle3.tcz"
+    ],
+    "usr/local/bin/pkcs1-conv": [
+      "nettle3.tcz"
+    ],
+    "usr/local/bin/sexp-conv": [
+      "nettle3.tcz"
+    ],
+    "usr/local/lib/libhogweed.so.4.5": [
+      "nettle3.tcz"
+    ],
+    "usr/local/lib/libnettle.so.6.5": [
+      "nettle3.tcz"
+    ],
+    "usr/local/bin/p11-kit": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/bin/trust": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/lib/libp11-kit.so.0.3.0": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/lib/p11-kit/p11-kit-remote": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/lib/p11-kit/p11-kit-server": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/lib/pkcs11/p11-kit-client.so": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/lib/pkcs11/p11-kit-trust.so": [
+      "p11-kit.tcz"
+    ],
+    "usr/local/lib/libpcre2-8.so.0.11.2": [
+      "pcre21042.tcz"
+    ],
+    "usr/local/lib/libpopt.so.0.0.0": [
+      "popt.tcz"
+    ],
+    "usr/local/lib/libgudev-1.0.so.0.1.0": [
+      "udev-lib.tcz"
+    ],
+    "usr/local/lib/libudev.so.0.13.0": [
+      "udev-lib.tcz"
+    ]
+  },
+  "packageHashes": {
+    "acl.tcz": "7d45bc5b117c71ca254c01183647a495ed1ec342fc68f0ca890fae09d4d42bbf",
+    "attr.tcz": "e2b4cf38ef31bffa401f7e5d9423074d213f2112422b1ebf2939418af04abdb3",
+    "cabextract.tcz": "2740d6aa22fd5cf9d4eb5b8b78e6a304206ddfa73d1e2a28299a33abe9d7fe19",
+    "expat2.tcz": "dfd1d93510f6ae584298675ac5aed656bb14674beab0e04396a25f55eb818290",
+    "fontconfig.tcz": "fdaf35a7de4edbdd6f454968c780dac8bd1d1957b81239d360a5d2184036d280",
+    "freetype.tcz": "063e55f81194763e758774447d657f33f52ab3faacd70705ed9fe69a62ee0ab5",
+    "gcc_libs.tcz": "e75458e40a617373aa823f2ba34b09e82393f0b9c3520921d3c95a0fc55134a6",
+    "glib2.tcz": "09734806ebf53ae05488a9bdc0f0f2dedfc250d4d4a0cda28e830c8cd609921b",
+    "glu.tcz": "b8572afddf8209b7407a34cb122e5452c795c03c4e31f4bfa319787a6895abba",
+    "gmp.tcz": "811b849f8e4e1f0d5a4484ffc19efb18adfc2cfef2c801168c9fb5c4c574fd77",
+    "gnutls3.6.tcz": "6236abf0f2cd1be58120c44c4b4f8b9e01af19dffa4b0c60a282274de7880bc3",
+    "gnutls38.tcz": "c83ce69acc1e41d16524b5622a7a9eb38faee9c354ac8a046f97b8b9367d9020",
+    "gst-libav.tcz": "fc0f3f60f95245ada5eb6a9e6d7ec036255bb451c9e467d48baf7d082e41c09f",
+    "gst-plugins-bad.tcz": "97e1994502130fbbeb0bf74bdbce90be1a7cb920c9e337198a3ccd3a2196773b",
+    "gst-plugins-base.tcz": "c489b1715b523561669208572a7359a09232ca504113dce28cea743ea4723ca1",
+    "gst-plugins-good.tcz": "2d295ce840428c813e776646e0805c8770bf53ba1d3ded7051ec2d5816ef191c",
+    "gst-plugins-ugly.tcz": "417acf878afa6f3e8c469f7c7d527c10cb171cdcc818f955fffe8073500cf8e5",
+    "gstreamer.tcz": "72b93ad4e40c0abbe84df16299c2fa7b43490a8347ec18d6258e330129019920",
+    "lcms2.tcz": "a51043a27bdcebfbb230fd732c7fc0b55cf26a8cb7a6dfd10d16c43d4939824a",
+    "libX11.tcz": "32b408a7fcd8f9efbcee45b6b03eb6f4b4b5dd93302cb06d3ad647fa4abcdd7c",
+    "libXcursor.tcz": "4da5ff9a61c28a647844e43e58a8ab9be20989289f3cfc4ae6cc88480780123a",
+    "libXext.tcz": "b6a8a1eebc94700fb224dd6672887781f6f8e88de8c0d6d0f00bcc665c7ab435",
+    "libXi.tcz": "4906b6d4a84453c3a39955ab97ea655370d15e18d4ee78c715eb5aeeae054239",
+    "libXinerama.tcz": "866d8e57fed9558ab9d95395862a4aac087c7e77f16344a2f6bb06b43fbf111d",
+    "libXrandr.tcz": "65dcaa36765ad3f9bb337111ec605be3c60d48fb38e3ad35d0f6882f95078a01",
+    "libXrender.tcz": "0c3d06269e072fdc47bf89d3be781ec3e856a9a5f0cd683f16b3c6c86bd613a8",
+    "libXxf86vm.tcz": "792fa5f82570366c129aae6474e878588eefc643d9130801c58fc60824a2ce34",
+    "libasound.tcz": "3152e0e44fd8674b69595b90c06f3bd6a43113ca4079104d1ecbb85f64616082",
+    "libcap.tcz": "a938997f367728ed45d8caaf0549b7dea582d258a0eb3ad6b13dde88c7c839b6",
+    "libffi.tcz": "fb31f45e097a5bc13e5b2fc591775124154ddceddecc51a594b89c3828dd3b79",
+    "libidn2.tcz": "e61fb1c598c0a983baf14b801ef3267227c91bc9330e42469be24dd358faa1e7",
+    "libjpeg-turbo.tcz": "38223187265757c74678725388780dbffcfac8e57d395c1c190ddad40675f3c5",
+    "libltdl.tcz": "8e927f7df859323593562cfdb6f485123f1b236537cdca9a4e56ba82bdbd8b12",
+    "liblzma.tcz": "28e8858cd7a72cccf3148d6fbed8b1f2fafd60953eb19f2bb907c69025b016bb",
+    "libmpeg2.tcz": "b2e3453659c70fc7f4b663a239032cc4eb7e0754de67b9f890d096b729201ddc",
+    "libogg.tcz": "be785ae624338843a2375625c168708db57e8d3715f785ff94689023789bde91",
+    "libopus.tcz": "256b8258fa783a212653f02443c61766b79331056c765f3df80dce3f730fb9e3",
+    "libpng.tcz": "a5e3a711ce9fef7a268786f6c50a84ce6514a675cf70dbc73c693b02317d91d5",
+    "libtasn1.tcz": "e66872f402d0d11c607853bff40a045ef810f6a75073c8b052a8481d3053955b",
+    "libtheora.tcz": "3f12bf470089edfa7d444813d8223137f5d04e3b421d5c1e526a60cc469cdd27",
+    "libtiff.tcz": "da75e33f23e0248d7b0cb968c7ac550853fdbc0ec3d81fee9d180e718b2c3f68",
+    "libunistring.tcz": "feb0c7300f806fad1887acc7dfacee99ac78a4506c1fe1d4cc4f09f373bc1dd5",
+    "libvorbis.tcz": "30d28243affe3676e187b18e8e64fc596e25a786f2076b921f5b8aac45c35c45",
+    "libxml2.tcz": "0083e863d3757fb6fb873bf407474e6af2a983fcaa7ae3c8e90aaedfade02329",
+    "libxslt.tcz": "4b3f1d9778f33bc51a79658d17b328badb04393228021c06efadcd1e06c6080b",
+    "libzstd.tcz": "b880f6cfe6d04adca25bb2fd389f751780e1cec8d2cac135c440bb5064d26137",
+    "lzo.tcz": "eb789f3cab07d0d24dc0083df1c682f932b3cf6912057fb4e83711792a040a95",
+    "mpg123.tcz": "188c2a63398e0ad6fac2555fc41584d8c9d25ba7d887383554a26d082f07f3e0",
+    "ncursesw.tcz": "7324a34b8546b9bf3b89ac9e6ec20e971e0ce7e0b209796bed671434388822ff",
+    "nettle.tcz": "04ea4f8c01378953eb5df179c7ec3a884dd6e66513eb6ad0c1188c3649fe0503",
+    "nettle3.tcz": "6bb3be422b89c0695552903c0320eb9a1faa377d7cf0f7900344f737c4059c85",
+    "nettle39.tcz": "189b2cf03f22143f1aa22e565ac7fe60d08ca0984cdab30b4cfaf5d662fba676",
+    "p11-kit.tcz": "94ffafba2053b7f0d3e42e834d929706a8f131ee799e2f71af21530529adf4ad",
+    "pcre21042.tcz": "d424efa5892915337ae9041f584674fbefd8be7eee00a8898bd8040e746a6593",
+    "popt.tcz": "f62025f8111477454433711d85d5becc6cf3d708f1d3fe4bb6328f76066dd12f",
+    "squashfs-tools.tcz": "5f7063c0ee95edbfa6b3e91f513dd04d33d2216b5f356ed012059e7a85e8c279",
+    "udev-lib.tcz": "0ef58f3246dcc7c6ca1067b75fca461015cf42a8698ed2bfaf78bc440868a952"
+  },
+  "unmatched": [
+    "lib/libEGL.so.1",
+    "lib/libGL.so.1",
+    "lib/libGLESv2.so.2",
+    "usr/local/bin/mksquashfs",
+    "usr/local/bin/unsquashfs",
+    "usr/local/lib/gstreamer-1.0/libgstmpeg2dec.so",
+    "usr/local/lib/gstreamer-1.0/libgstmpg123.so",
+    "usr/local/lib/libX11.so.6.4.0",
+    "usr/local/lib/libXcursor.so.1.0.2",
+    "usr/local/lib/libXext.so.6.4.0",
+    "usr/local/lib/libXi.so.6.1.0",
+    "usr/local/lib/libXinerama.so.1.0.0",
+    "usr/local/lib/libXrandr.so.2.2.0",
+    "usr/local/lib/libXrender.so.1.3.0",
+    "usr/local/lib/libXxf86vm.so.1",
+    "usr/local/lib/libavcodec.so.58.134.100",
+    "usr/local/lib/libavfilter.so.7.110.100",
+    "usr/local/lib/libavformat.so.58.76.100",
+    "usr/local/lib/libavutil.so.56.70.100",
+    "usr/local/lib/liblzma.so.5.2.5",
+    "usr/local/lib/libswresample.so.3.9.100",
+    "usr/local/lib/libswscale.so.5.9.100",
+    "usr/local/lib/libzstd.so.1.5.0"
+  ]
+}

@@ -11,7 +11,7 @@ iOS 离线游戏启动器 · 源码快照 1.0 (71)
 - [PC 核心](Boxedwine) 提供上游基线、工作区补丁和新增源码。详见 [构建说明](BUILD.md)。
 - [Wine](Wine) 记录媒体依赖和校验值。DirectSound 补丁见 Loading59/LinuxBuild。MPEG 与 WMA 适配分别见 MPEG1Fix 和 San9WmaDecoder。
 
-这是开发源码快照。未附运行时二进制、Godot 和 MoltenVK 模板、界面美术或签名材料，克隆后暂不能直接生成完整应用。两套 WASM、Tiny Core 基础库及重新链接流程仍在核验。此快照不作为完整对应源码交付声明或 TestFlight 发行公告。
+这是开发源码快照。未附运行时二进制、Godot 和 MoltenVK 模板、界面美术或签名材料，克隆后暂不能直接生成完整应用。两套 WASM 已用公开配方独立重建。Tiny Core 基础库及重新链接流程仍在核验。此快照不作为完整对应源码交付声明或 TestFlight 发行公告。
 
 ## 授权
 
