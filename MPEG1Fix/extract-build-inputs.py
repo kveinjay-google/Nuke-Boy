@@ -12,7 +12,7 @@ for name in ['glib2-dev','gstreamer-dev','gst-plugins-base-dev','libmpeg2-dev','
  image.close()
 for name in ['gst-plugins-good-1.16.2','gst-plugins-ugly-1.16.2']:
  with tarfile.open(r/(name+'.tar.xz')) as t:t.extractall(r/'sources',filter='data')
-with zipfile.ZipFile('work/NukeBoyRelease/FJTX4Launcher/Web/runtime/wine-root.zip') as z:
+with zipfile.ZipFile(r/'wine-root-before54.zip') as z:
  for name in z.namelist():
   if name.startswith('usr/local/lib/') and '/' not in name[len('usr/local/lib/'):] and '.so' in name and not name.endswith('/'):
    p=sdk/name

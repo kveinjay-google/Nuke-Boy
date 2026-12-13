@@ -1,6 +1,6 @@
 from pathlib import Path
 import zipfile,shutil,hashlib,json,sys
-r=Path(__file__).parent;web=Path('work/NukeBoyRelease/FJTX4Launcher/Web');target=web/'runtime/wine-root.zip';original=r/'wine-root-before54.zip'
+r=Path(__file__).parent;web=r.parent/'NukeBoyRelease/FJTX4Launcher/Web';target=web/'runtime/wine-root.zip';original=r/'wine-root-before54.zip'
 if not original.exists():shutil.copy2(target,original)
 overlay=r/'overlay'
 for alias,destination in [('libgstcodecparsers-1.0.so.0','libgstcodecparsers-1.0.so.0.1602.0'),('libmpeg2.so.0','libmpeg2.so.0.1.0')]:

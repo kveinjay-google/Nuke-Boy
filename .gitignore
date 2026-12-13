@@ -96,3 +96,13 @@ __pycache__/
 /San9Probe/shim/*.obj
 /San9Probe/shim/*.dll
 /San9Probe/shim/*.lib
+/MPEG1Fix/*.tcz
+/MPEG1Fix/overlay/
+/MPEG1Fix/toolchain/
+/MPEG1Fix/sdk/
+/MPEG1Fix/sources/
+/MPEG1Fix/**/compile-commands.json
+/MPEG1Fix/compile-commands.json
+/MPEG1Fix/native-bridge/*.so
+/MPEG1Fix/native-bridge/*.o
+/Loading59/LinuxBuild/*.so

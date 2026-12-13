@@ -1,0 +1,6 @@
+{
+  "GodotNative/Templates/libgodot.ios.release.xcframework/Info.plist": "9c973f84095703af083ad5b646d92c544ff782a942a4a06a4172143cf97bd8d1",
+  "GodotNative/Templates/MoltenVK.xcframework/Info.plist": "7d5e5a8725af23cc88623b74a3dc0c93f9ee7d3d871791b3c5726969a465974b",
+  "GodotNative/Templates/MoltenVK.xcframework/ios-arm64/libMoltenVK.a": "3f0aba9dac0779b09950824b392469b62f8b1621691d646b44ab1c231a88e1fb",
+  "GodotNative/Templates/libgodot.ios.release.xcframework/ios-arm64/libgodot.a": "11fe5adc2dfd3160348b1c8e0f4a6d39d6633d31b9aa2fdeb56f4b31798fd149"
+}

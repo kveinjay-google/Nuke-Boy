@@ -3,7 +3,7 @@ from pathlib import Path
 import json,subprocess
 here=Path(__file__).resolve().parent
 mpeg=here.parent
-repo=mpeg.parent/'Boxedwine-upstream'
+repo=mpeg.parent/'Boxedwine/additions'
 commands=json.loads((mpeg/'compile-commands.json').read_text())
 original=next(c for c in commands if c[-1].endswith('libgstmpeg2dec.so'))
 source=Path(next(c for c in original if c.endswith('gstmpeg2dec.c')))
