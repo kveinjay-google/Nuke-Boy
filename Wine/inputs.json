@@ -538,5 +538,35 @@
     "url": "https://codeload.github.com/plougher/squashfs-tools/tar.gz/6113361316d5ce5bfdc118d188e5617a1fcd747c",
     "sha256": "57c1accbfb3717c2ca249ee24fec39ac9cf4e2129faaa7f75c9624c431a3ee9c",
     "bytes": 230304
+  },
+  "historical/tc-misc-d3bacaeba97660b792602463de0cadc59f2ec7da.tar.gz": {
+    "url": "https://codeload.github.com/tinycorelinux/tc-misc/tar.gz/d3bacaeba97660b792602463de0cadc59f2ec7da",
+    "sha256": "57888d0aadae636c16ab8e55e23f27b9c109736b0e39e22eb33e37ad20986e3f",
+    "bytes": 3239
+  },
+  "historical/zsync-0.6.2.tar.bz2": {
+    "url": "https://zsync.moria.org.uk/download/zsync-0.6.2.tar.bz2",
+    "sha256": "0b9d53433387aa4f04634a6c63a5efa8203070f2298af72a705f9be3dda65af2",
+    "bytes": 245592
+  },
+  "historical/glibc_2.19-18+deb8u10.dsc": {
+    "url": "https://archive.debian.org/debian/pool/main/g/glibc/glibc_2.19-18+deb8u10.dsc",
+    "sha256": "cfc796163f67f367f0f59f89e4cdcf59f3f77d14a4cfdad1c870c8c2feafde0b",
+    "bytes": 8256
+  },
+  "historical/bcrypt_1.1.orig.tar.gz": {
+    "url": "https://archive.debian.org/debian/pool/main/b/bcrypt/bcrypt_1.1.orig.tar.gz",
+    "sha256": "12c05b77c4a80a6d5ecda2ed9742627344c1729bc39b139059f435a47edebfbc",
+    "bytes": 36536
+  },
+  "historical/glibc_2.19.orig.tar.xz": {
+    "url": "https://archive.debian.org/debian/pool/main/g/glibc/glibc_2.19.orig.tar.xz",
+    "sha256": "746e52bb4fc9b2f30bcd33d415172a40ab56c5fff6c494052d31b0795593cc60",
+    "bytes": 12387008
+  },
+  "historical/glibc_2.19-18+deb8u10.debian.tar.xz": {
+    "url": "https://archive.debian.org/debian/pool/main/g/glibc/glibc_2.19-18+deb8u10.debian.tar.xz",
+    "sha256": "b5110a37901189fc092748592b117fb10684b9c92a876ea64d4030ffa00d01c1",
+    "bytes": 1059340
   }
 }

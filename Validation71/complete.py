@@ -4,7 +4,7 @@ import json,hashlib
 here=Path(__file__).resolve().parent
 pins=json.loads((here/'supplement.json').read_text())
 pins={k:v for k,v in pins.items() if not k.startswith('GodotNative/Templates/')}
-pins['NukeBoyRelease/FJTX4Launcher/Web/runtime/wine-root.zip']='b92181527cf67c6fefa99e0db37b381afd74f6a941eb46b2f48b5c01c233530e'
+pins['NukeBoyRelease/FJTX4Launcher/Web/runtime/wine-root.zip']=json.loads((here.parent/'Wine/public-base.json').read_text())['assembled']
 for file in (here.parent/'GodotNative/Templates').rglob('*'):
     if file.is_file() and file.name!='.DS_Store':
         key=file.relative_to(here.parent).as_posix()

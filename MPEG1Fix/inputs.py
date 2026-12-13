@@ -3,7 +3,8 @@ import json,sys,hashlib,subprocess
 from pathlib import Path
 r=Path(__file__).resolve().parent
 items=json.loads((r/'verified-inputs.json').read_text())
-items.append(dict(url='https://boxedwine.org/v2/48/TinyCore15Wine11.0-web.zip',file='wine-root-before54.zip',sha256=json.loads((r.parent/'Wine/media.json').read_text())['original']))
+base=json.loads((r.parent/'Wine/public-base.json').read_text())
+items.append(dict(url=base['url'],file='wine-root-before54.zip',sha256=base['sha256']))
 for item in items:
     n=item['file']
     if not n.endswith(('.tar.xz','.tcz','.zip')):continue

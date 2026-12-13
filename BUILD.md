@@ -1,5 +1,7 @@
 # Integration notes · build 71
 
+For the current physical-device build start with [DEVICE.md](DEVICE.md). The historical staging workflow is for comparison only.
+
 Use a clean checkout on Apple Silicon with Xcode and the iOS SDK. Paths below start at the repository root. No game media are needed.
 
 ## FBNeo
@@ -25,7 +27,7 @@ The local recipe combines CPS and Neo Geo rules. The only changed upstream regul
 
 Activate Emscripten 5.0.7 (263db4cffa6f9fc2ec514a70abac81362ea41849) before running the scripts. Choose new output directories outside this checkout. Each command exports a clean copy at the commit in BASE. The generic build uses generic.patch. The san11 build uses local.patch and additions, then restores two JS-only admission checks after linking. The script fixes the compilation timestamp and remaps the assertion source path. Compare project/emscripten/Build/Jit/boxedwine.{js,wasm} in each output with [the expected hashes](Boxedwine/sha256.json). For the second pair use the -san11 filenames under Web/runtime.
 
-[Wine package inventory](Wine/tinycore.json) distinguishes byte matches from path-only candidates. No third-party binaries are included.
+[Wine package inventory](Wine/tinycore.json) distinguishes byte matches from path-only candidates. The Wine filesystem is fetched separately.
 
 Wine source is wine-mirror/wine commit db11d0fe6a169c457e23d007e20404643d067aa8. Put the corresponding Git archive with a single root directory at Loading59/LinuxBuild/wine.tar.gz. Inspect compile.sh before use in an isolated Linux build environment. It installs system dependencies and cross-compiles the DirectSound module. The four patches are applied in script order. Wine/media.json lists the upstream web-v48 archive digest, changed files and pinned media inputs. Use the CRLF header under Wine for the X11 bridge.
 

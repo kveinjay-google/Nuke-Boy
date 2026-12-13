@@ -8,7 +8,8 @@ def checked(path,expected):
     data=path.read_bytes()
     if hashlib.sha256(data).hexdigest()!=expected:raise ValueError(path)
     return data
-checked(base,manifest['original'])
+release=json.loads((here/'public-base.json').read_text())
+checked(base,release['sha256'])
 manifest['changedOrAdded'].update({
     'usr/local/lib/gstreamer-1.0/libgstmpeg2dec.so':'269c6bb34652b61c41b21e6db34c13398a726a992c11d9cac70e8b2be46f27fa',
     'usr/local/lib/gstreamer-1.0/libgstmpg123.so':'b62c0140d6f4dd5e17014bbbeac7800a8f18fe74bc7835586f0ebbf699d0167f'
@@ -34,4 +35,4 @@ with zipfile.ZipFile(base) as src, zipfile.ZipFile(out,'x') as dest:
         i.external_attr=(0o100644 if name.endswith('.link') else 0o100755)<<16
         dest.writestr(i,data,compress_type=8)
 print(hashlib.sha256(out.read_bytes()).hexdigest())
-checked(out,'b92181527cf67c6fefa99e0db37b381afd74f6a941eb46b2f48b5c01c233530e')
+checked(out,release['assembled'])
