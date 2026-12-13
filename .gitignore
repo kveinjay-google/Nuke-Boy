@@ -22,3 +22,13 @@ Boxedwine-upstream/
 GodotNative/Templates/
 *.tar.*
 __pycache__/
+/inputs/
+/emsdk/
+/ffmpeg-4.4.6/
+/San9WmaDecoder/ffmpeg-6.1.2/
+/San9WmaDecoder/baseline/
+/San9WmaDecoder/dist/
+/cache/
+/localcache/
+/tone.wma
+/avtest

@@ -1438,8 +1438,6 @@
     "lib/libEGL.so.1",
     "lib/libGL.so.1",
     "lib/libGLESv2.so.2",
-    "usr/local/bin/mksquashfs",
-    "usr/local/bin/unsquashfs",
     "usr/local/lib/gstreamer-1.0/libgstmpeg2dec.so",
     "usr/local/lib/gstreamer-1.0/libgstmpg123.so",
     "usr/local/lib/libX11.so.6.4.0",
@@ -1454,9 +1452,128 @@
     "usr/local/lib/libavfilter.so.7.110.100",
     "usr/local/lib/libavformat.so.58.76.100",
     "usr/local/lib/libavutil.so.56.70.100",
-    "usr/local/lib/liblzma.so.5.2.5",
     "usr/local/lib/libswresample.so.3.9.100",
-    "usr/local/lib/libswscale.so.5.9.100",
-    "usr/local/lib/libzstd.so.1.5.0"
-  ]
+    "usr/local/lib/libswscale.so.5.9.100"
+  ],
+  "legacyMatches": {
+    "usr/local/lib/liblzma.so.5.2.5": [
+      {
+        "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/liblzma.tcz",
+        "sha256": "c91f3c13fce97d65265b872e0421c3390636333257d5d9ac41f227c8b629e273"
+      },
+      {
+        "url": "https://distro.ibiblio.org/tinycorelinux/13.x/x86/tcz/liblzma.tcz",
+        "sha256": "c91f3c13fce97d65265b872e0421c3390636333257d5d9ac41f227c8b629e273"
+      }
+    ],
+    "usr/local/lib/libzstd.so.1.5.0": [
+      {
+        "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/libzstd.tcz",
+        "sha256": "d3931369ccc51940ad0020e5726d43711180a914e46a5c35f18d70400a053c32"
+      },
+      {
+        "url": "https://distro.ibiblio.org/tinycorelinux/13.x/x86/tcz/libzstd.tcz",
+        "sha256": "d3931369ccc51940ad0020e5726d43711180a914e46a5c35f18d70400a053c32"
+      }
+    ],
+    "usr/local/bin/mksquashfs": [
+      {
+        "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/squashfs-tools.tcz",
+        "sha256": "53927b4313f2be60de2f5ef25c36be7baac18a764f5d2c80cfb0c6822b8cac4b"
+      },
+      {
+        "url": "https://distro.ibiblio.org/tinycorelinux/13.x/x86/tcz/squashfs-tools.tcz",
+        "sha256": "53927b4313f2be60de2f5ef25c36be7baac18a764f5d2c80cfb0c6822b8cac4b"
+      }
+    ],
+    "usr/local/bin/unsquashfs": [
+      {
+        "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/squashfs-tools.tcz",
+        "sha256": "53927b4313f2be60de2f5ef25c36be7baac18a764f5d2c80cfb0c6822b8cac4b"
+      },
+      {
+        "url": "https://distro.ibiblio.org/tinycorelinux/13.x/x86/tcz/squashfs-tools.tcz",
+        "sha256": "53927b4313f2be60de2f5ef25c36be7baac18a764f5d2c80cfb0c6822b8cac4b"
+      }
+    ]
+  },
+  "runtimeGroups": {
+    "Boxedwine GL manifest": [
+      "lib/libEGL.so.1",
+      "lib/libGL.so.1",
+      "lib/libGLESv2.so.2",
+      "usr/local/lib/libXxf86vm.so.1"
+    ],
+    "Local media plugins": [
+      "usr/local/lib/gstreamer-1.0/libgstmpeg2dec.so",
+      "usr/local/lib/gstreamer-1.0/libgstmpg123.so"
+    ],
+    "X11 bridge candidates": [
+      "usr/local/lib/libX11.so.6.4.0",
+      "usr/local/lib/libXcursor.so.1.0.2",
+      "usr/local/lib/libXext.so.6.4.0",
+      "usr/local/lib/libXi.so.6.1.0",
+      "usr/local/lib/libXinerama.so.1.0.0",
+      "usr/local/lib/libXrandr.so.2.2.0",
+      "usr/local/lib/libXrender.so.1.3.0"
+    ],
+    "FFmpeg 4.4.6 candidates": [
+      "usr/local/lib/libavcodec.so.58.134.100",
+      "usr/local/lib/libavfilter.so.7.110.100",
+      "usr/local/lib/libavformat.so.58.76.100",
+      "usr/local/lib/libavutil.so.56.70.100",
+      "usr/local/lib/libswresample.so.3.9.100",
+      "usr/local/lib/libswscale.so.5.9.100"
+    ]
+  },
+  "extensionVersions": {
+    "acl.tcz": "2.2.53",
+    "attr.tcz": "2.4.48",
+    "cabextract.tcz": "1.2",
+    "expat2.tcz": "2.5.0",
+    "fontconfig.tcz": "2.13.1",
+    "freetype.tcz": "2.11.1",
+    "gcc_libs.tcz": "13.2.0",
+    "glib2.tcz": "2.78.4",
+    "glu.tcz": "9.0.1",
+    "gmp.tcz": "6.3.0",
+    "gnutls3.6.tcz": "3.6.12",
+    "gst-libav.tcz": "1.14.4",
+    "gst-plugins-bad.tcz": "1.16.2",
+    "gst-plugins-base.tcz": "1.16.2",
+    "gst-plugins-good.tcz": "1.16.2",
+    "gst-plugins-ugly.tcz": "1.16.2",
+    "gstreamer.tcz": "1.16.2",
+    "lcms2.tcz": "2.9",
+    "libasound.tcz": "1.2.11",
+    "libcap.tcz": "2.25",
+    "libffi.tcz": "3.3",
+    "libidn2.tcz": "2.0.4",
+    "libjpeg-turbo.tcz": "3.0.0",
+    "libltdl.tcz": "2.4.7",
+    "liblzma.tcz": "5.4.5",
+    "libmpeg2.tcz": "0.5.1",
+    "libogg.tcz": "1.3.2",
+    "libopus.tcz": "1.5.2",
+    "libpng.tcz": "1.6.40",
+    "libtasn1.tcz": "4.13",
+    "libtheora.tcz": "1.1.1",
+    "libtiff.tcz": "4.3.0",
+    "libunistring.tcz": "0.9.3",
+    "libvorbis.tcz": "1.3.4",
+    "libxml2.tcz": "2.9.10",
+    "libxslt.tcz": "1.1.32",
+    "libzstd.tcz": "1.5.5",
+    "lzo.tcz": "2.10",
+    "mpg123.tcz": "1.31.3",
+    "ncursesw.tcz": "6.4",
+    "nettle3.tcz": "3.4.1",
+    "p11-kit.tcz": "0.23.22",
+    "pcre21042.tcz": "10.42",
+    "popt.tcz": "1.16",
+    "udev-lib.tcz": "174"
+  },
+  "versionNotes": {
+    "gst-libav.tcz": "Info says 1.14.4. The matching binary contains 1.16.2. See the 11.x recipe. Do not infer complete provenance from the info file."
+  }
 }

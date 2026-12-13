@@ -1,0 +1,12 @@
+{
+  "member": "usr/local/lib/libavutil.so.56.70.100",
+  "original": "2b8a9e0cee9554b8b20ee3406bd34f9f096b5c4cb98d8556d628679a0fea5f99",
+  "replacement": "2326a0b7b75ed95dd340ed3f6b16cd2a252fe082b5f06e9d5f7aaa48a768cfca",
+  "exports": 551,
+  "needs": [
+    "libc.so.6",
+    "libm.so.6",
+    "libpthread.so.0"
+  ],
+  "unchanged": 4567
+}

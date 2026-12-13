@@ -11,4 +11,4 @@ cd ffmpeg-6.1.2
  --disable-avfilter --disable-swscale --enable-avformat --enable-avcodec \
  --enable-avutil --enable-swresample --enable-demuxer=asf \
  --enable-decoder=wmav1,wmav2 --enable-protocol=file --extra-cflags=-O3
-make -j12
+make -j4

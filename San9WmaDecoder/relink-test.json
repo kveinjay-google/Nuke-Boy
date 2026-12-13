@@ -1,0 +1,18 @@
+{
+  "base": {
+    "pcm": {
+      "n": 65536,
+      "hash": "d7f19a99d9008e9fcf1ee7c2ad7e34a3ad823e09f099d8ca02817fe695ea7688"
+    },
+    "message": "Invalid data found when processing input",
+    "wasm": "eda6f6d80c26f76e92cdbc6ca79276ccfb909d2781979d0a1883d49a55001897"
+  },
+  "modified": {
+    "pcm": {
+      "n": 65536,
+      "hash": "d7f19a99d9008e9fcf1ee7c2ad7e34a3ad823e09f099d8ca02817fe695ea7688"
+    },
+    "message": "RELINKED Invalid data found when processing input",
+    "wasm": "faec48634f295043bbe7612f36c0ea72c7fb93373171303cd016095b5e0872d1"
+  }
+}

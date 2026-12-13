@@ -1,0 +1,532 @@
+{
+  "10.x/x86/tcz/src/fontconfig/compile_fontconfig": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/tcz/src/fontconfig/compile_fontconfig",
+    "sha256": "33e63ee77feb69aa50976ea0d2fda25181e34e5ac8e204362f075b31183059d0",
+    "bytes": 531
+  },
+  "10.x/x86/tcz/src/fontconfig/fontconfig-2.13.1.tar.bz2": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/tcz/src/fontconfig/fontconfig-2.13.1.tar.bz2",
+    "sha256": "f655dd2a986d7aa97e052261b36aa67b0a64989496361eca8d604e6414006741",
+    "bytes": 1723639
+  },
+  "10.x/x86/tcz/src/glu/compile_glu": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/tcz/src/glu/compile_glu",
+    "sha256": "4eee5228b4be0c487a5aaf442c570cea03a7194bc68e81f82fb53429e28376d2",
+    "bytes": 457
+  },
+  "10.x/x86/tcz/src/glu/glu-9.0.1.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/tcz/src/glu/glu-9.0.1.tar.xz",
+    "sha256": "fb5a4c2dd6ba6d1c21ab7c05129b0769544e1d68e1e3b0ffecb18e73c93055bc",
+    "bytes": 434632
+  },
+  "10.x/x86/tcz/src/lcms2/compile_lcms2": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/tcz/src/lcms2/compile_lcms2",
+    "sha256": "198f1e7887bda37a4876d92f04bea3df81f8179c66269c141cb780758d9497d9",
+    "bytes": 373
+  },
+  "10.x/x86/tcz/src/lcms2/lcms2-2.9.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/tcz/src/lcms2/lcms2-2.9.tar.gz",
+    "sha256": "48c6fdf98396fa245ed86e622028caf49b96fa22f3e5734f853f806fbc8e7d20",
+    "bytes": 10974649
+  },
+  "10.x/x86/tcz/src/libidn2/compile_libidn2": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/tcz/src/libidn2/compile_libidn2",
+    "sha256": "f9dfdace1b53c73299edd7fba3271c2345b89f6599d3d1c745b7cbb7b51fdc09",
+    "bytes": 3771
+  },
+  "10.x/x86/tcz/src/libidn2/libidn2-2.0.4.tar.lz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/tcz/src/libidn2/libidn2-2.0.4.tar.lz",
+    "sha256": "a446ac5e40b801edfc4f6ba50fdeb614dcfeb34ab0d8c6868e29f359b877c201",
+    "bytes": 1347071
+  },
+  "10.x/x86/tcz/src/lzo/compile_lzo": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/tcz/src/lzo/compile_lzo",
+    "sha256": "03756c537d33677ad9a1eeafd70602c6399a27dacf753e22b198d479e2fdcd37",
+    "bytes": 998
+  },
+  "10.x/x86/tcz/src/lzo/lzo-2.10.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/tcz/src/lzo/lzo-2.10.tar.gz",
+    "sha256": "c0f892943208266f9b6543b3ae308fab6284c5c90e627931446fb49b4221a072",
+    "bytes": 600622
+  },
+  "10.x/x86/release/src/toolchain/acl-2.2.53.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/release/src/toolchain/acl-2.2.53.tar.gz",
+    "sha256": "06be9865c6f418d851ff4494e12406568353b891ffe1f596b34693c387af26c7",
+    "bytes": 524300
+  },
+  "10.x/x86/release/src/toolchain/attr-2.4.48.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/release/src/toolchain/attr-2.4.48.tar.gz",
+    "sha256": "5ead72b358ec709ed00bbf7a9eaef1654baad937c001c044fe8b74c57f5324e7",
+    "bytes": 467840
+  },
+  "10.x/x86/release/src/toolchain/compile_tc10_x86": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/10.x/x86/release/src/toolchain/compile_tc10_x86",
+    "sha256": "05d105ec99ee67b45789d16af7e65d3058d8403c852ba37e4e3d92ef2bc9859d",
+    "bytes": 35948
+  },
+  "11.x/x86/tcz/src/gnutls/compile_gnutls": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gnutls/compile_gnutls",
+    "sha256": "c27284ccfa8fd65297674ee0e8a8a71a885a81db2bbbbae306d6a6625c053c5d",
+    "bytes": 2862
+  },
+  "11.x/x86/tcz/src/gnutls/gnutls-3.6.12.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gnutls/gnutls-3.6.12.tar.xz",
+    "sha256": "bfacf16e342949ffd977a9232556092c47164bd26e166736cf3459a870506c4b",
+    "bytes": 5942064
+  },
+  "11.x/x86/tcz/src/gst-libav/compile_gst-libav": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gst-libav/compile_gst-libav",
+    "sha256": "97553b61fa8f69bfcb0f2fa6e4084782d7ed3d3c2d256d0fce38aa704842be2d",
+    "bytes": 502
+  },
+  "11.x/x86/tcz/src/gst-libav/gst-libav-1.16.2.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gst-libav/gst-libav-1.16.2.tar.xz",
+    "sha256": "c724f612700c15a933c7356fbeabb0bb9571fb5538f8b1b54d4d2d94188deef2",
+    "bytes": 9466288
+  },
+  "11.x/x86/tcz/src/gstreamer/compile_gst-plugins-bad": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gstreamer/compile_gst-plugins-bad",
+    "sha256": "349cf10e3854bd19060bb99625e613bf57f3bf0d8b15abe1c100278115156c71",
+    "bytes": 946
+  },
+  "11.x/x86/tcz/src/gstreamer/compile_gst-plugins-base": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gstreamer/compile_gst-plugins-base",
+    "sha256": "780974b7869879942b8ee5b3175e579425d6452f0a63fc12e4511798f0479dfb",
+    "bytes": 686
+  },
+  "11.x/x86/tcz/src/gstreamer/compile_gst-plugins-good": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gstreamer/compile_gst-plugins-good",
+    "sha256": "03bd117a7a3ce394056cfe2d197b13da48013e241a33aaaa699ca295a4647820",
+    "bytes": 638
+  },
+  "11.x/x86/tcz/src/gstreamer/compile_gst-plugins-ugly": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gstreamer/compile_gst-plugins-ugly",
+    "sha256": "4c2289ca3f5fc4ae344f5b2d3a892314f118bbb00916b7d1a3a9c80532450759",
+    "bytes": 584
+  },
+  "11.x/x86/tcz/src/gstreamer/compile_gstreamer": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gstreamer/compile_gstreamer",
+    "sha256": "f5e9e62bee609a5cce9b824fd83ea3dfe557373d4fe63f0c372c7af691b9d8f1",
+    "bytes": 564
+  },
+  "11.x/x86/tcz/src/gstreamer/gst-plugins-bad-1.16.2.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gstreamer/gst-plugins-bad-1.16.2.tar.xz",
+    "sha256": "f1cb7aa2389569a5343661aae473f0a940a90b872001824bc47fa8072a041e74",
+    "bytes": 4887812
+  },
+  "11.x/x86/tcz/src/gstreamer/gst-plugins-base-1.16.2.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gstreamer/gst-plugins-base-1.16.2.tar.xz",
+    "sha256": "b13e73e2fe74a4166552f9577c3dcb24bed077021b9c7fa600d910ec6987816a",
+    "bytes": 3939868
+  },
+  "11.x/x86/tcz/src/gstreamer/gst-plugins-good-1.16.2.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gstreamer/gst-plugins-good-1.16.2.tar.xz",
+    "sha256": "40bb3bafda25c0b739c8fc36e48380fccf61c4d3f83747e97ac3f9b0171b1319",
+    "bytes": 3897172
+  },
+  "11.x/x86/tcz/src/gstreamer/gst-plugins-ugly-1.16.2.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gstreamer/gst-plugins-ugly-1.16.2.tar.xz",
+    "sha256": "5500415b865e8b62775d4742cbb9f37146a50caecfc0e7a6fc0160d3c560fbca",
+    "bytes": 893964
+  },
+  "11.x/x86/tcz/src/gstreamer/gstreamer-1.16.2.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/gstreamer/gstreamer-1.16.2.tar.xz",
+    "sha256": "e3f044246783fd685439647373fa13ba14f7ab0b346eadd06437092f8419e94e",
+    "bytes": 3328600
+  },
+  "11.x/x86/tcz/src/nettle/compile_nettle": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/nettle/compile_nettle",
+    "sha256": "0c4dfb0ac659b39a82fde845d9e573eb0c6f5b73d222252dac725c69d6199d75",
+    "bytes": 1017
+  },
+  "11.x/x86/tcz/src/nettle/nettle-3.4.1.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/11.x/x86/tcz/src/nettle/nettle-3.4.1.tar.gz",
+    "sha256": "f941cf1535cd5d1819be5ccae5babef01f6db611f9b5a777bae9c7604b8a92ad",
+    "bytes": 1947053
+  },
+  "12.x/x86/tcz/src/libffi/compile_libffi": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/src/libffi/compile_libffi",
+    "sha256": "295f97c47e816f3ef0a3940f1d0fddc1b0f57bd78573af2c10319a6b4f0b9904",
+    "bytes": 528
+  },
+  "12.x/x86/tcz/src/libffi/libffi-3.3.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/src/libffi/libffi-3.3.tar.gz",
+    "sha256": "72fba7922703ddfa7a028d513ac15a85c8d54c8d67f55fa5a4802885dc652056",
+    "bytes": 1305466
+  },
+  "12.x/x86/tcz/src/libxml2/compile_libxml2": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/src/libxml2/compile_libxml2",
+    "sha256": "24ce56e71314fb85b6a8721c12d37f29e7dfd61bb400fd3539622de730c42e1a",
+    "bytes": 662
+  },
+  "12.x/x86/tcz/src/libxml2/copy": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/src/libxml2/copy",
+    "sha256": "77ab0e0393ff7609cdc2dfd4b23f81c7ef314fd85076fb6141deed3404e005cf",
+    "bytes": 286
+  },
+  "12.x/x86/tcz/src/libxml2/libxml2-2.9.10-security_fixes-1.patch": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/src/libxml2/libxml2-2.9.10-security_fixes-1.patch",
+    "sha256": "3864f09e4a27b59609c4a6f3edbb36d6152cc4b107847253aba4c810bc7a56e2",
+    "bytes": 5724
+  },
+  "12.x/x86/tcz/src/libxml2/libxml2-2.9.10.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/src/libxml2/libxml2-2.9.10.tar.gz",
+    "sha256": "aafee193ffb8fe0c82d4afef6ef91972cbaf5feea100edc2f262750611b4be1f",
+    "bytes": 5624761
+  },
+  "12.x/x86/tcz/src/p11-kit/compile_p11-kit": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/src/p11-kit/compile_p11-kit",
+    "sha256": "30792894eae5217cc52bbd6dd518a518e9b1bcf80081e13401c82f05049736d0",
+    "bytes": 1511
+  },
+  "12.x/x86/tcz/src/p11-kit/p11-kit-0.23.22.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/src/p11-kit/p11-kit-0.23.22.tar.xz",
+    "sha256": "8a8f40153dd5a3f8e7c03e641f8db400133fb2a6a9ab2aee1b6d0cb0495ec6b6",
+    "bytes": 830016
+  },
+  "12.x/x86/release/src/toolchain/compile_tc12_x86": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/release/src/toolchain/compile_tc12_x86",
+    "sha256": "ce99e4ce49e779fd9a23ac6b15c7c13d056f4183c86395af92a8ca5fac1bc0cb",
+    "bytes": 30494
+  },
+  "12.x/x86/release/src/toolchain/xz-5.2.5.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/release/src/toolchain/xz-5.2.5.tar.xz",
+    "sha256": "3e1e518ffc912f86608a8cb35e4bd41ad1aec210df2a47aaa1f95e7f5576ef56",
+    "bytes": 1148824
+  },
+  "12.x/x86/tcz/src/udev/compile_udev": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/src/udev/compile_udev",
+    "sha256": "bd91be0e6e1cb52525f7808ee11061b1d668030477a54161413525da44d2a3b3",
+    "bytes": 2410
+  },
+  "12.x/x86/tcz/src/zstd/compile_zstd": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/src/zstd/compile_zstd",
+    "sha256": "6eb30f704e569f4d221b18a9833462f601d669c57bab59b82b2fab548a21c98f",
+    "bytes": 693
+  },
+  "12.x/x86/tcz/src/zstd/zstd-1.5.0.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/12.x/x86/tcz/src/zstd/zstd-1.5.0.tar.gz",
+    "sha256": "5194fbfa781fcf45b98c5e849651aa7b3b0a008c6b72d4a0db760f3002291e94",
+    "bytes": 1851389
+  },
+  "13.x/x86/tcz/src/freetype/compile_freetype": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/13.x/x86/tcz/src/freetype/compile_freetype",
+    "sha256": "4ef8085bbf30f4846bf0a621d41d260586e8d45b2c9a719097a5bdac1fb30226",
+    "bytes": 1017
+  },
+  "13.x/x86/tcz/src/freetype/freetype-2.11.1.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/13.x/x86/tcz/src/freetype/freetype-2.11.1.tar.xz",
+    "sha256": "3333ae7cfda88429c97a7ae63b7d01ab398076c3b67182e960e5684050f2c5c8",
+    "bytes": 2270728
+  },
+  "14.x/x86/tcz/src/libjpeg-turbo/build-libjpeg-turbo.sh": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/tcz/src/libjpeg-turbo/build-libjpeg-turbo.sh",
+    "sha256": "a9e2c63d12ec85be780fef67e59e4f8f92779dcb87c6e8403a129bb4ca84fb9d",
+    "bytes": 4997
+  },
+  "14.x/x86/tcz/src/libjpeg-turbo/libjpeg-turbo-3.0.0.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/tcz/src/libjpeg-turbo/libjpeg-turbo-3.0.0.tar.gz",
+    "sha256": "c77c65fcce3d33417b2e90432e7a0eb05f59a7fff884022a9d931775d583bfaa",
+    "bytes": 2799663
+  },
+  "14.x/x86/tcz/src/libpng/build-libpng.sh": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/tcz/src/libpng/build-libpng.sh",
+    "sha256": "c237d5a73b2b495a025ab61712f0a9583226b5265cc6737a0f4c1d7547ed9b30",
+    "bytes": 3882
+  },
+  "14.x/x86/tcz/src/libpng/libpng-1.6.39-apng.patch.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/tcz/src/libpng/libpng-1.6.39-apng.patch.gz",
+    "sha256": "4ac4b6eaba00cde212c48db65cb94291073febca22c5c79fda87091502e80cfd",
+    "bytes": 10730
+  },
+  "14.x/x86/tcz/src/libpng/libpng-1.6.40.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/tcz/src/libpng/libpng-1.6.40.tar.xz",
+    "sha256": "535b479b2467ff231a3ec6d92a525906fb8ef27978be4f66dbe05d3f3a01b3a1",
+    "bytes": 1021332
+  },
+  "14.x/x86/tcz/src/mpg123/build-mpg123.sh": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/tcz/src/mpg123/build-mpg123.sh",
+    "sha256": "6062ba5dfef1276d5cca940b8fd506125699a7950c267d828862a77202042ab5",
+    "bytes": 7122
+  },
+  "14.x/x86/tcz/src/mpg123/mpg123-1.31.3.tar.bz2": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/tcz/src/mpg123/mpg123-1.31.3.tar.bz2",
+    "sha256": "1ca77d3a69a5ff845b7a0536f783fee554e1041139a6b978f6afe14f5814ad1a",
+    "bytes": 1094474
+  },
+  "14.x/x86/tcz/src/pcre2/compile_pcre2": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/tcz/src/pcre2/compile_pcre2",
+    "sha256": "8d4be04b231d371408aff32f06581e56611ff56dac4ca42c3c49884abfbf10c2",
+    "bytes": 2651
+  },
+  "14.x/x86/tcz/src/pcre2/pcre2-10.42.tar.bz2": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/tcz/src/pcre2/pcre2-10.42.tar.bz2",
+    "sha256": "8d36cd8cb6ea2a4c2bb358ff6411b0c788633a2a45dabbf1aeb4b701d1b5e840",
+    "bytes": 1799866
+  },
+  "14.x/x86/release/src/toolchain/compile_tc14_x86": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/release/src/toolchain/compile_tc14_x86",
+    "sha256": "8a1d6ef8091bbef6ff1561110f475b419b59c9cf57e3e91b32c1f0fbb025386b",
+    "bytes": 32111
+  },
+  "14.x/x86/release/src/toolchain/expat-2.5.0.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/release/src/toolchain/expat-2.5.0.tar.xz",
+    "sha256": "ef2420f0232c087801abf705e89ae65f6257df6b7931d37846a193ef2e8cdcbe",
+    "bytes": 460560
+  },
+  "14.x/x86/release/src/toolchain/libtool-2.4.7.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/release/src/toolchain/libtool-2.4.7.tar.xz",
+    "sha256": "4f7f217f057ce655ff22559ad221a0fd8ef84ad1fc5fcb6990cecc333aa1635d",
+    "bytes": 1016040
+  },
+  "15.x/x86/tcz/src/alsa/alsa-lib-1.1.3_gid.patch": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/src/alsa/alsa-lib-1.1.3_gid.patch",
+    "sha256": "8af26d853515fee4cfd5b656807e111186c20090a6793a1fba4bbaaec2aaebf1",
+    "bytes": 383
+  },
+  "15.x/x86/tcz/src/alsa/alsa-lib-1.2.11.tar.bz2": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/src/alsa/alsa-lib-1.2.11.tar.bz2",
+    "sha256": "9f3f2f69b995f9ad37359072fbc69a3a88bfba081fc83e9be30e14662795bb4d",
+    "bytes": 1107150
+  },
+  "15.x/x86/tcz/src/alsa/compile_alsa-lib": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/src/alsa/compile_alsa-lib",
+    "sha256": "d9103c32a66a1d91707a2bfedb19220145d3baf12e231dc8cf244546975299d3",
+    "bytes": 615
+  },
+  "15.x/x86/tcz/src/glib2/compile_glib2": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/src/glib2/compile_glib2",
+    "sha256": "fe8711233efaae077915574d8b8ade9217b8930fd8ed78875ccda0d5ae2a641e",
+    "bytes": 2236
+  },
+  "15.x/x86/tcz/src/glib2/glib-2.78.4.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/src/glib2/glib-2.78.4.tar.xz",
+    "sha256": "24b8e0672dca120cc32d394bccb85844e732e04fe75d18bb0573b2dbc7548f63",
+    "bytes": 5331892
+  },
+  "15.x/x86/tcz/src/glib2/glib-skip_warnings-1.patch": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/src/glib2/glib-skip_warnings-1.patch",
+    "sha256": "8f9ee9f4a6a08c49c9c912241c63d55b969950c49f4d40337c6fd9557b9daa1b",
+    "bytes": 3076
+  },
+  "15.x/x86/tcz/src/libopus/compile_opus": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/src/libopus/compile_opus",
+    "sha256": "77530d34cb91b83605357711414d4502a5bf41cf3011fd4fa8fe4e458c99d59f",
+    "bytes": 1404
+  },
+  "15.x/x86/tcz/src/libopus/opus-1.5.2.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/src/libopus/opus-1.5.2.tar.gz",
+    "sha256": "65c1d2f78b9f2fb20082c38cbe47c951ad5839345876e46941612ee87f9a7ce1",
+    "bytes": 7839412
+  },
+  "5.x/x86/tcz/src/libunistring/compile_libunistring": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/5.x/x86/tcz/src/libunistring/compile_libunistring",
+    "sha256": "8ebbd4c946c9704f0b12e9f9a25028be891ec6b85976dae689564f31a2958aa3",
+    "bytes": 435
+  },
+  "5.x/x86/tcz/src/libunistring/libunistring-0.9.3.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/5.x/x86/tcz/src/libunistring/libunistring-0.9.3.tar.gz",
+    "sha256": "610d3ec724fbdaa654afe3cff20b9f4d504be3fd296fded2e0f7f764041006a3",
+    "bytes": 2555215
+  },
+  "6.x/x86/tcz/src/libogg/libogg-1.3.2.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/6.x/x86/tcz/src/libogg/libogg-1.3.2.tar.xz",
+    "sha256": "3f687ccdd5ac8b52d76328fbbfebc70c459a40ea891dbf3dccb74a210826e79b",
+    "bytes": 407324
+  },
+  "6.x/x86/tcz/src/libogg/libogg.build": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/6.x/x86/tcz/src/libogg/libogg.build",
+    "sha256": "06ad6440322d6fdcaa67c2bd64bdde7d0cb584c163d9d9273622bc0a599f5779",
+    "bytes": 3592
+  },
+  "6.x/x86/tcz/src/libtheora/libtheora-1.1.1.tar.bz2": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/6.x/x86/tcz/src/libtheora/libtheora-1.1.1.tar.bz2",
+    "sha256": "b6ae1ee2fa3d42ac489287d3ec34c5885730b1296f0801ae577a35193d3affbc",
+    "bytes": 1903175
+  },
+  "6.x/x86/tcz/src/libtheora/libtheora.build": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/6.x/x86/tcz/src/libtheora/libtheora.build",
+    "sha256": "5164787e010a95edb57208688e2bd6b74f005b5398eada17c571bc47b1db8cb4",
+    "bytes": 3525
+  },
+  "6.x/x86/tcz/src/libvorbis/libvorbis-1.3.4.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/6.x/x86/tcz/src/libvorbis/libvorbis-1.3.4.tar.xz",
+    "sha256": "2f05497d29195dc23ee952a24ee3973a74e6277569c4c2eca0ec5968e541f372",
+    "bytes": 1091376
+  },
+  "6.x/x86/tcz/src/libvorbis/libvorbis.build": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/6.x/x86/tcz/src/libvorbis/libvorbis.build",
+    "sha256": "46fd41b37d2cc245736c9d50ce42907ef2d15e86be6acd43245c08614d5f5d12",
+    "bytes": 3605
+  },
+  "6.x/x86/tcz/src/popt/popt-1.16.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/6.x/x86/tcz/src/popt/popt-1.16.tar.gz",
+    "sha256": "e728ed296fe9f069a0e005003c3d6b2dde3d9cad453422a10d6558616d304cc8",
+    "bytes": 702769
+  },
+  "6.x/x86/tcz/src/popt/popt.build": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/6.x/x86/tcz/src/popt/popt.build",
+    "sha256": "5217240805dfb5adb6bbbc58ca9c94b8e6f652c867d8209df3c52a5d3b0b7a71",
+    "bytes": 4078
+  },
+  "8.x/x86/tcz/src/squashfs-tools/compile_squashfs-tools": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/8.x/x86/tcz/src/squashfs-tools/compile_squashfs-tools",
+    "sha256": "792a530155668a957149769935efe0e8ff760dd834aaace746b01fb66b44151d",
+    "bytes": 733
+  },
+  "8.x/x86/tcz/src/squashfs-tools/squashfs-tools_block_size.patch": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/8.x/x86/tcz/src/squashfs-tools/squashfs-tools_block_size.patch",
+    "sha256": "1a153b632846ea7bf21ba059b02b011dcf6ee32d7c00de5fec30635961336c94",
+    "bytes": 351
+  },
+  "8.x/x86/tcz/src/squashfs-tools/squashfs-tools_perms.patch": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/8.x/x86/tcz/src/squashfs-tools/squashfs-tools_perms.patch",
+    "sha256": "4d819479714456b0651d80d477ba8648f7c7eb6741c395ffd21567848edc2fe3",
+    "bytes": 465
+  },
+  "9.x/x86/tcz/src/libtasn1/compile_libtasn1": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/9.x/x86/tcz/src/libtasn1/compile_libtasn1",
+    "sha256": "5049698af9f2e7e87eb386db876a2de616a083c9184a0bfa7dec8a5a81a175b5",
+    "bytes": 3128
+  },
+  "9.x/x86/tcz/src/libtasn1/libtasn1-4.13.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/9.x/x86/tcz/src/libtasn1/libtasn1-4.13.tar.gz",
+    "sha256": "7e528e8c317ddd156230c4e31d082cd13e7ddeb7a54824be82632209550c8cca",
+    "bytes": 1891703
+  },
+  "9.x/x86/tcz/src/libxslt/compile_libxslt": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/9.x/x86/tcz/src/libxslt/compile_libxslt",
+    "sha256": "e01c81627d0f9479485a464449c48325ef036d1b1395cf72bcc584e780aba647",
+    "bytes": 446
+  },
+  "9.x/x86/tcz/src/libxslt/libxslt-1.1.32.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/9.x/x86/tcz/src/libxslt/libxslt-1.1.32.tar.gz",
+    "sha256": "526ecd0abaf4a7789041622c3950c0e7f2c4c8835471515fd77eec684a355460",
+    "bytes": 3440715
+  },
+  "15.x/x86/release/src/busybox/busybox-1.27.1-wget-make-default-timeout-configurable.patch": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/busybox/busybox-1.27.1-wget-make-default-timeout-configurable.patch",
+    "sha256": "a8f202fa9d26874cc99d47ca5aa8ae9fb4e4658d6e17a18be599e4ecde8c9eab",
+    "bytes": 1270
+  },
+  "15.x/x86/release/src/busybox/busybox-1.29.3_root_path.patch": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/busybox/busybox-1.29.3_root_path.patch",
+    "sha256": "0545dfa94703a69dd2b89e92cc385a5904988e4723195a6929b08db8a5498f28",
+    "bytes": 519
+  },
+  "15.x/x86/release/src/busybox/busybox-1.33.0_modprobe.patch": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/busybox/busybox-1.33.0_modprobe.patch",
+    "sha256": "abe67af6603f98910c249f8d22bed657271ab86c8bb35ec14b0ac3cfdda2104e",
+    "bytes": 3423
+  },
+  "15.x/x86/release/src/busybox/busybox-1.33.0_tc_depmod.patch": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/busybox/busybox-1.33.0_tc_depmod.patch",
+    "sha256": "3a2d2840a74badf71de1ed0a93fa84bb886705215f4388695df11ff04e0d85bd",
+    "bytes": 355
+  },
+  "15.x/x86/release/src/busybox/busybox-1.36.1.tar.bz2": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/busybox/busybox-1.36.1.tar.bz2",
+    "sha256": "b8cc24c9574d809e7279c3be349795c5d5ceb6fdf19ca709f80cde50e47de314",
+    "bytes": 2525473
+  },
+  "15.x/x86/release/src/busybox/busybox-1.36.1_config_nosuid": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/busybox/busybox-1.36.1_config_nosuid",
+    "sha256": "53438c5081a08c5546a9a405d1745370e6f2204c6b13a76237c9a9fd78463325",
+    "bytes": 33534
+  },
+  "15.x/x86/release/src/busybox/busybox-1.36.1_config_suid": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/busybox/busybox-1.36.1_config_suid",
+    "sha256": "029a8070f24807c63412cace04a773ea6d37feed270522bf5012f89b71b14ca0",
+    "bytes": 37704
+  },
+  "upstream/cabextract_1.2.orig.tar.gz": {
+    "url": "https://archive.debian.org/debian/pool/main/c/cabextract/cabextract_1.2.orig.tar.gz",
+    "sha256": "ae9c860a74fcea109887b4cf5de8fce575ac14737571520b14b84816f17125eb",
+    "bytes": 194006
+  },
+  "15.x/x86/release/src/busybox/compile_busybox": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/busybox/compile_busybox",
+    "sha256": "140e698b0e8aeb32f6bc5f767b492efc7a2be8b34f8b4347a44382812788a95f",
+    "bytes": 1248
+  },
+  "15.x/x86/release/src/toolchain/compile_tc15_x86": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/toolchain/compile_tc15_x86",
+    "sha256": "1bfbdeacc45026026f6f5b2373e7408f4ba56fda48d21914aad516fd310903a0",
+    "bytes": 31740
+  },
+  "15.x/x86/release/src/toolchain/e2fsprogs-1.47.0.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/toolchain/e2fsprogs-1.47.0.tar.gz",
+    "sha256": "6667afde56eef0c6af26684974400e4d2288ea49e9441bf5e6229195d51a3578",
+    "bytes": 9637717
+  },
+  "15.x/x86/release/src/toolchain/gcc-13.2.0.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/toolchain/gcc-13.2.0.tar.xz",
+    "sha256": "e275e76442a6067341a27f04c5c6b83d8613144004c0413528863dc6b5c743da",
+    "bytes": 87858592
+  },
+  "15.x/x86/release/src/toolchain/glibc-2.38-fhs-1.patch": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/toolchain/glibc-2.38-fhs-1.patch",
+    "sha256": "643552db030e2f2d7ffde4f558e0f5f83d3fabf34a2e0e56ebdb49750ac27b0d",
+    "bytes": 2804
+  },
+  "15.x/x86/release/src/toolchain/glibc-2.38-upstream_fixes-3.patch": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/toolchain/glibc-2.38-upstream_fixes-3.patch",
+    "sha256": "bf21557df0b0c522ed059a4b4d310f872758278c80a1228024e2d12065709b1a",
+    "bytes": 27342
+  },
+  "15.x/x86/release/src/toolchain/glibc-2.38.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/toolchain/glibc-2.38.tar.xz",
+    "sha256": "fb82998998b2b29965467bc1b69d152e9c307d2cf301c9eafb4555b770ef3fd2",
+    "bytes": 18913712
+  },
+  "15.x/x86/release/src/toolchain/gmp-6.3.0.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/toolchain/gmp-6.3.0.tar.xz",
+    "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898",
+    "bytes": 2094196
+  },
+  "upstream/libcap-2.25.tar.xz": {
+    "url": "https://www.kernel.org/pub/linux/libs/security/linux-privs/libcap2/libcap-2.25.tar.xz",
+    "sha256": "693c8ac51e983ee678205571ef272439d83afe62dd8e424ea14ad9790bc35162",
+    "bytes": 63672
+  },
+  "15.x/x86/release/src/toolchain/ncurses-6.4.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/toolchain/ncurses-6.4.tar.gz",
+    "sha256": "6931283d9ac87c5073f30b6290c4c75f21632bb4fc3603ac8100812bed248159",
+    "bytes": 3612591
+  },
+  "upstream/tiff-4.3.0.tar.gz": {
+    "url": "https://download.osgeo.org/libtiff/tiff-4.3.0.tar.gz",
+    "sha256": "0e46e5acb087ce7d1ac53cf4f56a09b221537fc86dfc5daaad1c2e89e1b37ac8",
+    "bytes": 2808254
+  },
+  "upstream/udev-174.tar.xz": {
+    "url": "https://www.kernel.org/pub/linux/utils/kernel/hotplug/udev-174.tar.xz",
+    "sha256": "3bbe91191189e9289928ed95a9ed6e727d34751c6756fff3040fafb8c6c02d66",
+    "bytes": 516516
+  },
+  "15.x/x86/release/src/toolchain/util-linux-2.39.2.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/toolchain/util-linux-2.39.2.tar.xz",
+    "sha256": "87abdfaa8e490f8be6dde976f7c80b9b5ff9f301e1b67e3899e1f05a59a1531f",
+    "bytes": 8362220
+  },
+  "15.x/x86/release/src/toolchain/zlib-1.3.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/toolchain/zlib-1.3.tar.gz",
+    "sha256": "ff0ba4c292013dbc27530b3a81e1f9a813cd39de01ca5e0f8bf355702efa593e",
+    "bytes": 1495873
+  },
+  "upstream/ffmpeg-6.1.2.tar.xz": {
+    "url": "https://ffmpeg.org/releases/ffmpeg-6.1.2.tar.xz",
+    "sha256": "3b624649725ecdc565c903ca6643d41f33bd49239922e45c9b1442c63dca4e38",
+    "bytes": 10466152
+  },
+  "upstream/ffmpeg-4.4.6.tar.xz": {
+    "url": "https://ffmpeg.org/releases/ffmpeg-4.4.6.tar.xz",
+    "sha256": "2290461f467c08ab801731ed412d8e724a5511d6c33173654bd9c1d2e25d0617",
+    "bytes": 9575932
+  },
+  "upstream/libmpeg2-0.5.1.tar.gz": {
+    "url": "https://distfiles.macports.org/libmpeg2/libmpeg2-0.5.1.tar.gz",
+    "sha256": "dee22e893cb5fc2b2b6ebd60b88478ab8556cb3b93f9a0d7ce8f3b61851871d4",
+    "bytes": 524776
+  }
+}

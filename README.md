@@ -18,3 +18,7 @@ iOS 离线游戏启动器 · 源码快照 1.0 (71)
 项目自有启动器代码采用 [GPL-2.0-or-later](LICENSE)。仅指定原生文件的原创部分适用 [FBNeo 链接例外](Arcade/EXCEPTION.txt)。该例外不覆盖 Web 代码和第三方组件。第三方代码保留各自的版权和条款，详见[组件声明](NukeBoyRelease/FJTX4Launcher/Web/legal)。
 
 FBNeo 原始材料适用[单独许可](Arcade/reference/src/license.txt)。包含该核心的项目不可牟利或为项目募捐，修改须公开。请在分发前独立检查所有依赖的许可条件。
+
+## 组件源码及重新链接
+
+[源码清单与复现步骤](RELINK.md) 提供固定版本的源码获取、哈希检查、WMA 解码器重新链接和 Wine 共享库替换测试。可单独验证这些组件。完整应用仍需补齐其余依赖和构建输入。
