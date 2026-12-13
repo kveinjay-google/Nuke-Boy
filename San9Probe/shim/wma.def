@@ -1,0 +1,21 @@
+LIBRARY koeiwma.dll
+EXPORTS
+WmaAudioClose @1
+WmaAudioGetCurrentPositionTime @2
+WmaAudioGetMinMaxVolume @3
+WmaAudioGetVersion @4
+WmaAudioGetVolume @5
+WmaAudioInitReport @6
+WmaAudioInitialize @7
+WmaAudioIsPausing @8
+WmaAudioIsPlaying @9
+WmaAudioNextPlay @10
+WmaAudioOpen @11
+WmaAudioPause @12
+WmaAudioPlay @13
+WmaAudioResume @14
+WmaAudioSetDelayTime @15
+WmaAudioSetVolume @16
+WmaAudioStop @17
+WmaAudioTermReport @18
+WmaAudioTerminate @19

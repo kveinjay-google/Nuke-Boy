@@ -1,0 +1,134 @@
+[
+  {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/gst-plugins-bad.tcz",
+    "file": "gst-plugins-bad.tcz",
+    "bytes": 1634304,
+    "sha256": "97e1994502130fbbeb0bf74bdbce90be1a7cb920c9e337198a3ccd3a2196773b"
+  },
+  {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/gst-plugins-bad.tcz.md5.txt",
+    "file": "gst-plugins-bad.tcz.md5.txt",
+    "bytes": 54,
+    "sha256": "ddc10824aa166db968b43a58bb2900d81ceb916bf12a002b056fbd244e1faa36"
+  },
+  {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/gst-plugins-bad.tcz.dep",
+    "file": "gst-plugins-bad.tcz.dep",
+    "bytes": 62,
+    "sha256": "665ef765bf8c8669bff8997bbdd5eb19066f777d470ed121263884ea3e1653b8"
+  },
+  {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/gst-plugins-good.tcz",
+    "file": "gst-plugins-good.tcz",
+    "bytes": 1556480,
+    "sha256": "2d295ce840428c813e776646e0805c8770bf53ba1d3ded7051ec2d5816ef191c"
+  },
+  {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/gst-plugins-good.tcz.md5.txt",
+    "file": "gst-plugins-good.tcz.md5.txt",
+    "bytes": 55,
+    "sha256": "8ed6c2e77650edfc9b24f8a9f599dc16d50e1243bb1fe47ec065c09d10e120ec"
+  },
+  {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/gst-plugins-good.tcz.dep",
+    "file": "gst-plugins-good.tcz.dep",
+    "bytes": 34,
+    "sha256": "73920f368e86238eb9d9bfe22e797c354a619ba6c2ccc672b1752f6585697278"
+  },
+  {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/gst-plugins-ugly.tcz",
+    "file": "gst-plugins-ugly.tcz",
+    "bytes": 143360,
+    "sha256": "417acf878afa6f3e8c469f7c7d527c10cb171cdcc818f955fffe8073500cf8e5"
+  },
+  {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/gst-plugins-ugly.tcz.md5.txt",
+    "file": "gst-plugins-ugly.tcz.md5.txt",
+    "bytes": 55,
+    "sha256": "a248444f6dd1eaa2254d8d08c05ac4f7cb09fbd9a9a8b9e439bd6f778f0336ce"
+  },
+  {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/gst-plugins-ugly.tcz.dep",
+    "file": "gst-plugins-ugly.tcz.dep",
+    "bytes": 70,
+    "sha256": "acc83da96de50e73187059b19318183e55f47ff5841292705aa95002f68989f4"
+  },
+  {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/libmpeg2.tcz",
+    "file": "libmpeg2.tcz",
+    "bytes": 61440,
+    "sha256": "b2e3453659c70fc7f4b663a239032cc4eb7e0754de67b9f890d096b729201ddc"
+  },
+  {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/libmpeg2.tcz.md5.txt",
+    "file": "libmpeg2.tcz.md5.txt",
+    "bytes": 47,
+    "sha256": "69fd4a10afe9dfb107429925692874998be2cc1687dfe033356fd2ca8a692197"
+  },
+  {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/libmpeg2.tcz.dep",
+    "file": "libmpeg2.tcz.dep",
+    "bytes": 10,
+    "sha256": "96d882f6b3645b35f7b41972c052fd7233bd834ef94ac2328b058d1399d0292d"
+  },
+  {
+    "file": "zig.tar.xz",
+    "url": "https://ziglang.org/download/0.13.0/zig-macos-aarch64-0.13.0.tar.xz",
+    "sha256": "46fae219656545dfaf4dce12fb4e8685cec5b51d721beee9389ab4194d43394c",
+    "bytes": 44892040
+  },
+  {
+    "file": "glib2-dev.tcz",
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/glib2-dev.tcz",
+    "sha256": "d13433e349d187856d114bfebf1d8a15d776f8119a7ab3f7680fca99bcb10990",
+    "bytes": 692224
+  },
+  {
+    "file": "gst-plugins-base-dev.tcz",
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/gst-plugins-base-dev.tcz",
+    "sha256": "b84c3c214129a3f58a865f0c324bddaa172b10e9f31326cd659f9fef950563c8",
+    "bytes": 323584
+  },
+  {
+    "file": "libmpeg2-dev.tcz",
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/libmpeg2-dev.tcz",
+    "sha256": "24c75a7383e861c4b1e964b1c36f2803dc45f0de92177205bf9d540e1ee2a1df",
+    "bytes": 61440
+  },
+  {
+    "file": "mpg123-dev.tcz",
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/tcz/mpg123-dev.tcz",
+    "sha256": "abb2d9426a252d1c577058d73baac50f810767f40506bed239e4c3bbf4561ff3",
+    "bytes": 73728
+  },
+  {
+    "file": "gst-plugins-good-1.16.2.tar.xz",
+    "url": "https://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-1.16.2.tar.xz",
+    "sha256": "40bb3bafda25c0b739c8fc36e48380fccf61c4d3f83747e97ac3f9b0171b1319",
+    "bytes": 3897172
+  },
+  {
+    "file": "gst-plugins-bad-1.16.2.tar.xz",
+    "url": "https://gstreamer.freedesktop.org/src/gst-plugins-bad/gst-plugins-bad-1.16.2.tar.xz",
+    "sha256": "f1cb7aa2389569a5343661aae473f0a940a90b872001824bc47fa8072a041e74",
+    "bytes": 4887812
+  },
+  {
+    "file": "gst-plugins-ugly-1.16.2.tar.xz",
+    "url": "https://gstreamer.freedesktop.org/src/gst-plugins-ugly/gst-plugins-ugly-1.16.2.tar.xz",
+    "sha256": "5500415b865e8b62775d4742cbb9f37146a50caecfc0e7a6fc0160d3c560fbca",
+    "bytes": 893964
+  },
+  {
+    "file": "gstreamer-dev.tcz",
+    "url": "http://tinycorelinux.net/15.x/x86/tcz/gstreamer-dev.tcz",
+    "sha256": "8e31ff714d1a5ce2de8bb4adf6389257425eb12331722006db3b46c859e7a4cb",
+    "bytes": 344064
+  },
+  {
+    "file": "libmpeg2-0.5.1.tar.gz",
+    "url": "https://distfiles.macports.org/libmpeg2/libmpeg2-0.5.1.tar.gz",
+    "sha256": "dee22e893cb5fc2b2b6ebd60b88478ab8556cb3b93f9a0d7ce8f3b61851871d4",
+    "bytes": 524776
+  }
+]

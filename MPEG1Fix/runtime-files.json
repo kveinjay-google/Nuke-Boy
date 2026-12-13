@@ -1,0 +1,46 @@
+{
+  "usr/lib/libmpeg2.so.0.link": {
+    "bytes": 32,
+    "sha256": "45ead5567f0012e0d4b2dfc43549dd2e0cdc81d8495d163ae434b271a8bd4d66"
+  },
+  "usr/lib/libgstcodecparsers-1.0.so.0.link": {
+    "bytes": 49,
+    "sha256": "aac805206f13e5473cd85ecc78f930b9b365c269056f6638edb66abbaf3dd1dd"
+  },
+  "usr/local/lib/libmpeg2.so.0.link": {
+    "bytes": 32,
+    "sha256": "45ead5567f0012e0d4b2dfc43549dd2e0cdc81d8495d163ae434b271a8bd4d66"
+  },
+  "usr/local/lib/libgstcodecparsers-1.0.so.0.1602.0": {
+    "bytes": 116156,
+    "sha256": "08f1acc96bd3f42acac404a5ddd4b6e2afb0b746b5d145ee6d366440b4d01010"
+  },
+  "usr/local/lib/libmpeg2.so.0.1.0": {
+    "bytes": 104768,
+    "sha256": "87349579499db8a682a4d532e72e89f13d6f94312ca4322762f10d98391217fc"
+  },
+  "usr/local/lib/libgstcodecparsers-1.0.so.0.link": {
+    "bytes": 49,
+    "sha256": "aac805206f13e5473cd85ecc78f930b9b365c269056f6638edb66abbaf3dd1dd"
+  },
+  "usr/local/lib/gstreamer-1.0/libgstaudioparsers.so": {
+    "bytes": 80776,
+    "sha256": "1ac68236bfd71468c19936ee6d37e390c9f0ee16d6631dbe244098a2b2fc9448"
+  },
+  "usr/local/lib/gstreamer-1.0/libgstmpeg2dec.so": {
+    "bytes": 99884,
+    "sha256": "813610e6b8e630bcb9cbfc2869b5e4e176eccb1ec0dd6013cc6cc3eb55b3a2c1"
+  },
+  "usr/local/lib/gstreamer-1.0/libgstvideoparsersbad.so": {
+    "bytes": 122480,
+    "sha256": "1f283b69242cfe05e4c26a591c3d7b5381c7e6952be8d580c231c1a1c319acee"
+  },
+  "usr/local/lib/gstreamer-1.0/libgstmpg123.so": {
+    "bytes": 79532,
+    "sha256": "e832e7727a4111582433887d82a9be34ad6230042341a2700de72278e34d4317"
+  },
+  "usr/local/lib/gstreamer-1.0/libgstmpegpsdemux.so": {
+    "bytes": 39016,
+    "sha256": "76dbb491447eb253f4d50c6a58e9d9340ddd72dfb8a6dbe7614cf30ac8d29d8f"
+  }
+}

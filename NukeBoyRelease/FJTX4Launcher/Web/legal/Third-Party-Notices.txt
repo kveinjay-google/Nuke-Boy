@@ -1,0 +1,39 @@
+NUKE BOY · 第三方组件与授权状态
+
+原生启动器中标注的自有部分适用 FBNeo-Linking-Exception.txt。该例外不包括 Web/launcher.js 中来自 The BoxedWine Team 的显示逻辑。
+启动器历史源码及 San9 WMA 适配代码标注 GPL-2.0-or-later。许可文本见 Launcher-GPL-2.0.txt。许可分别适用于对应代码，未对第三方组件变更授权。本地候选构建尚未完成对外分发许可核验。
+本应用不提供游戏 ROM 或游戏机 BIOS，不售卖游戏或收取测试费用。
+
+Boxedwine：GNU GPL v2（部分源码标注 or later），CPU 模拟及 WebAssembly 运行核心。
+Wine：主要为 GNU LGPL v2.1 或更新版本；兼容 Windows API 的运行环境。
+BrowserFS：MIT；本地文件系统适配，包含本项目修改。
+JSZip：选择 MIT 许可使用；ZIP 处理。
+FFmpeg：San9 的 nuke-wma.wasm 使用 FFmpeg 6.1.2（LGPL-2.1-or-later），未启用 GPL 和 nonfree 选项。源码 https://ffmpeg.org/releases/ffmpeg-6.1.2.tar.xz 。Emscripten 许可见 Emscripten-LICENSE.txt。Wine 根包内另有独立 i386 共享库 libavcodec.so.58.134.100 等，不能与此 WASM 共用版本声明。
+Noto Sans CJK TC 2.004、Liberation、Font Awesome 4.6.3 使用 SIL OFL 1.1。各字体版权和版本见 Fonts.txt，许可见 Noto-OFL.txt。Wine 字体另见 Wine-LGPL-2.1.txt。
+GeneralUser GS：作者自定音源许可，全文随附。
+glibc、Tiny Core 及 Wine 根文件系统中的其他组件：按各自许可，不可将整个根文件系统统一视作 Wine LGPL。
+
+相应许可全文见本页面其他条目。许可证全文不能替代对应源码、构建脚本、修改说明及额外分发授权。当前 App Store 候选版仍需完成这些材料与实际二进制的匹配，尤其是 Boxedwine/GPL 与商店分发条款的兼容性确认。
+
+开发资料中保存了逐文件 SHA-256 与待补授权清单。正式公开发行前必须给出可用的对应源码获取方式。仅有旧版启动器源码仓库不足以覆盖新版运行核心。
+
+MoltenVK — Apache License 2.0, https://github.com/KhronosGroup/MoltenVK . See MoltenVK-Apache-2.0.txt.
+
+Godot Engine 4.7.2 — MIT License
+Native iOS runtime for compatible imported Godot game resources. Source: https://github.com/godotengine/godot/tree/4.7.2-stable
+NUKE BOY host changes: external project loading, per-game save directory, CJK font fallback, contained view lifecycle and return-to-library. See Godot-LICENSE.txt and Godot-COPYRIGHT.txt for engine and third-party notices.
+
+MPEG playback compatibility (GStreamer 1.16.2)
+The MPEG program-stream demuxer and video/audio parsers are from the TinyCore15 x86 GStreamer packages. libgstmpg123 is built from unmodified upstream 1.16.2 sources using Zig0.13 targeting i386 Linux/glibc2.19. libgstmpeg2dec is derived from upstream 1.16.2 with the NUKE BOY native-WASM decoder bridge and timing instrumentation. The mpeg2dec plugin and libmpeg2 are GPL-2.0-or-later; the demuxer, parser and mpg123 plugin components are LGPL-2.1-or-later (see individual source notices). libmpeg2 0.5.1 copyright Michel Lespinasse, Aaron Holtzman and contributors.
+Upstream sources: https://gstreamer.freedesktop.org/src/ and https://libmpeg2.sourceforge.net/ . Exact source archives, TinyCore binary packages, hashes, build scripts and runtime member list are preserved in work/MPEG1Fix; this source distribution must accompany project releases. Existing WMV/FFmpeg libraries remain unchanged.
+
+NUKE BOY MPEG bridge (build57): libmpeg2 0.5.1 portable C is also compiled into the San11 WebAssembly core. Host changes provide a bounded per-open virtual decoder device, checked guest-memory transfers, and allocation-failure cleanup. The modified GStreamer plugin retains the x86 decoder when the device is unavailable. Source, COPYING, protocol and host tests: work/Boxedwine-upstream/lib/mpeg2, source/kernel/bwMpeg2Core.*, source/kernel/devs/devmpeg2.cpp, and work/MPEG1Fix/native-bridge. The build 57 manifest covers an earlier binary only. No game videos or game data are part of this component distribution.
+
+JSNES 3.1.0：Apache License 2.0；原始作者 Ben Firshman 及项目贡献者。来源 https://github.com/bfirsh/jsnes 。完整未修改的发行 JS 随应用离线打包，不使用 CDN、外部 JIT 或游戏 ROM。许可全文 JSNES-Apache-2.0.txt 随附。该宽松许可不代表应用中的其他核心已完成商店分发许可核验。
+
+Arcade / chips — Andre Weissflog, zlib/libpng license.
+https://github.com/floooh/chips — unmodified chips_common.h, clk.h, mem.h, z80.h and systems/namco.h. See Chips.txt. No arcade ROMs included.
+
+非商业街机扩展构建 · FinalBurn Neo (libretro/FBNeo)
+禁止使用 FBNeo 牟取金钱利益，项目不得征求捐赠。分发条件、旧版 MAME 条款及其他组件原文见 FBNeo.txt。libretro、libchdr、dr_libs、libspng、Zstandard 等附加声明见 Arcade-Dependencies.txt。
+https://github.com/libretro/FBNeo — see FBNeo.txt. The optional NUKE_FB configuration statically links the CPS and Neo Geo subsets. The base build excludes this core.

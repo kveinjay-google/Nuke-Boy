@@ -1,0 +1,36 @@
+# Integration notes · build 71
+
+Use a clean checkout on Apple Silicon with Xcode and the iOS SDK. Paths below start at the repository root. No game media are needed.
+
+## FBNeo
+
+The original libretro/FBNeo master tarball has Git archive ID 0f5d20dc8d202b508f188aeb3a84da2467d95ac8. Its original compressed digest is in Arcade/sources.sha256. A pinned codeload URL can produce a different archive prefix and gzip digest. Verify the Git archive ID before extracting.
+
+    cd Arcade
+    rev=0f5d20dc8d202b508f188aeb3a84da2467d95ac8
+    curl -fL "https://codeload.github.com/libretro/FBNeo/tar.gz/$rev" -o fb.tgz
+    test "$(gzip -dc fb.tgz | git get-tar-commit-id)" = "$rev" || exit 1
+    bash build-core.sh iphoneos
+    diff -u reference/src/burner/libretro/Makefile.nuke iphoneos/src/burner/libretro/Makefile.nuke
+    diff -u reference/src/dep/generated/driverlist.h iphoneos/src/dep/generated/driverlist.h
+    cd ..
+
+The local recipe combines CPS and Neo Geo rules. The only changed upstream regular files were gamelist.txt and src/dep/generated/driverlist.h. The added Makefile.nuke and both generated files are under reference. The app uses Arcade/Private.xcconfig to select this static build. Review the separate FBNeo and legacy MAME terms before distributing any binaries.
+
+## PC integration
+
+    git clone https://github.com/danoon2/Boxedwine.git Boxedwine-upstream
+    git -C Boxedwine-upstream checkout --detach "$(cat Boxedwine/BASE)"
+    git -C Boxedwine-upstream apply --check ../Boxedwine/local.patch
+    git -C Boxedwine-upstream apply ../Boxedwine/local.patch
+    cp -R Boxedwine/additions/. Boxedwine-upstream/
+
+See project/emscripten and tools/buildWine in that checkout. This patch describes the development tree. No claim of binary equivalence to both historical WASM builds is made.
+
+Wine source is wine-mirror/wine commit db11d0fe6a169c457e23d007e20404643d067aa8. Put the corresponding Git archive with a single root directory at Loading59/LinuxBuild/wine.tar.gz. Inspect compile.sh before use in an isolated Linux build environment. It installs system dependencies and cross-compiles the DirectSound module. The four patches are applied in script order. Wine/media.json lists the upstream web-v48 archive digest, changed files and pinned media inputs. Use the CRLF header under Wine for the X11 bridge.
+
+Use San9WmaDecoder with FFmpeg 6.1.2 and Emscripten. The independent i386 FFmpeg 4.4.6 recipe is in tools/buildWine/build_media_base.py. MPEG1Fix/build-plugins.py generates local compile commands before the native bridge build. Historical work/ paths in those notes refer to this checkout root.
+
+## Remaining build inputs
+
+Supply compatible Godot 4.7.2 iOS and MoltenVK static XCFrameworks under GodotNative/Templates. Additional Web runtime files, overlays, media and original interface assets are not included. Configure your own signing team and identifier for local development. No binary release is provided here.

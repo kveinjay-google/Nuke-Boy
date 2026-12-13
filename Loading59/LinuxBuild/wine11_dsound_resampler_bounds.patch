@@ -1,0 +1,183 @@
+--- a/dlls/dsound/mixer.c
++++ b/dlls/dsound/mixer.c
+@@ -514,42 +514,62 @@
+     }
+ }
+ 
++/* Never overwrite a live allocation or publish its size until allocation succeeds. */
++static BOOL dsound_reserve_mix_buffer(float **buffer, DWORD *allocated, ULONGLONG bytes)
++{
++    float *replacement;
++    if (!bytes || bytes > ~(DWORD)0 || bytes > ~(SIZE_T)0)
++    {
++        ERR("[NUKE_DSOUND_RESAMPLE_ERROR] invalid temporary buffer size %I64u\n", bytes);
++        return FALSE;
++    }
++    if (*buffer && bytes <= *allocated) return TRUE;
++    if (!(replacement = realloc(*buffer, (SIZE_T)bytes)))
++    {
++        ERR("[NUKE_DSOUND_ALLOCATION_FAILED] temporary buffer size %I64u; retaining previous buffer\n", bytes);
++        return FALSE;
++    }
++    *buffer = replacement;
++    *allocated = bytes;
++    return TRUE;
++}
++
+ static UINT cp_fields_resample(IDirectSoundBufferImpl *dsb, UINT count, DWORD *freqAccNum)
+ {
+-    UINT i, channel;
++    UINT i, channel, required_input, max_ipos;
+     UINT istride = dsb->pwfx->nBlockAlign;
+     UINT ostride = dsb->device->pwfx->nChannels * sizeof(float);
+-    UINT committed_samples = 0;
+-
+-    LONG64 freqAcc_start = *freqAccNum;
+-    LONG64 freqAcc_end = freqAcc_start + count * dsb->freqAdjustNum;
+-    UINT channels = dsb->mix_channels;
+-    UINT max_ipos = (freqAcc_start + count * dsb->freqAdjustNum) / dsb->freqAdjustDen;
+-
+-    UINT required_input = max(
+-            (freqAcc_start + (count - 1) * dsb->freqAdjustNum) / dsb->freqAdjustDen + FIR_WIDTH,
+-            (freqAcc_start + (count - 1 + FIR_WIDTH) * dsb->freqAdjustNum) / dsb->freqAdjustDen);
++    UINT committed_samples = 0, channels = dsb->mix_channels;
++    ULONGLONG freqAcc_start, freqAcc_end, last_input, padded_input, input_frames, len;
+     float *intermediate, *output, *itmp;
+ 
+-    DWORD len = required_input * channels;
+-    /* Allocate an output buffer for each channel with padding on both ends as
+-     * required by the resample function. Padding at the end of one channel
+-     * buffer is reused as a start padding for the next channel buffer. */
+-    len += FIR_WIDTH - 1 + (count + FIR_WIDTH - 1) * channels;
+-    len *= sizeof(float);
+-
++    if (!count) return 0;
++    if (!dsb->freqAdjustNum || !dsb->freqAdjustDen || !istride || !channels || channels > DS_MAX_CHANNELS)
++    {
++        ERR("[NUKE_DSOUND_RESAMPLE_ERROR] invalid rate/channel configuration\n");
++        return ~(UINT)0;
++    }
++    freqAcc_start = *freqAccNum % dsb->freqAdjustDen;
++    freqAcc_end = freqAcc_start + (ULONGLONG)count * dsb->freqAdjustNum;
++    last_input = (freqAcc_start + (ULONGLONG)(count - 1) * dsb->freqAdjustNum) / dsb->freqAdjustDen + FIR_WIDTH;
++    padded_input = (freqAcc_start + ((ULONGLONG)count - 1 + FIR_WIDTH) * dsb->freqAdjustNum) / dsb->freqAdjustDen;
++    input_frames = max(last_input, padded_input);
++    if (input_frames > ~(UINT)0 || freqAcc_end / dsb->freqAdjustDen >= ~(UINT)0)
++    {
++        ERR("[NUKE_DSOUND_RESAMPLE_ERROR] input frame range overflow\n");
++        return ~(UINT)0;
++    }
++    required_input = input_frames;
++    max_ipos = freqAcc_end / dsb->freqAdjustDen;
++    if (!secondarybuffer_is_audible(dsb))
++    {
++        *freqAccNum = freqAcc_end % dsb->freqAdjustDen;
++        return max_ipos;
++    }
++    len = (input_frames * channels + FIR_WIDTH - 1 + ((ULONGLONG)count + FIR_WIDTH - 1) * channels) * sizeof(float);
++    if (!dsound_reserve_mix_buffer(&dsb->device->cp_buffer, &dsb->device->cp_buffer_len, len))
++        return ~(UINT)0;
+     *freqAccNum = freqAcc_end % dsb->freqAdjustDen;
+-
+-    if (!secondarybuffer_is_audible(dsb))
+-        return max_ipos;
+-
+-    if (!dsb->device->cp_buffer) {
+-        dsb->device->cp_buffer = malloc(len);
+-        dsb->device->cp_buffer_len = len;
+-    } else if (len > dsb->device->cp_buffer_len) {
+-        dsb->device->cp_buffer = realloc(dsb->device->cp_buffer, len);
+-        dsb->device->cp_buffer_len = len;
+-    }
+ 
+     intermediate = dsb->device->cp_buffer;
+     output = intermediate + required_input * channels + FIR_WIDTH - 1;
+@@ -613,15 +633,17 @@
+     return count;
+ }
+ 
+-static void cp_fields(IDirectSoundBufferImpl *dsb, UINT count, DWORD *freqAccNum)
++static BOOL cp_fields(IDirectSoundBufferImpl *dsb, UINT count, DWORD *freqAccNum)
+ {
+     DWORD ipos, adv;
+ 
++    if (!count) return TRUE;
+     if (dsb->freqAdjustNum == dsb->freqAdjustDen)
+         adv = cp_fields_noresample(dsb, count); /* *freqAccNum is unmodified */
+     else
+         adv = cp_fields_resample(dsb, count, freqAccNum);
+ 
++    if (adv == ~(UINT)0) return FALSE;
+     ipos = dsb->sec_mixpos + adv * dsb->pwfx->nBlockAlign;
+     if (ipos >= dsb->buflen) {
+         if (dsb->playflags & DSBPLAY_LOOPING)
+@@ -639,6 +661,7 @@
+         if(dsb->committed_mixpos >= dsb->writelead)
+             dsb->use_committed = FALSE;
+     }
++    return TRUE;
+ }
+ 
+ /**
+@@ -669,21 +692,19 @@
+  *
+  * NOTE: writepos + len <= buflen. When called by mixer, MixOne makes sure of this.
+  */
+-static void DSOUND_MixToTemporary(IDirectSoundBufferImpl *dsb, DWORD frames)
+-{
+-	UINT size_bytes = frames * sizeof(float) * dsb->device->pwfx->nChannels;
++static BOOL DSOUND_MixToTemporary(IDirectSoundBufferImpl *dsb, DWORD frames)
++{
++	ULONGLONG size_bytes = (ULONGLONG)frames * sizeof(float) * dsb->device->pwfx->nChannels;
+ 	HRESULT hr;
+ 	int i;
+ 
+-	if (dsb->device->tmp_buffer_len < size_bytes || !dsb->device->tmp_buffer)
+-	{
+-		dsb->device->tmp_buffer_len = size_bytes;
+-		dsb->device->tmp_buffer = realloc(dsb->device->tmp_buffer, size_bytes);
+-	}
++	if (!frames) return TRUE;
++	if (!dsound_reserve_mix_buffer(&dsb->device->tmp_buffer, &dsb->device->tmp_buffer_len, size_bytes))
++		return FALSE;
+ 	if(dsb->put_aux == putieee32_sum)
+ 		memset(dsb->device->tmp_buffer, 0, dsb->device->tmp_buffer_len);
+ 
+-	cp_fields(dsb, frames, &dsb->freqAccNum);
++	if (!cp_fields(dsb, frames, &dsb->freqAccNum)) return FALSE;
+ 
+ 	if (size_bytes > 0) {
+ 		for (i = 0; i < dsb->num_filters; i++) {
+@@ -696,6 +717,7 @@
+ 				WARN("filter %u has no inplace object - unsupported\n", i);
+ 		}
+ 	}
++	return TRUE;
+ }
+ 
+ static void DSOUND_MixerVol(const IDirectSoundBufferImpl *dsb, INT frames)
+@@ -751,7 +773,7 @@
+ 
+ 	/* Resample buffer to temporary buffer specifically allocated for this purpose, if needed */
+ 	oldpos = dsb->sec_mixpos;
+-	DSOUND_MixToTemporary(dsb, frames);
++	if (!DSOUND_MixToTemporary(dsb, frames)) return 0;
+ 	ibuf = dsb->device->tmp_buffer;
+ 
+ 	if (secondarybuffer_is_audible(dsb)) {
+@@ -791,7 +813,14 @@
+ 	/* First try to mix to the end of the buffer if possible
+ 	 * Theoretically it would allow for better optimization
+ 	*/
+-	primary_done += DSOUND_MixInBuffer(dsb, mix_buffer, frames);
++	/* Bound working memory independently of sound duration and catch-up latency. */
++	while (primary_done < frames)
++	{
++		DWORD chunk = min(frames - primary_done, 4096), mixed;
++		mixed = DSOUND_MixInBuffer(dsb, mix_buffer + primary_done * dsb->device->pwfx->nChannels, chunk);
++		if (!mixed) break; /* Allocation failed: no stale data, keep position and retry next mixer pass. */
++		primary_done += mixed;
++	}
+ 
+ 	TRACE("total mixed data=%ld\n", primary_done);
+ 

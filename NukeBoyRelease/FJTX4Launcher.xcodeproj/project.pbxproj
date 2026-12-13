@@ -1,0 +1,262 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+ C30000000000000000000001 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C30000000000000000000002; };
+		A10000000000000000000021 /* App.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000016 /* App.swift */; };
+		A10000000000000000000022 /* ArchiveStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000017 /* ArchiveStore.swift */; };
+		A10000000000000000000023 /* LocalServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000018 /* LocalServer.swift */; };
+		A10000000000000000000024 /* Web in Resources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000019 /* Web */; };
+		B20000000000000000000001 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000002 /* Assets.xcassets */; };
+D40000000000000000000201 = {isa = PBXBuildFile; fileRef = D40000000000000000000101; };
+D40000000000000000000209 = {isa = PBXBuildFile; fileRef = D40000000000000000000109; };
+D40000000000000000000202 = {isa = PBXBuildFile; fileRef = D40000000000000000000102; };
+D40000000000000000000212 = {isa = PBXBuildFile; fileRef = D40000000000000000000112; };
+D40000000000000000000213 = {isa = PBXBuildFile; fileRef = D40000000000000000000113; };
+D40000000000000000000204 = {isa = PBXBuildFile; fileRef = D40000000000000000000104; };
+D40000000000000000000205 = {isa = PBXBuildFile; fileRef = D40000000000000000000105; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+ C30000000000000000000002 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		A10000000000000000000010 /* FJTX4Launcher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FJTX4Launcher.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000016 /* App.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		A10000000000000000000017 /* ArchiveStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArchiveStore.swift; sourceTree = "<group>"; };
+		A10000000000000000000018 /* LocalServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalServer.swift; sourceTree = "<group>"; };
+		A10000000000000000000019 /* Web */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Web; sourceTree = "<group>"; };
+		A10000000000000000000020 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B20000000000000000000002 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+D40000000000000000000101 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GodotRuntime.swift; sourceTree = "<group>"; };
+D40000000000000000000109 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveDiagnostics.swift; sourceTree = "<group>"; };
+D40000000000000000000102 = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.objcpp; path = NukeGodot.mm; sourceTree = "<group>"; };
+D40000000000000000000112 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = Arcade.c; sourceTree = "<group>"; };
+D40000000000000000000113 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArcadeRuntime.swift; sourceTree = "<group>"; };
+D40000000000000000000103 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = NukeGodot.h; sourceTree = "<group>"; };
+D40000000000000000000104 = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = "../GodotNative/Templates/libgodot.ios.release.xcframework"; sourceTree = SOURCE_ROOT; };
+D40000000000000000000105 = {isa = PBXFileReference; lastKnownFileType = wrapper.xcframework; path = "../GodotNative/Templates/MoltenVK.xcframework"; sourceTree = SOURCE_ROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A10000000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+ D40000000000000000000205,
+ D40000000000000000000204,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A10000000000000000000004 = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000015 /* FJTX4Launcher */,
+				A10000000000000000000005 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000010 /* FJTX4Launcher.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000015 /* FJTX4Launcher */ = {
+			isa = PBXGroup;
+			children = (
+				D40000000000000000000101,
+				D40000000000000000000109,
+ D40000000000000000000102,
+ D40000000000000000000112,
+ D40000000000000000000113,
+ D40000000000000000000103,
+ A10000000000000000000016 /* App.swift */,
+				A10000000000000000000017 /* ArchiveStore.swift */,
+				A10000000000000000000018 /* LocalServer.swift */,
+				A10000000000000000000019 /* Web */,
+				A10000000000000000000020 /* Info.plist */,
+ C30000000000000000000002 /* PrivacyInfo.xcprivacy */,
+                B20000000000000000000002 /* Assets.xcassets */,
+			);
+			path = FJTX4Launcher;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A10000000000000000000002 /* FJTX4Launcher */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000006 /* Build configuration list for PBXNativeTarget "FJTX4Launcher" */;
+			buildPhases = (
+				A10000000000000000000007 /* Sources */,
+				A10000000000000000000008 /* Frameworks */,
+				A10000000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = FJTX4Launcher;
+			productName = FJTX4Launcher;
+			productReference = A10000000000000000000010 /* FJTX4Launcher.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					A10000000000000000000002 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = A10000000000000000000003 /* Build configuration list for PBXProject "FJTX4Launcher" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = A10000000000000000000004;
+			productRefGroup = A10000000000000000000005 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000002 /* FJTX4Launcher */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A10000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+ C30000000000000000000001 /* PrivacyInfo.xcprivacy in Resources */,
+				A10000000000000000000024 /* Web in Resources */,
+                B20000000000000000000001 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A10000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D40000000000000000000201,
+				D40000000000000000000209,
+ D40000000000000000000202,
+ D40000000000000000000212,
+ D40000000000000000000213,
+ A10000000000000000000021 /* App.swift in Sources */,
+				A10000000000000000000022 /* ArchiveStore.swift in Sources */,
+				A10000000000000000000023 /* LocalServer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		A10000000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+ SWIFT_OBJC_BRIDGING_HEADER = FJTX4Launcher/NukeGodot.h;
+ CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+ OTHER_LDFLAGS = ("$(inherited)", "$(NUKE_PRIVATE_CORE)", "-ObjC", "-lc++", "-lz", "-liconv", "-framework", "Metal", "-framework", "MetalKit", "-framework", "CoreMotion", "-framework", "GameController", "-framework", "CoreHaptics", "-framework", "AudioToolbox", "-framework", "AVFoundation", "-framework", "CoreAudio", "-framework", "CoreVideo", "-framework", "CoreMedia", "-framework", "QuartzCore", "-framework", "Security", "-framework", "Network", "-framework", "SystemConfiguration");
+			};
+			name = Debug;
+		};
+		A10000000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_MODULES = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+ SWIFT_OBJC_BRIDGING_HEADER = FJTX4Launcher/NukeGodot.h;
+ CLANG_CXX_LANGUAGE_STANDARD = "c++17";
+ OTHER_LDFLAGS = ("$(inherited)", "$(NUKE_PRIVATE_CORE)", "-ObjC", "-lc++", "-lz", "-liconv", "-framework", "Metal", "-framework", "MetalKit", "-framework", "CoreMotion", "-framework", "GameController", "-framework", "CoreHaptics", "-framework", "AudioToolbox", "-framework", "AVFoundation", "-framework", "CoreAudio", "-framework", "CoreVideo", "-framework", "CoreMedia", "-framework", "QuartzCore", "-framework", "Security", "-framework", "Network", "-framework", "SystemConfiguration");
+			};
+			name = Release;
+		};
+		A10000000000000000000013 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 71;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FJTX4Launcher/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nukehour.nukeboy;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A10000000000000000000014 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 71;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = FJTX4Launcher/Info.plist;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.nukehour.nukeboy;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A10000000000000000000003 /* Build configuration list for PBXProject "FJTX4Launcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000011 /* Debug */,
+				A10000000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000006 /* Build configuration list for PBXNativeTarget "FJTX4Launcher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000013 /* Debug */,
+				A10000000000000000000014 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A10000000000000000000001 /* Project object */;
+}

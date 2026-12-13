@@ -1,0 +1,31 @@
+NUKE BOY — FBNeo linking exception v1 · 2026-12-13
+
+The NUKE BOY project copyright holders grant the following additional
+permission for their original contributions marked with this exception
+in App.swift, ActiveDiagnostics.swift, ArchiveStore.swift, LocalServer.swift,
+ArcadeRuntime.swift, Arcade.c, Arcade.h, GodotRuntime.swift, NukeGodot.h
+and NukeGodot.mm (the Covered Code), licensed under GPL-2.0-or-later.
+
+You may link the Covered Code, statically or dynamically, with FinalBurn
+Neo (FBNeo), including modified versions under the terms in FBNeo.txt,
+and distribute the resulting executable, notwithstanding the differences
+between those terms and the GPL. Solely for that combination, the GPL
+on the Covered Code need not be applied to FBNeo, and you may comply
+with FBNeo's restrictions on distribution of the combined executable.
+All GPL obligations for the Covered Code, including corresponding source
+and the recipients' rights to use, modify and redistribute the Covered
+Code separately under the GPL without those restrictions, remain intact.
+Keep this notice when relying on the exception.
+
+No permission is granted for any third-party contribution, included
+header, library, Web code, guest runtime, ROM or BIOS. You must comply
+independently with all other applicable licenses. No Apple-specific
+restrictions are authorized by this exception. You may extend this
+exception to your own changes, but are not obligated to do so. If you
+do not extend it, clearly identify the changes not covered. You may
+instead distribute the Covered Code under the GPL without this exception.
+
+中文摘要
+仅对上述文件中项目方有权授权的原创部分，允许与 FBNeo 静态或动态链接并分发组合程序。
+自有代码的 GPL 源码义务仍然有效。例外不覆盖第三方代码，不豁免 FBNeo 的非商业、
+禁止募捐、公开修改及保留许可等要求。完整条款见上文及随附的各项许可证。

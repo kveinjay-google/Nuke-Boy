@@ -1,0 +1,60 @@
+--- a/dlls/dsound/mixer.c
++++ b/dlls/dsound/mixer.c
+@@ -272,12 +272,53 @@
+     }
+ }
+ 
+-static inline float get_current_sample(const IDirectSoundBufferImpl *dsb,
++/* Decode PCM inside the resampling loop. This keeps the hot conversion path
++ * in SSE registers instead of crossing a float-returning i386 x87 callback. */
++static inline __attribute__((always_inline)) float dsound_read_pcm(const IDirectSoundBufferImpl *dsb,
++        const BYTE *buffer, DWORD buflen, DWORD pos, DWORD channel)
++{
++    const WAVEFORMATEX *format = dsb->pwfx;
++    UINT bytes = format->wBitsPerSample / 8;
++    DWORD offset;
++    UINT value;
++    float sample;
++    BOOL ieee = format->wFormatTag == WAVE_FORMAT_IEEE_FLOAT;
++    if (format->wFormatTag == WAVE_FORMAT_EXTENSIBLE)
++        ieee = IsEqualGUID(&((const WAVEFORMATEXTENSIBLE *)format)->SubFormat, &KSDATAFORMAT_SUBTYPE_IEEE_FLOAT);
++    if (!bytes || bytes > 4 || channel >= format->nChannels || !buffer || !buflen) return 0.0f;
++    if (pos >= buflen && !(dsb->playflags & DSBPLAY_LOOPING)) return 0.0f;
++    offset = pos % buflen;
++    if ((ULONGLONG)offset + (ULONGLONG)(channel + 1) * bytes > buflen) return 0.0f;
++    buffer += offset + channel * bytes;
++    value = buffer[0];
++    if (bytes >= 2) value |= (UINT)buffer[1] << 8;
++    if (bytes >= 3) value |= (UINT)buffer[2] << 16;
++    if (bytes >= 4) value |= (UINT)buffer[3] << 24;
++    if (ieee)
++    {
++        if (bytes != 4) return 0.0f;
++        memcpy(&sample, &value, sizeof(sample));
++        return sample;
++    }
++    if (bytes == 1) return ((INT)value - 128) / 128.0f;
++    if (bytes == 2) return (SHORT)value / 32768.0f;
++    if (bytes == 3) return ((INT)(value << 8)) / 2147483648.0f;
++    return (INT)value / 2147483648.0f;
++}
++
++static inline __attribute__((always_inline)) float get_current_sample(const IDirectSoundBufferImpl *dsb,
+         BYTE *buffer, DWORD buflen, DWORD mixpos, DWORD channel)
+ {
+-    if (mixpos >= buflen && !(dsb->playflags & DSBPLAY_LOOPING))
+-        return 0.0f;
+-    return dsb->get(dsb, buffer + (mixpos % buflen), channel);
++    float value = 0.0f;
++    DWORD c;
++    if (dsb->get == get_mono)
++    {
++        if (!dsb->pwfx->nChannels) return 0.0f;
++        for (c = 0; c < dsb->pwfx->nChannels; c++)
++            value += dsound_read_pcm(dsb, buffer, buflen, mixpos, c);
++        return value / dsb->pwfx->nChannels;
++    }
++    return dsound_read_pcm(dsb, buffer, buflen, mixpos, channel);
+ }
+ 
+ #ifdef __SSE__

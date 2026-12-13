@@ -1,0 +1,337 @@
+Font Awesome 4.6.3 by Dave Gandy — SIL OFL 1.1. https://github.com/FortAwesome/Font-Awesome/tree/v4.6.3
+Liberation / Noto / Font Awesome — see Noto-OFL.txt. Wine fonts — see Wine-LGPL-2.1.txt.
+
+LiberationSerif-Italic.ttf
+0d35a5bc89df644ed19d735b49cc7358fc8a5a01e45d26a896fd7e94123ed462
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.1.0
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+tahomabd.ttf
+179b60369ef2db0f81709946ecdd980d73e3543895a68660e5c0d606f8fa3567
+Copyright (c) 2004 Larry Snyder, Based on Bitstream Vera Sans Copyright (c) 2003 by Bitstream, Inc. Font renamed in accordance with former's license. Please do not contact Bitstream Inc. for any reason regarding this font.
+Version 0.001
+This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License along with this library; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+
+http://www.gnu.org/licenses/lgpl.html
+
+LiberationMono-Italic.ttf
+1971486ddd4ea9b293ce51e0695fb09891e0d7d7e5b9c33629285d54e831b31b
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.1.0
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+marlett.ttf
+1a9b951ca1815344050ae6158263991e2145918bc74ad65d82bc6ec4056a57d1
+Copyright (C) TransGaming Technologies. All rights reserved.
+Version 0.2 
+This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License along with this library; if not, write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
+
+http://www.gnu.org/licenses/lgpl.html
+
+wingding.ttf
+1e942a7b393024638f13b672d516c02a9423f61f7492ba86ee98bd5598707c45
+Copyright (C) 2013 Dmitry Timoshkov
+Version 001.000 
+This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License along with this library; if not, write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
+
+http://www.gnu.org/licenses/lgpl.html
+
+LiberationSans-BoldItalic.ttf
+24b7cf0d06040c9a1b16efc528dc2966a407288938dfa169ee7fe584140a3393
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.00.1
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+LiberationSerif-Regular.ttf
+26cd653d3312cee66f1d4f2c1065ba2ad324abd411b298f771bf7057e213d723
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.00.1
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+webdings.ttf
+494d00dacf0001e695a6f2a2cce545ae55364a399d8fa3cb8dc146bb3b3a958e
+Copyright (C) 2020 Dmitry Timoshkov
+Version 001.000
+This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License along with this library; if not, write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
+
+http://www.gnu.org/licenses/lgpl.html
+
+LiberationSans-BoldItalic.ttf
+4fdeaca784ee8ba486a2dac8955429846ffb1ee1dc97a313ee25685ec540e7dc
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.1.0
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+LiberationMono-Bold.ttf
+51024fd54bd726167996a9ed45ceb2ccae93be89a848045dd6b715856cb1561d
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.00.1
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+LiberationSerif-Regular.ttf
+58cbca46fd873e0fda7a2245c16889fae1613a3c86e9de0cd4373c5b47a15ebb
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.1.0
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+symbol.ttf
+5a74ee0b011869868c3729b70fd0ce461674f717c76b110e5b442756da5debba
+WineSymbol © (Jon Parshall for CodeWeavers). 2009.
+Version 1.1 February 3, 2009, initial release
+This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more details.
+
+A copy of the GNU Lesser General Public License is included in the Wine distribution in the file COPYING.LIB. If you did not receive this copy, write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
+http://www.gnu.org/licenses/lgpl.html
+
+LiberationMono-BoldItalic.ttf
+5c6776d9e926f0b7cb68eef9ad2a9bc9f59920e6d68c32663f782dd4d20e9279
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.1.0
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+LiberationSans-Italic.ttf
+7583415c6457c43648d7e2288573976ed5188353b66782c6e00ea09f467b9f27
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.1.0
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+LiberationSerif-BoldItalic.ttf
+78c2810297cd3d9adead7a2bc242b67a095576ae020f19373a8825e504f5c52d
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.00.1
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+LiberationSerif-Bold.ttf
+7a68170c1129e294639770c83f79033baaa59e384d561e979bbfc5ce11fc9854
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.00.1
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+LiberationMono-Italic.ttf
+7be4134e2499920a4d7013e0da9ed2d5bdaccf84825791368761c5cbbf5db48c
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.00.1
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+tahoma.ttf
+8385eb7b3930798411953b8789245ae47e9a9e8480f7f37ecb8da1d895363954
+Copyright (c) 2004 Larry Snyder, Based on Bitstream Vera Sans Copyright (c) 2003 by Bitstream, Inc. Font renamed in accordance with former's license. Please do not contact Bitstream Inc. for any reason regarding this font.
+Version 0.001
+This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License along with this library; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+
+http://www.gnu.org/licenses/lgpl.html
+
+LiberationSans-Regular.ttf
+839976c5631fa3a77a8e9170d76d15c07047c10d0f492547ca7c69c4aaf4df0d
+Digitized data copyright (c) 2010 Google Corporation. 
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.1.0
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+LiberationMono-BoldItalic.ttf
+a0d13334ec3450aa57da0f0dcb356dc18775417e3662a23af88c94c4ea557e42
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.00.1
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+LiberationMono-Regular.ttf
+a9b21391536aec1c8fad37f2d5f24750e7f2d63cd86bccbb2463b6e17005f52e
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.00.1
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+marlett.ttf
+aad07e54a0fa0571b9fd9d962499ca77df8a63c9c32d92911b54f4ae8c9f20c6
+Copyright (C) TransGaming Technologies. All rights reserved.
+Version 0.2
+This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License along with this library; if not, write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
+
+http://www.gnu.org/licenses/lgpl.html
+
+LiberationSerif-Italic.ttf
+ac0d2e385900315fbe12e0a175b5e22c8e8340f500d8b1e9b0e99c5ac065a1eb
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.00.1
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+LiberationSerif-Bold.ttf
+adee6797cc8a49b43331dbe075f1f17a5d59ed5f10376892fa4d1d9268272a2d
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.1.0
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+fontawesome-webfont.ttf
+ae19e2e4c04f2b04bf030684c4c1db8faf5c8fe3ee03d1e0c409046608b38912
+Copyright Dave Gandy 2016. All rights reserved.
+Version 4.6.3 2016
+http://fontawesome.io/license/
+
+LiberationMono-Bold.ttf
+b6a02bd48b0952b923db2c79f5de2b5c2fafcf39c8b2a8a56685eebaba0efcdd
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.1.0
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+LiberationMono-Regular.ttf
+c167f1b3eee09463f58470a47b9939c17c58ace9f63b6aecd35666bd038e0dba
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.1.0
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+tahomabd.ttf
+c29342ba99a04f983193756f01eb6de946fd4d33ba0bb7061aff11e70871b6f2
+Copyright (c) 2004 Larry Snyder, Based on Bitstream Vera Sans Copyright (c) 2003 by Bitstream, Inc. Font renamed in accordance with former's license. Please do not contact Bitstream Inc. for any reason regarding this font.
+Version 0.001
+This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License along with this library; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+
+http://www.gnu.org/licenses/lgpl.html
+
+tahoma.ttf
+c7cc96f6dad4b344ce9e1e26695a2add97bfc678b71cf2f160ded8269d985088
+Copyright (c) 2004 Larry Snyder, Based on Bitstream Vera Sans Copyright (c) 2003 by Bitstream, Inc. Font renamed in accordance with former's license. Please do not contact Bitstream Inc. for any reason regarding this font.
+Version 0.001
+This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License along with this library; if not, write to the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
+
+http://www.gnu.org/licenses/lgpl.html
+
+LiberationSans-Bold.ttf
+d723d5a272970aedf296ef6fc628180df6074bce7769701ea9e0d222c052668c
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.00.1
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+symbol.ttf
+d79da0fbd9a9f3cf806059bb1f2c9d7ce43dd9e3e4c7d4dcc5d9f2759b81196f
+WineSymbol © (Jon Parshall for CodeWeavers). 2009.
+Version 1.1 February 3, 2009, initial release
+This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU Lesser General Public License for more details.
+
+A copy of the GNU Lesser General Public License is included in the Wine distribution in the file COPYING.LIB. If you did not receive this copy, write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA.
+http://www.gnu.org/licenses/lgpl.html
+
+LiberationSans-Bold.ttf
+d92259b5bf71fed84359a3bff3bc4b3f1932339b33518702a4dd05c96308d7d0
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.1.0
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+NotoSansCJKtc-Regular.otf
+dce08bd4fd91aa8aa76ed8fea4b694c2dfb8550f67871e326843212ddbeb88b4
+© 2014-2021 Adobe (http://www.adobe.com/).
+Version 2.004;hotconv 1.0.118;makeotfexe 2.5.65603
+This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
+http://scripts.sil.org/OFL
+
+LiberationSans-Italic.ttf
+e27e6da1f5bbba630d635b8cc2916f84f195735865ea539687df962ae5a98e72
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.00.1
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+LiberationSans-Regular.ttf
+e5b0af421ea2bfbc1ac8d251d647268087ae82786234c57f757d1f0b90fa8b49
+Digitized data copyright (c) 2010 Google Corporation. 
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.00.1
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL
+
+wingding.ttf
+e83b33863156f6541526bf263ef8276137cbcf5aef899639ced999f0d6a6e2a2
+Copyright (C) 2013 Dmitry Timoshkov
+Version 001.000
+This library is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.
+
+This library is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+
+You should have received a copy of the GNU Lesser General Public License along with this library; if not, write to the Free Software Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301, USA
+
+http://www.gnu.org/licenses/lgpl.html
+
+LiberationSerif-BoldItalic.ttf
+eff3f2b9911f60d618f02b84d4f6bd95f2addc1bd3063ca92445015a53f868c7
+Digitized data copyright (c) 2010 Google Corporation.
+Copyright (c) 2012 Red Hat, Inc.
+Version 2.1.0
+Licensed under the SIL Open Font License, Version 1.1
+http://scripts.sil.org/OFL

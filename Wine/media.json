@@ -1,0 +1,77 @@
+{
+  "original": "be55b078d6937d4ad5d0fb45d152307121b193a6e51c43d7cab3ae26e001d64e",
+  "manifest": "wine11-webgl-filesystems-v48-rgb565-transfers-20261124",
+  "wineCommit": "db11d0fe6a169c457e23d007e20404643d067aa8",
+  "wineSourceArchive": "18aaee150ad540885b9706ae73ccf6febca904049de2792199a9dc18a2772e6a",
+  "unchanged": 4237,
+  "changedOrAdded": {
+    "opt/wine/lib/wine/i386-unix/dsound.dll.so": "750ce41fce15098abba451c061a0d225e08cbb1f6ead24d90fa99fd948c3d0fe",
+    "usr/lib/libgstcodecparsers-1.0.so.0.link": "aac805206f13e5473cd85ecc78f930b9b365c269056f6638edb66abbaf3dd1dd",
+    "usr/lib/libmpeg2.so.0.link": "45ead5567f0012e0d4b2dfc43549dd2e0cdc81d8495d163ae434b271a8bd4d66",
+    "usr/local/lib/gstreamer-1.0/libgstaudioparsers.so": "1ac68236bfd71468c19936ee6d37e390c9f0ee16d6631dbe244098a2b2fc9448",
+    "usr/local/lib/gstreamer-1.0/libgstmpeg2dec.so": "71d288e311566c52ad7dd18f4c28c0838b53c4984a95292e9ba998ebc22c1a85",
+    "usr/local/lib/gstreamer-1.0/libgstmpegpsdemux.so": "76dbb491447eb253f4d50c6a58e9d9340ddd72dfb8a6dbe7614cf30ac8d29d8f",
+    "usr/local/lib/gstreamer-1.0/libgstmpg123.so": "e832e7727a4111582433887d82a9be34ad6230042341a2700de72278e34d4317",
+    "usr/local/lib/gstreamer-1.0/libgstvideoparsersbad.so": "1f283b69242cfe05e4c26a591c3d7b5381c7e6952be8d580c231c1a1c319acee",
+    "usr/local/lib/libgstcodecparsers-1.0.so.0.1602.0": "08f1acc96bd3f42acac404a5ddd4b6e2afb0b746b5d145ee6d366440b4d01010",
+    "usr/local/lib/libgstcodecparsers-1.0.so.0.link": "aac805206f13e5473cd85ecc78f930b9b365c269056f6638edb66abbaf3dd1dd",
+    "usr/local/lib/libmpeg2.so.0.1.0": "87349579499db8a682a4d532e72e89f13d6f94312ca4322762f10d98391217fc",
+    "usr/local/lib/libmpeg2.so.0.link": "45ead5567f0012e0d4b2dfc43549dd2e0cdc81d8495d163ae434b271a8bd4d66"
+  },
+  "mediaInputs": {
+    "gst-plugins-good-1.16.2.tar.xz": [
+      "https://gstreamer.freedesktop.org/src/gst-plugins-good/gst-plugins-good-1.16.2.tar.xz",
+      "40bb3bafda25c0b739c8fc36e48380fccf61c4d3f83747e97ac3f9b0171b1319"
+    ],
+    "ffmpeg-4.4.6.tar.xz": [
+      "https://ffmpeg.org/releases/ffmpeg-4.4.6.tar.xz",
+      "2290461f467c08ab801731ed412d8e724a5511d6c33173654bd9c1d2e25d0617"
+    ],
+    "gst-libav-1.16.2.tar.xz": [
+      "https://gstreamer.freedesktop.org/src/gst-libav/gst-libav-1.16.2.tar.xz",
+      "c724f612700c15a933c7356fbeabb0bb9571fb5538f8b1b54d4d2d94188deef2"
+    ],
+    "gst-plugins-ugly-1.16.2.tar.xz": [
+      "https://gstreamer.freedesktop.org/src/gst-plugins-ugly/gst-plugins-ugly-1.16.2.tar.xz",
+      "5500415b865e8b62775d4742cbb9f37146a50caecfc0e7a6fc0160d3c560fbca"
+    ],
+    "pcre2-10.42.tar.bz2": [
+      "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.42/pcre2-10.42.tar.bz2",
+      "8d36cd8cb6ea2a4c2bb358ff6411b0c788633a2a45dabbf1aeb4b701d1b5e840"
+    ]
+  },
+  "ffmpegArgsMatch": true,
+  "gammaSourceMismatch": [],
+  "baseRecord": {
+    "revision": "31",
+    "base_url": "https://boxedwine.org/v2/28/TinyCore15WineBase.zip",
+    "base_sha256": "bb7bf1807721deafaf98dff10091f27b21e5471d357c7b07330b84cc299aee83",
+    "library": "usr/local/lib/libXxf86vm.so.1",
+    "gamma_bridge": {
+      "sources": {
+        "Xxf86vm.c": "0fa32dba32325ef4231f3e19f3980b2edfe9abf3bf8ee387ca7e778338cf24ac",
+        "X11_def.h": "3a5dac116ebdbddd8e4ff3950e8910e09c4da8b2a3f3105baf6eca3b1828fac8"
+      },
+      "sha256": "3eeee9f7566a082f5915b38d28fbb103782e783417faa45e1200f33d2ad6211a",
+      "command": [
+        "gcc",
+        "-Wall",
+        "-Werror",
+        "-Wno-return-type",
+        "-fPIC",
+        "-m32",
+        "-march=i586",
+        "-shared",
+        "-Wl,-soname,libXxf86vm.so.1",
+        "Xxf86vm.c",
+        "-o",
+        "$HOME/boxedwine-base-v31/x11-overlay/usr/local/lib/libXxf86vm.so.1",
+        "-lX11"
+      ],
+      "license": "GPL-2.0-or-later",
+      "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0"
+    },
+    "media_sources_url": "https://boxedwine.org/v2/28/TinyCore15WineBase-media-sources.zip"
+  },
+  "headerConversion": "X11_def.h LF to CRLF"
+}

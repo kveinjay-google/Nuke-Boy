@@ -1,0 +1,12 @@
+MPEG54 build inputs and reproduction
+
+Use Python3.13 with PySquashfsImage0.9.0 and pyelftools0.33. verified-inputs.json pins every downloaded package/header/source/tool archive by SHA-256. Retain the tested pre-update wine-root-before54.zip (SHA-256 be55b078d6937d4ad5d0fb45d152307121b193a6e51c43d7cab3ae26e001d64e). It is runtime software, not game data.
+
+1. Obtain the verified files from the URLs in verified-inputs.json. Verify SHA-256 before using them. Zig0.13.0 aarch64-macos is the compiler; do not silently update it.
+2. Extract zig.tar.xz into toolchain/. Run extract-build-inputs.py to extract the i386 SDK headers and GStreamer source trees. The project Wine root supplies existing shared-library link inputs.
+3. Run prepare-overlay.py to extract only the five selected prebuilt libraries/plugins. Run build-plugins.py to compile unmodified mpeg2dec and mpg123 source into two additional i386 plugins. config.h and compile-commands.json record configuration and exact commands.
+4. Run package-runtime.py without --probe. It adds missing SONAME links and the seven runtime binaries to the retained pre-update root, checks ZIP CRCs and verifies that every original member's bytes are unchanged. runtime-files.json records the complete additions.
+5. Restore the normal launcher.js before building. The Linux probe and its startup override are QA-only; no probe executable, GST_DEBUG override or INTERNAL_DIAGNOSTICS flag belongs in the distributed app.
+6. Run audit-package.py against the resulting app and verify the actual Wine game's video, sound data and return to title/menu. The standalone Linux probe did not pass on this emulator and is not evidence of success.
+
+Original upstream source archives, TinyCore package links/hashes, source/header inputs and build scripts are retained here. Upstream COPYING texts are bundled in the app license viewer. The libmpeg2/mpeg2dec GPL terms and other GStreamer LGPL terms must remain with distribution.
