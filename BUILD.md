@@ -33,6 +33,16 @@ Use San9WmaDecoder with FFmpeg 6.1.2 and Emscripten. The independent i386 FFmpeg
 
 ## Remaining build inputs
 
-Supply compatible Godot 4.7.2 iOS and MoltenVK static XCFrameworks under GodotNative/Templates. Additional Web runtime files, overlays, media and original interface assets are not included. Configure your own signing team and identifier for local development. No binary release is provided here.
+Supply compatible Godot 4.7.2 iOS and MoltenVK static XCFrameworks under GodotNative/Templates. Some Web runtime files, overlays and media must be built or fetched separately. Configure your own signing team and identifier for local development. No binary release is provided here.
 
 [Signed device validation and supplementary input manifest](Validation71/README.md)
+
+## Build 71 resource recovery
+
+Run `python3 Validation71/resources.py` to generate the font overlay and fetch the pinned sound bank and Wine overlay. The GeneralUser license and font notices are under Web/music and Web/legal. All downloaded bytes are verified against the historical SHA256 list.
+
+    export LLVM_BIN="$EMSDK/upstream/bin"
+    (cd San9Probe/shim && bash build.sh)
+    cp San9Probe/shim/koeiwma.dll NukeBoyRelease/FJTX4Launcher/Web/compat/san9/
+
+This uses Apple clang and Emscripten 5.0.7 LLD. The PE timestamp is fixed to that of the original link. The development bridge matched the reference SHA256. See [device verification](Validation71/device/README.md).

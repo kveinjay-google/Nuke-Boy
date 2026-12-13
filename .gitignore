@@ -92,3 +92,7 @@ __pycache__/
 /NukeBoyRelease/FJTX4Launcher/Web/art/help/import-v1.png
 /NukeBoyRelease/FJTX4Launcher/Web/compat/san9/koeiwma.dll
 /NukeBoyRelease/FJTX4Launcher/Web/compat/san9/decoder/nuke-wma.wasm
+
+/San9Probe/shim/*.obj
+/San9Probe/shim/*.dll
+/San9Probe/shim/*.lib
