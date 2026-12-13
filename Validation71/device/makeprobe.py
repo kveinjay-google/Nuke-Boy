@@ -5,6 +5,7 @@ rt=app/'Web/runtime'
 def enc(b):return base64.b64encode(b).decode()
 with zipfile.ZipFile(rt/'wine-root.zip') as z:
  files={n:enc(z.read(n)) for n in ['lib/ld-linux.so.2','lib/libm.so.6','lib/libpthread.so.0','lib/libc.so.6','lib/libdl.so.2','usr/local/lib/libavutil.so.56.70.100']}
+ for n in json.loads((Path(__file__).resolve().parents[2]/"Wine/public-base.json").read_text())["libraries"]:files[n]=enc(z.read(n))
 files['avtest']=enc(probe.read_bytes())
 (app/'probe.html').write_text('''<!doctype html><meta charset=utf-8><script src="Web/compat/san9/decoder/nuke-wma.js"></script><script src="probe.js"></script>''')
 (app/'probe.js').write_text('const files='+json.dumps(files)+', tone="'+enc(tone.read_bytes())+'", wma="'+enc((app/'Web/compat/san9/decoder/nuke-wma.wasm').read_bytes())+'", core="'+enc((rt/'boxedwine.wasm').read_bytes())+'";\n'+'''

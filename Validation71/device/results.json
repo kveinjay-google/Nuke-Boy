@@ -1,5 +1,6 @@
 {
   "base": {
+    "x11_loaded": 7,
     "version": 3688036,
     "compiler": "gcc -m32",
     "pcm_sha256": "d7f19a99d9008e9fcf1ee7c2ad7e34a3ad823e09f099d8ca02817fe695ea7688",
@@ -7,6 +8,7 @@
     "exit": 0
   },
   "modified": {
+    "x11_loaded": 7,
     "version": 3688036,
     "compiler": "zig cc",
     "pcm_sha256": "d7f19a99d9008e9fcf1ee7c2ad7e34a3ad823e09f099d8ca02817fe695ea7688",

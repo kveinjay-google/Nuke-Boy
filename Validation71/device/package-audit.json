@@ -1,33 +1,26 @@
 {
-  "build": 71,
-  "fbneo": true,
-  "licenseLinks": 24,
+  "files": 4469,
   "archives": [
-    [
-      "Web/overlay/chinese.zip",
-      13
-    ],
     [
       "Web/overlay/traditional-fonts.zip",
       2
     ],
     [
-      "Web/runtime/wine-overlay.zip",
-      204
-    ],
-    [
       "Web/runtime/wine-root.zip",
-      4568
+      4545
     ],
     [
       "Web/runtime/wine-root.zip!home/username/.wine/drive_c/ddraw/Shaders/shader-package.zip",
       168
     ]
   ],
-  "files": 4688,
   "chipCRCs": 71,
   "driverSizeCRCs": 33598,
+  "licenseLinks": 25,
   "issues": [],
+  "build": 71,
+  "fbneo": true,
   "distribution": "HOLD",
-  "scope": "Signed QA app, nested archive contents, names, selected signatures and whole-file chip CRCs. No general proof against hidden content."
+  "guest_sha256": "6d923ba2953da6cd4dbe94ebcef4f42cbdba892269c9b800bdf3c912e59a87e0",
+  "scope": "Signed QA device app. Includes nested archive checks, filename and known binary signatures, chip CRC and driver size/CRC checks. Not a complete content or licensing proof."
 }

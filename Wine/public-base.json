@@ -1,6 +1,61 @@
 {
   "url": "https://www.boxedwine.org/v2/59/TinyCore15Wine11.0-web.zip",
   "sha256": "eebff2c16a56800d8f7377055fb36860ca0ee5bfb942023c122c9fe66aeea7c1",
-  "assembled": "a93a79c5060fbda905ac80d14ca7d3b0d411ffd4b4fd9f11d1c57222285aa428",
-  "commit": "332eed878d5ade72751b5e114b0ef33697e68183"
+  "assembled": "6d923ba2953da6cd4dbe94ebcef4f42cbdba892269c9b800bdf3c912e59a87e0",
+  "commit": "332eed878d5ade72751b5e114b0ef33697e68183",
+  "libraries": {
+    "usr/local/lib/libX11.so.6.4.0": {
+      "name": "libX11.so.6.4.0",
+      "sha256": "1da377c77910ee505b7573ff34842b4dc67f8af5329f21bebf430a585614fc48"
+    },
+    "usr/local/lib/libXcursor.so.1.0.2": {
+      "name": "libXcursor.so.1",
+      "sha256": "c1fe8c915d93da5653d2b3f333b1f81c898aaea519962434f051351578456923"
+    },
+    "usr/local/lib/libXext.so.6.4.0": {
+      "name": "libXext.so.6",
+      "sha256": "da0a00a603e3e3c56209897bcc97f75d03889af3c6c614e1f329af3334bada4c"
+    },
+    "usr/local/lib/libXi.so.6.1.0": {
+      "name": "libXi.so.6.1.0",
+      "sha256": "d90a115057f40810e6a3483449e878a2ab2b8c72580bbac0b401be3a87895724"
+    },
+    "usr/local/lib/libXinerama.so.1.0.0": {
+      "name": "libXinerama.so.1",
+      "sha256": "963e76f9265c07816e9440fa240d276607740dede6bccf1ce0077b0937ae7a5d"
+    },
+    "usr/local/lib/libXrandr.so.2.2.0": {
+      "name": "libXrandr.so.2",
+      "sha256": "0bd8443fbb1fadada6a1b9fa9163417a4e94c9fd6d617376d4d3420c10fc0003"
+    },
+    "usr/local/lib/libXrender.so.1.3.0": {
+      "name": "libXrender.so.1",
+      "sha256": "ed950b5d230de3226aec51a84cb1a4b40c0116f3c9f6e5133431e78eefbf075b"
+    }
+  },
+  "omit": [
+    "sbin/loadcpufreq",
+    "sbin/lspcmcia.link",
+    "sbin/pccardctl",
+    "usr/bin/autoscan-devices",
+    "usr/bin/bcrypt",
+    "usr/bin/rotdash",
+    "usr/bin/sudo",
+    "usr/bin/sudoedit.link",
+    "usr/bin/zsync",
+    "usr/local/bin/mksquashfs",
+    "usr/local/bin/unsquashfs",
+    "usr/sbin/visudo",
+    "etc/pcmcia/",
+    "etc/pcmcia/config.opts",
+    "etc/sudoers",
+    "etc/udev/rules.d/60-pcmcia.rules",
+    "lib/udev/pcmcia-check-broken-cis",
+    "lib/udev/pcmcia-socket-startup",
+    "usr/lib/libsudo_noexec.so.link",
+    "usr/lib/libsysfs.so.2.0.1",
+    "usr/lib/libsysfs.so.2.link",
+    "usr/lib/libsysfs.so.link",
+    "usr/lib/sudo_noexec.so"
+  ]
 }

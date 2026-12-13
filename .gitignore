@@ -106,3 +106,5 @@ __pycache__/
 /MPEG1Fix/native-bridge/*.so
 /MPEG1Fix/native-bridge/*.o
 /Loading59/LinuxBuild/*.so
+
+/Wine/x11/*/

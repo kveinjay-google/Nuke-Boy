@@ -65,3 +65,4 @@ SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
 FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+2026-12-13 真机构建使用 Boxedwine Wine 11 web v59。七个 X11 桥接库从 Boxedwine 历史源码重新编译。源码提交、文件校验值及构建命令见公开仓库 Wine/x11。程序不使用 Tiny Core 作为宿主操作系统启动，候选包排除了硬件探测、启动动画、权限管理和系统维护及相关配置文件。具体差异见 Wine/public-base.json。FFmpeg 的独立重新链接说明见 RELINK.md。

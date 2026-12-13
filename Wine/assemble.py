@@ -1,4 +1,4 @@
-"""Repack the verified web-v48 base with only the twelve pinned changes."""
+"""Assemble the pinned device guest from the verified public base."""
 import hashlib,json,sys,zipfile
 from pathlib import Path
 here=Path(__file__).resolve().parent
@@ -26,8 +26,13 @@ for name,digest in manifest['changedOrAdded'].items():
         changes[name]=data
     else:
         changes[name]=checked(src,digest)
+for name,item in release['libraries'].items():
+    changes[name]=checked(here/'x11/built'/item['name'],item['sha256'])
+omit=set(release['omit'])
 with zipfile.ZipFile(base) as src, zipfile.ZipFile(out,'x') as dest:
+    if not omit.issubset(src.namelist()):raise ValueError('base file inventory changed')
     for i in src.infolist():
+        if i.filename in omit:continue
         data=changes.pop(i.filename,None)
         dest.writestr(i,src.read(i) if data is None else data)
     for name,data in sorted(changes.items()):

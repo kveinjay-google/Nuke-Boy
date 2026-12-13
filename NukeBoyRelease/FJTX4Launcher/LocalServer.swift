@@ -220,7 +220,6 @@ final class OfflineAssetHandler: NSObject, WKURLSchemeHandler, @unchecked Sendab
         case "", "index.html": return safeFile(game.profile.fc ? "fc/index.html":"index.html",root:webRoot)
         case "boxedwine/fs/FJTX4.zip": return safeFile("game.zip", root: gameRoot)
         case "boxedwine/fs/fullWine1.7.55-v8.zip": return safeFile("runtime/wine-root.zip", root: webRoot)
-        case "overlay/wine1.7.55-v8-min-online.zip": return safeFile("runtime/wine-overlay.zip", root: webRoot)
         default: return safeFile(relative.isEmpty ? "index.html" : relative, root: webRoot)
         }
     }

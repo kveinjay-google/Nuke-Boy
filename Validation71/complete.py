@@ -5,6 +5,10 @@ here=Path(__file__).resolve().parent
 pins=json.loads((here/'supplement.json').read_text())
 pins={k:v for k,v in pins.items() if not k.startswith('GodotNative/Templates/')}
 pins['NukeBoyRelease/FJTX4Launcher/Web/runtime/wine-root.zip']=json.loads((here.parent/'Wine/public-base.json').read_text())['assembled']
+for archived in ('overlay/chinese.zip','runtime/wine-overlay.zip'):
+    name='NukeBoyRelease/FJTX4Launcher/Web/'+archived
+    del pins[name]
+    if (here.parent/name).exists():raise ValueError('Use a clean checkout without '+archived)
 for file in (here.parent/'GodotNative/Templates').rglob('*'):
     if file.is_file() and file.name!='.DS_Store':
         key=file.relative_to(here.parent).as_posix()

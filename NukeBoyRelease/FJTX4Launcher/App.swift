@@ -3294,7 +3294,7 @@ private struct SilkBlackSurface:View {
 
 private struct NukeLegalView:View {
     @Environment(\.dismiss) private var dismiss
-    private let files=["Privacy-Policy.txt","Usage-and-Rights.txt","Third-Party-Notices.txt","Launcher-GPL-2.0.txt","FBNeo-Linking-Exception.txt","Arcade-Dependencies.txt","Fonts.txt","Emscripten-LICENSE.txt","MoltenVK-Apache-2.0.txt","JSNES-Apache-2.0.txt","Chips.txt","FBNeo.txt","Godot-LICENSE.txt","Godot-COPYRIGHT.txt","GStreamer-LGPL-2.1.txt","libmpeg2-GPL-2.0.txt","Boxedwine-GPL-2.0.txt","Wine-LGPL-2.1.txt","FFmpeg-LGPL-2.1.txt","BrowserFS-LICENSE.txt","JSZip-LICENSE.txt","Noto-OFL.txt","GeneralUser-GS-LICENSE.txt","glibc-copyright.txt"]
+    private let files=["Privacy-Policy.txt","Usage-and-Rights.txt","Third-Party-Notices.txt","Runtime-Licenses.txt","Launcher-GPL-2.0.txt","FBNeo-Linking-Exception.txt","Arcade-Dependencies.txt","Fonts.txt","Emscripten-LICENSE.txt","MoltenVK-Apache-2.0.txt","JSNES-Apache-2.0.txt","Chips.txt","FBNeo.txt","Godot-LICENSE.txt","Godot-COPYRIGHT.txt","GStreamer-LGPL-2.1.txt","libmpeg2-GPL-2.0.txt","Boxedwine-GPL-2.0.txt","Wine-LGPL-2.1.txt","FFmpeg-LGPL-2.1.txt","BrowserFS-LICENSE.txt","JSZip-LICENSE.txt","Noto-OFL.txt","GeneralUser-GS-LICENSE.txt","glibc-copyright.txt"]
     var body:some View {
         NavigationStack {
             List(files,id:\.self) {file in

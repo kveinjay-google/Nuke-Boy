@@ -41,7 +41,7 @@ Supply compatible Godot 4.7.2 iOS and MoltenVK static XCFrameworks under GodotNa
 
 ## Build 71 resource recovery
 
-Run `python3 Validation71/resources.py` to generate the font overlay and fetch the pinned sound bank and Wine overlay. The GeneralUser license and font notices are under Web/music and Web/legal. All downloaded bytes are verified against the historical SHA256 list.
+Run `python3 Validation71/resources.py` to generate the font overlay and fetch the pinned sound bank. The GeneralUser license and font notices are under Web/music and Web/legal. All downloaded bytes are verified against the historical SHA256 list.
 
     export LLVM_BIN="$EMSDK/upstream/bin"
     (cd San9Probe/shim && bash build.sh)

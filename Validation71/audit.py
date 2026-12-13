@@ -14,7 +14,7 @@ chips.update([0x91b64be3,0x94416d67,0xc2ea0cfd,0x9036d879,0x5a86cff2])
 names=set(re.findall(r'\("([^"]+)",0x',source))|set('neogeo.zip sm1.sm1 sp-s3.sp1 sfix.sfix 000-lo.lo pacman.zip mslug.zip dino.zip wof.zip dynwar.zip game.zip fixture.zip game.json saves.json probe.bin testflight.ipa'.split())
 names.update(re.findall(r'executableName:"([^"]+)"',source))
 names={n.lower() for n in names}
-allowed=['Web/runtime/wine-root.zip','Web/runtime/wine-overlay.zip','Web/overlay/chinese.zip','Web/overlay/traditional-fonts.zip']
+allowed=['Web/runtime/wine-root.zip','Web/overlay/traditional-fonts.zip']
 # Check named chip records in upstream drivers by size AND checksum.
 roms=set()
 for driver in (work/'Arcade/iphoneos/src/burn/drv').rglob('*.cpp'):
@@ -60,3 +60,10 @@ for name in ['koeiwma.dll','decoder/nuke-wma.wasm']:
 assert len(chips)>=70
 print(json.dumps(dict(files=len(records),archives=archives,chipCRCs=len(chips),driverSizeCRCs=len(roms),licenseLinks=len(linked),issues=issues),indent=2))
 assert not issues
+spec=json.loads((work/'Wine/public-base.json').read_text())
+guest=app/'Web/runtime/wine-root.zip'
+if sha(guest.read_bytes())!=spec['assembled']:raise ValueError('Unexpected guest archive')
+with zipfile.ZipFile(guest) as z:
+    if set(spec['omit']).intersection(z.namelist()):raise ValueError('Unexpected guest utility')
+    for name,record in spec['libraries'].items():
+        if sha(z.read(name))!=record['sha256']:raise ValueError(name)
