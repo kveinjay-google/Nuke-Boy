@@ -1,4 +1,4 @@
-# Physical iOS reconstruction · build 71
+# Physical iOS reconstruction · build 73
 
 This development path uses the public repository, third-party downloads and your own Apple development signing identity. It does not need a donor app, games, BIOS files or the historical 67-file mirror. It targets physical arm64 devices. Distribution remains on hold.
 
@@ -18,7 +18,7 @@ Use an empty checkout, Apple Silicon, Xcode with iOS 27.2 SDK, Python 3.13, SCon
 
     bash Validation71/device-build.sh
 
-The script checks 60 device inputs, builds Release, verifies the signature and scans the app including nested ZIPs. A successful scan does not prove the absence of all hidden content. Use [install instructions](Validation71/README.md) and [device checks](Validation71/device/README.md) only on a dedicated development installation.
+The script checks 60 device inputs, builds Release, verifies the signature and scans the app including nested ZIPs. A successful scan does not prove the absence of all hidden content. Use [installation instructions](INSTALL.zh-CN.md) and [device checks](Validation71/device/README.md) only on a dedicated development installation.
 
 ## Provenance and limits
 

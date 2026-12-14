@@ -1,3 +1,5 @@
+> Historical device test for build 71. For the current checkout follow [the installation guide](../INSTALL.zh-CN.md) or [DEVICE.md](../DEVICE.md).
+
 # Device validation · build 71
 
 Tested from a clean clone at 571878fecac945ab003eacfaa46551909f64b50a with additional local inputs. Distribution remains on hold. The manifest identifies 67 extra files including artwork, fonts, audio, runtime archives and engine templates. A checksum cannot supply the file or establish permission to distribute it.

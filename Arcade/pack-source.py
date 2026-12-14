@@ -7,7 +7,8 @@ arcade=Path(sys.argv[1]).resolve()
 tree=arcade/'iphoneos'
 lib=tree/'src/burner/libretro'
 def sha(data):return hashlib.sha256(data).hexdigest()
-assert sha((arcade/'fb.tgz').read_bytes())==(here/'sources.sha256').read_text().split()[0]
+accepted={line.split()[0] for line in (here/'sources.sha256').read_text().splitlines() if line.endswith('.tgz')}
+assert sha((arcade/'fb.tgz').read_bytes()) in accepted, 'Unverified FBNeo archive'
 objects=sorted(tree.rglob('*.o'))
 listed=subprocess.check_output(['ar','t',arcade/'iphoneos.a'],text=True).splitlines()
 assert objects and collections.Counter(p.name for p in objects)==collections.Counter(n for n in listed if not n.startswith('__.SYMDEF'))

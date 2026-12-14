@@ -1,4 +1,4 @@
-# Integration notes · build 71
+# Integration notes · build 73
 
 For the current physical-device build start with [DEVICE.md](DEVICE.md). The historical staging workflow is for comparison only.
 
@@ -6,7 +6,7 @@ Use a clean checkout on Apple Silicon with Xcode and the iOS SDK. Paths below st
 
 ## FBNeo
 
-The original libretro/FBNeo master tarball has Git archive ID 0f5d20dc8d202b508f188aeb3a84da2467d95ac8. Its original compressed digest is in Arcade/sources.sha256. A pinned codeload URL can produce a different archive prefix and gzip digest. Verify the Git archive ID before extracting.
+The original libretro/FBNeo master tarball has Git archive ID 0f5d20dc8d202b508f188aeb3a84da2467d95ac8. Its original compressed digest is in Arcade/sources.sha256. A pinned codeload URL can produce a different archive prefix and gzip digest. Verify the Git archive ID before extracting. Both known SHA-256 values are pinned in Arcade/sources.sha256. A new digest requires review before extraction.
 
     cd Arcade
     rev=0f5d20dc8d202b508f188aeb3a84da2467d95ac8
@@ -40,7 +40,7 @@ Supply compatible Godot 4.7.2 iOS and MoltenVK static XCFrameworks under GodotNa
 
 [Signed device validation and supplementary input manifest](Validation71/README.md)
 
-## Build 71 resource recovery
+## Build 73 resource recovery
 
 Run `python3 Validation71/resources.py` to generate the font overlay and fetch the pinned sound bank. The GeneralUser license and font notices are under Web/music and Web/legal. All downloaded bytes are verified against the historical SHA256 list.
 

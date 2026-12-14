@@ -1,10 +1,10 @@
-# NUKE BOY 71 · source inputs and relinking
+# NUKE BOY 73 · source inputs and relinking
 
 This development snapshot supplies two tested component-level workflows. It does not include an installable application or claim complete corresponding source for the whole distribution. Run in a fresh checkout. Do not modify a signed app in place.
 
 ## Source inputs
 
-Run from the checkout root with Python 3.11+, curl and space for approximately 245 MiB of downloaded inputs.
+Run from the checkout root with Python 3.11+, curl and space for approximately 265 MiB of downloaded inputs.
 
     python3 Wine/fetch-inputs.py inputs
     python3 Wine/fetch-inputs.py --check inputs

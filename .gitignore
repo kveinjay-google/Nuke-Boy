@@ -108,3 +108,8 @@ __pycache__/
 /Loading59/LinuxBuild/*.so
 
 /Wine/x11/*/
+/.venv/
+/graphics-src/
+/Loading59/LinuxBuild/wine.tar.gz
+/Validation71/__pycache__/
+/MPEG1Fix/build/

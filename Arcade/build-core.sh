@@ -4,7 +4,12 @@ target=arm64-apple-ios17.0
 if [ "$sdk" = iphonesimulator ]; then target=$target-simulator; fi
 root=$PWD
 path=$(xcrun --sdk "$sdk" --show-sdk-path)
-if [ ! -d "$sdk" ]; then mkdir "$sdk"; tar xzf fb.tgz -C "$sdk" --strip-components=1; fi
+if [ ! -d "$sdk" ]; then
+ digest=$(shasum -a 256 fb.tgz | cut -d ' ' -f1)
+ grep -Eq "^${digest}  fb(-0f5d20dc)?[.]tgz$" sources.sha256 || { echo "FBNeo archive checksum mismatch" >&2; exit 1; }
+ mkdir "$sdk"
+ tar xzf fb.tgz -C "$sdk" --strip-components=1
+fi
 cd "$sdk/src/burner/libretro"
 cat > Makefile.nuke <<'MAKE'
 include Makefile.cps12

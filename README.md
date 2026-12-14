@@ -4,6 +4,19 @@ iOS 离线游戏启动器 · 源码快照 1.0 (73)
 
 提供游戏库、导入管理、竖屏掌机、虚拟键盘与触摸板，以及 PC、FC、GBA 和街机运行环境的集成代码。请仅使用有权使用的本地文件。本仓库不提供游戏、ROM、BIOS、存档或下载入口。
 
+## 从源码安装
+
+**[中文分步教程 · 编译、签名、安装和续签](INSTALL.zh-CN.md)** · [许可与来源](LICENSES.zh-CN.md) · [English build notes](DEVICE.md)
+
+| 你的需求 | 从这里开始 |
+|---|---|
+| 第一次安装 | 准备 Apple Silicon Mac、Xcode、Debian 12 arm64 构建环境和自己的 Apple 账号，从教程第 1 节开始 |
+| 依赖已经准备好 | 在仓库根目录运行 `bash Validation71/local-device.sh check`，按第 6、7 节签名并安装 |
+| 只需续签 | 保留原团队、Bundle ID 和设备存档，重新构建并覆盖安装 |
+| 查阅源码交付及替换库方法 | [街机和图形依赖](SOURCE73.md) · [LGPL 重新链接](RELINK.md) |
+
+本项目目前采用源码方式提供。TestFlight 已暂停，不发布未签名 IPA。构建脚本不会上传应用或自动安装到手机。初次安装的游戏库为空。
+
 ## 源码范围
 
 - [iOS 启动器](NukeBoyRelease/FJTX4Launcher) 包括 Swift、原生桥接及 Web 交互层。Xcode 项目已移除开发团队配置。
