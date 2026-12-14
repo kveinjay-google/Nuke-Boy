@@ -5,9 +5,9 @@ import CryptoKit
 import zlib
 
 enum GamePlatform:String {
-    case pc="PC", fc="FC", arcade="街机", other="其他"
+    case pc="PC", fc="FC", gba="GBA", arcade="街机", other="其他"
     var symbol:String {
-        switch self {case .pc:return "desktopcomputer";case .fc:return "gamecontroller.fill";case .arcade:return "arcade.stick";case .other:return "square.stack.3d.up"}
+        switch self {case .pc:return "desktopcomputer";case .gba:return "gamecontroller";case .fc:return "gamecontroller.fill";case .arcade:return "arcade.stick";case .other:return "square.stack.3d.up"}
     }
 }
 
@@ -23,13 +23,15 @@ struct GameProfile: Codable, Equatable {
     let storedResources: Bool
     var platform:GamePlatform {
         switch id {
-        case "pacman","mslug","wof","dino","dynwar":return .arcade
+        case "pacman","mslug","wof","wofa","dino","dynwar":return .arcade
+        case "gba":return .gba
         case "fc":return .fc
         case "m3k41hd","m3k4196","fjtx4","rich4","san11pk","san9pk","mm7":return .pc
         default:return .other
         }
     }
     var arcade:Bool {platform == .arcade}
+    var gba:Bool {platform == .gba}
     var fc:Bool {platform == .fc}
     var nativeGodot:Bool {["m3k4196","m3k41hd"].contains(id)}
     #if NUKE_FB
@@ -37,6 +39,7 @@ struct GameProfile: Codable, Equatable {
         GameProfile(id:"mslug",title:"合金弹头",executableName:"mslug.zip",width:320,height:224,musicMode:"arcade",primaryAction:"arcade",readyReference:"",storedResources:false),
         GameProfile(id:"dino",title:"恐龙快打",executableName:"dino.zip",width:384,height:224,musicMode:"arcade",primaryAction:"arcade",readyReference:"",storedResources:false),
         GameProfile(id:"dynwar",title:"吞食天地",executableName:"dynwar.zip",width:384,height:224,musicMode:"arcade",primaryAction:"arcade",readyReference:"",storedResources:false),
+        GameProfile(id:"wofa",title:"吞食天地 II · 赤壁之战（亚洲版）",executableName:"wofa.zip",width:384,height:224,musicMode:"arcade",primaryAction:"arcade",readyReference:"",storedResources:false),
         GameProfile(id:"wof",title:"吞食天地 II · 赤壁之战",executableName:"wof.zip",width:384,height:224,musicMode:"arcade",primaryAction:"arcade",readyReference:"",storedResources:false)
     ]
     #else
@@ -45,6 +48,7 @@ struct GameProfile: Codable, Equatable {
     static let supported: [GameProfile] = extraBoards + [
 
         GameProfile(id:"pacman",title:"吃豆人",executableName:"pacman.zip",width:224,height:288,musicMode:"arcade",primaryAction:"arcade",readyReference:"",storedResources:false),
+        GameProfile(id:"gba",title:"Game Boy Advance",executableName:"game.gba",width:240,height:160,musicMode:"gba",primaryAction:"gba",readyReference:"",storedResources:false),
         GameProfile(id:"fc",title:"FC / NES",executableName:"game.nes",width:256,height:240,musicMode:"fc",primaryAction:"fc",readyReference:"",storedResources:false),
         GameProfile(id:"m3k41hd",title:"富甲天下4.1高清版",executableName:"m3k4launcher-0.13.39-portable.exe",width:1280,height:720,musicMode:"native",primaryAction:"click",readyReference:"",storedResources:false),
         GameProfile(id:"m3k4196",title:"富甲天下四高清版",executableName:"m3k4.1.196.exe",width:1280,height:720,musicMode:"native",primaryAction:"click",readyReference:"",storedResources:false),
@@ -69,7 +73,7 @@ struct GameArchive: Codable, Identifiable {
     }
     var profile: GameProfile {
         let base=GameProfile.supported.first { $0.id == profileID }!
-        guard base.fc else {return base}
+        guard base.fc || base.gba else {return base}
         return GameProfile(id:base.id,title:(name as NSString).deletingPathExtension,executableName:base.executableName,width:base.width,height:base.height,musicMode:base.musicMode,primaryAction:base.primaryAction,readyReference:base.readyReference,storedResources:base.storedResources)
     }
 }
@@ -139,6 +143,8 @@ struct GameZIP {
                     state.next_in=UnsafeMutablePointer(mutating:raw.bindMemory(to:Bytef.self).baseAddress);state.avail_in=uInt(data.count)
                     repeat {
                         let status=buffer.withUnsafeMutableBufferPointer { output->Int32 in state.next_out=output.baseAddress;state.avail_out=uInt(capacity);return inflate(&state,Z_NO_FLUSH)}
+                        // A full output block can coincide with the end of an input chunk.
+                        if status == Z_BUF_ERROR && state.avail_in == 0 && state.avail_out == uInt(capacity) && remaining > 0 { break }
                         guard status==Z_OK||status==Z_STREAM_END else {throw LauncherError.message("ZIP 解压失败：\(status)")}
                         let count=capacity-Int(state.avail_out);if count>0 {try emit(Data(buffer.prefix(count)))}
                         if status==Z_STREAM_END {ended=true;break}
@@ -309,7 +315,7 @@ enum ArchiveStore {
     private static func rawLibrary()->[GameArchive] {
         let dirs=(try? FileManager.default.contentsOfDirectory(at:libraryURL,includingPropertiesForKeys:nil)) ?? []
         return dirs.compactMap {dir->GameArchive? in
-            guard let data=try? Data(contentsOf:dir.appendingPathComponent("game.json")),let game=try? JSONDecoder().decode(GameArchive.self,from:data),game.id==dir.lastPathComponent,game.id.count==64,game.id.allSatisfy({$0.isHexDigit}),GameProfile.supported.contains(where:{$0.id==game.profileID}),FileManager.default.fileExists(atPath:dir.appendingPathComponent(game.profileID == "fc" ? "game.nes":"game.zip").path) else {return nil};return game
+            guard let data=try? Data(contentsOf:dir.appendingPathComponent("game.json")),let game=try? JSONDecoder().decode(GameArchive.self,from:data),game.id==dir.lastPathComponent,game.id.count==64,game.id.allSatisfy({$0.isHexDigit}),GameProfile.supported.contains(where:{$0.id==game.profileID}),FileManager.default.fileExists(atPath:dir.appendingPathComponent(game.profileID == "gba" ? "game.gba":game.profileID == "fc" ? "game.nes":"game.zip").path) else {return nil};return game
         }.sorted {a,b in a.importedAt==b.importedAt ? a.id<b.id:a.importedAt>b.importedAt}
     }
     static func library()->[GameArchive] {
@@ -480,6 +486,7 @@ enum ArchiveStore {
             ("tke_18.11c",0x020000,0xac6e307d),
             ("tke_19.12c",0x020000,0x068741db)
         ],
+        "wofa":[("tk2a_23c.8f",0x080000,0x2e024628),("tk2a_22c.7f",0x080000,0x900ad4cd)],
         "wof":[
             ("tk2e_23c.8f",0x080000,0x0d708505),
             ("tk2e_22c.7f",0x080000,0x608c17e3),
@@ -507,6 +514,12 @@ enum ArchiveStore {
             try zip.stream(entry){_ in}
         }
     }
+    static func wofParent()throws->URL {
+        guard let parent=library().first(where:{$0.profileID=="wof"}) else {throw LauncherError.message("亚洲版需要同时导入母版 wof.zip。")}
+        let url=root(for:parent).appendingPathComponent("game.zip")
+        try verifyBoard(GameZIP(url),id:"wof")
+        return url
+    }
     static var neoBIOS:URL {documents.appendingPathComponent("neogeo.zip")}
     static func importBIOS(_ url:URL)throws {
         let scoped=url.startAccessingSecurityScopedResource()
@@ -524,6 +537,7 @@ enum ArchiveStore {
         #if NUKE_FB
         let stem=zip.url.deletingPathExtension().lastPathComponent.lowercased()
         if let board=GameProfile.extraBoards.first(where:{$0.id==stem || fbChips[$0.id]?.first.map {chip in zip.entries.contains {$0.crc==chip.2 && $0.size==chip.1}}==true}) {
+            if board.id=="wofa" {_ = try wofParent()}
             try verifyBoard(zip,id:board.id)
             return [(board,board.executableName)]
         }
@@ -576,7 +590,7 @@ enum ArchiveStore {
         guard candidates.count==1 else {throw LauncherError.message(candidates.isEmpty ? "尚未识别此游戏。目前支持《富甲天下4》《大富翁4》《三国志11威力加强版》《三国志9威力加强版》《魔法门7》《富甲天下4.1》的完整 ZIP。街机仅支持美版 pacman 独立完整包。" : "ZIP 中发现多套游戏主程序，无法唯一确定对应资源，请每款游戏单独打包。")}
         try validateResources(zip,profileID:candidates[0].0.id,executable:candidates[0].1);return candidates[0]
     }
-    static let fcMappers:Set<Int>=[0,1,2,3,4,5,7,9,11,34,38,66,71,79,94,118,119,140,180,240,241]
+    static let fcMappers:Set<Int>=[0,1,2,3,4,5,7,9,11,34,38,66,71,74,79,94,118,119,140,180,240,241]
     static func validateFC(_ data:Data,expectedID:String?=nil)throws {
         guard data.count>=16,data.prefix(4)==Data([0x4e,0x45,0x53,0x1a]) else {throw LauncherError.message("不是有效的 iNES ROM。暂不支持 FDS、UNIF 或加密文件。")}
         guard data.count<=16*1024*1024,(data[7]&0x0f)==0 else {throw LauncherError.message("首版支持普通 iNES ROM，暂不支持 NES 2.0 或特殊主机格式。")}
@@ -593,36 +607,135 @@ enum ArchiveStore {
         try validateFC(data,expectedID:game.id)
         return data
     }
-    static func importFC(_ data:Data,name:String,progress:(Double,String)->Void)throws->GameArchive {
-        try validateFC(data)
+    static var gbaBIOS:URL {documents.appendingPathComponent("gba_bios.bin")}
+    static func validGBABIOS(_ data:Data)->Bool {
+        if data.count==220 {
+            return SHA256.hash(data:data).map {String(format:"%02x",$0)}.joined()=="96f8016c6af4bd0f278bf8839c6995779e14009c696f542c6d7cfdd12ed26035"
+        }
+        return data.count==16384 && data.withUnsafeBytes {crc32(0,$0.bindMemory(to:Bytef.self).baseAddress,16384)}==0x81977335
+    }
+    static func importGBABIOS(_ url:URL)throws {
+        let scoped=url.startAccessingSecurityScopedResource()
+        defer {if scoped {url.stopAccessingSecurityScopedResource()}}
+        let zip=try GameZIP(url)
+        let files=zip.entries.filter {$0.size==16384 || $0.size==220}
+        guard files.count==1,let entry=files.first,validGBABIOS(try zip.data(entry)) else {
+            throw LauncherError.message("请单独打包 16 KiB 原机 BIOS 或 GBA.js 开源引导文件。")
+        }
+        try zip.data(entry).write(to:gbaBIOS,options:.atomic)
+    }
+    static func validateGBA(_ data:Data)throws {
+        guard (192...33554432).contains(data.count),data[0xb2]==0x96,
+              data[0xa0...0xbd].reduce(UInt8(0x19),&+)==0 else {
+            throw LauncherError.message("GBA 卡带头校验失败或超过 32 MiB。")
+        }
+    }
+    static func checkGBA(_ game:GameArchive)throws {
+        let bytes=try Data(contentsOf:root(for:game).appendingPathComponent("game.gba"),options:.mappedIfSafe)
+        try validateGBA(bytes)
+        guard SHA256.hash(data:bytes).map({String(format:"%02x",$0)}).joined()==game.id else {throw LauncherError.message("卡带已变化，请重新导入。")}
+        guard let bios=try? Data(contentsOf:gbaBIOS),validGBABIOS(bios) else {
+            throw LauncherError.message("请先在游戏管理中导入自备的 gba_bios.zip（原机 BIOS 或 GBA.js 引导文件）。")
+        }
+    }
+    static func importCartridge(_ data:Data,gba:Bool=false,name:String,progress:(Double,String)->Void)throws->GameArchive {
+        if gba {try validateGBA(data)} else {try validateFC(data)}
+        let file=gba ? "game.gba":"game.nes", system=gba ? "GBA":"FC"
         let id=SHA256.hash(data:data).map {String(format:"%02x",$0)}.joined()
         if let game=library().first(where:{$0.id==id}) {return game}
         try FileManager.default.createDirectory(at:libraryURL,withIntermediateDirectories:true)
         let stage=libraryURL.appendingPathComponent(".import-"+UUID().uuidString,isDirectory:true)
         try FileManager.default.createDirectory(at:stage,withIntermediateDirectories:true)
         defer {try? FileManager.default.removeItem(at:stage)}
-        progress(0.4,"正在导入 FC 卡带…")
-        try data.write(to:stage.appendingPathComponent("game.nes"),options:.atomic)
-        let game=GameArchive(id:id,profileID:"fc",name:name,bytes:Int64(data.count),entries:1,executable:"game.nes",importedAt:Date())
+        progress(0.4,"正在导入 \(system) 卡带…")
+        try data.write(to:stage.appendingPathComponent(file),options:.atomic)
+        let game=GameArchive(id:id,profileID:gba ? "gba":"fc",name:name,bytes:Int64(data.count),entries:1,executable:file,importedAt:Date())
         try JSONEncoder().encode(game).write(to:stage.appendingPathComponent("game.json"),options:.atomic)
         try FileManager.default.moveItem(at:stage,to:libraryURL.appendingPathComponent(id,isDirectory:true))
-        progress(1,"FC 卡带已添加")
+        progress(1,"\(system) 卡带已添加")
         return game
+    }
+    // Accept only the matching Wofa translation manifest and its six patches.
+    // Neither patch contents nor game data are bundled with the application.
+    static let translationFiles=[
+        "22.ips":"0cdb7622caae02de4f1b593ac77e35787f95a0fb5038b50c057bd1442b0a7388",
+        "23.ips":"1797dec86e1225a6410646e2f4368aa079364448930274bfb89876360f13722b",
+        "5.ips":"d04d4b05f6fb777cd940bda4db2d9c4305213204a3377bd229f0816b2e65ac1d",
+        "6.ips":"167dee66864267b6eef1c1201453333c348a307ff282c9e4b465e35eb8e6857a",
+        "7.ips":"c8d069ce4495b5af2c5c604808f7a3c0e5ac3e27d2347346205b0acea64d00a6",
+        "8.ips":"385cc1ca21d4ed7436508580e649abce6b8842c96556c2a69bb310c0fe927498",
+        "wofa.dat":"6278f0e37b73dd2ca78149d51c412ad50feb116c982ff5a66938d66b566d4ea0"
+    ]
+    static func translation(_ directory:URL)throws->[String:Data] {
+        var result=[String:Data]()
+        for (file,digest) in translationFiles {
+            let url=directory.appendingPathComponent(file)
+            let info=try url.resourceValues(forKeys:[.isRegularFileKey,.fileSizeKey,.isSymbolicLinkKey])
+            guard info.isRegularFile==true,info.isSymbolicLink != true,(info.fileSize ?? Int.max)<100000 else {throw LauncherError.message("汉化补丁文件异常")}
+            let data=try Data(contentsOf:url)
+            guard SHA256.hash(data:data).map({String(format:"%02x",$0)}).joined()==digest else {throw LauncherError.message("汉化补丁版本不匹配")}
+            result[file]=data
+        }
+        return result
+    }
+    static func installTranslation(_ url:URL)throws {
+        guard let game=library().first(where:{$0.profileID=="wofa"}) else {throw LauncherError.message("汉化补丁需要先导入 wofa.zip 和 wof.zip")}
+        let contents=try translation(url.deletingLastPathComponent())
+        let destination=root(for:game).appendingPathComponent("wofa")
+        if FileManager.default.fileExists(atPath:destination.path) {_ = try translation(destination);return}
+        let temp=root(for:game).appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at:temp,withIntermediateDirectories:false)
+        defer {try? FileManager.default.removeItem(at:temp)}
+        for (name,data) in contents {try data.write(to:temp.appendingPathComponent(name))}
+        try FileManager.default.moveItem(at:temp,to:destination)
+    }
+    static func importCandidates(_ inputs:[URL])throws->[URL] {
+        let fm=FileManager.default
+        var files=[URL]()
+        for input in inputs {
+            if try input.resourceValues(forKeys:[.isDirectoryKey]).isDirectory != true {files.append(input);continue}
+            guard let items=fm.enumerator(at:input,includingPropertiesForKeys:[.isRegularFileKey,.isSymbolicLinkKey],options:[.skipsHiddenFiles,.skipsPackageDescendants]) else {throw LauncherError.message("无法读取文件夹")}
+            for case let item as URL in items {
+                if item.lastPathComponent=="__MACOSX" {items.skipDescendants();continue}
+                guard item.lastPathComponent=="wofa.dat" || ["gba","nes","zip"].contains(item.pathExtension.lowercased()) else {continue}
+                let info=try item.resourceValues(forKeys:[.isRegularFileKey,.isSymbolicLinkKey])
+                if info.isRegularFile==true && info.isSymbolicLink != true {files.append(item)}
+            }
+        }
+        func order(_ url:URL)->Int {
+            switch url.lastPathComponent.lowercased() {
+            case "neogeo.zip","gba_bios.zip":return 0
+            case "wofa.zip":return 2
+            case "wofa.dat":return 3
+            default:return 1
+            }
+        }
+        return files.sorted {order($0)<order($1)}
     }
     static func importArchive(_ source:URL,progress:@escaping(Double,String)->Void)throws->GameArchive {
         let scoped=source.startAccessingSecurityScopedResource();defer {if scoped {source.stopAccessingSecurityScopedResource()}}
+        if source.pathExtension.lowercased()=="gba" {
+            let handle=try FileHandle(forReadingFrom:source)
+            defer {try? handle.close()}
+            return try importCartridge(handle.read(upToCount:33554433) ?? Data(),gba:true,name:source.lastPathComponent,progress:progress)
+        }
         if source.pathExtension.lowercased() == "nes" {
             let size=try source.resourceValues(forKeys:[.fileSizeKey]).fileSize ?? 0
             guard size<=16*1024*1024 else {throw LauncherError.message("FC ROM 超过16 MiB限制。")}
             let handle=try FileHandle(forReadingFrom:source);defer {try? handle.close()}
-            return try importFC(handle.read(upToCount:16*1024*1024+1) ?? Data(),name:source.lastPathComponent,progress:progress)
+            return try importCartridge(handle.read(upToCount:16*1024*1024+1) ?? Data(),name:source.lastPathComponent,progress:progress)
         }
         let zip=try GameZIP(source)
         let roms=zip.entries.filter {$0.name.lowercased().hasSuffix(".nes") && !$0.name.split(separator:"/").contains(where:{$0=="__MACOSX" || $0.hasPrefix("._")})}
+        let gba=zip.entries.filter {$0.name.lowercased().hasSuffix(".gba") && !$0.name.split(separator:"/").contains(where:{$0=="__MACOSX" || $0.hasPrefix("._")})}
+        if !gba.isEmpty {
+            guard gba.count==1,roms.isEmpty,!zip.entries.contains(where:{$0.name.lowercased().hasSuffix(".exe")}) else {throw LauncherError.message("请单独打包一份 GBA 卡带。")}
+            return try importCartridge(zip.data(gba[0],maximumBytes:33554432),gba:true,name:(gba[0].name as NSString).lastPathComponent,progress:progress)
+        }
         if !roms.isEmpty {
             guard roms.count==1,roms[0].size<=16*1024*1024 else {throw LauncherError.message("请每次导入只含一份 .nes ROM 的 ZIP（最大16 MiB）。")}
             guard !zip.entries.contains(where:{$0.name.lowercased().hasSuffix(".exe")}) else {throw LauncherError.message("ZIP 同时含有 PC 程序和 FC ROM，请拆分后导入。")}
-            return try importFC(zip.data(roms[0]),name:(roms[0].name as NSString).lastPathComponent,progress:progress)
+            return try importCartridge(zip.data(roms[0],maximumBytes:16777216),name:(roms[0].name as NSString).lastPathComponent,progress:progress)
         }
         let variants=try identifyEntries(zip)
         let identified=variants[0]

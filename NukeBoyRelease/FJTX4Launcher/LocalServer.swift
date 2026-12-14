@@ -216,8 +216,10 @@ final class OfflineAssetHandler: NSObject, WKURLSchemeHandler, @unchecked Sendab
 
     private func file(for relative: String) -> URL? {
         switch relative {
+        case "game.gba" where game.profile.gba:return safeFile("game.gba",root:gameRoot)
+        case "gba_bios.bin" where game.profile.gba:return ArchiveStore.gbaBIOS
         case "game.nes" where game.profile.fc: return safeFile("game.nes",root:gameRoot)
-        case "", "index.html": return safeFile(game.profile.fc ? "fc/index.html":"index.html",root:webRoot)
+        case "", "index.html": return safeFile(game.profile.gba ? "gba/index.html":game.profile.fc ? "fc/index.html":"index.html",root:webRoot)
         case "boxedwine/fs/FJTX4.zip": return safeFile("game.zip", root: gameRoot)
         case "boxedwine/fs/fullWine1.7.55-v8.zip": return safeFile("runtime/wine-root.zip", root: webRoot)
         default: return safeFile(relative.isEmpty ? "index.html" : relative, root: webRoot)

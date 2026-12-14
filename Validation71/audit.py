@@ -6,7 +6,7 @@ work=base.parent
 project=work/'NukeBoyRelease'
 app=Path(sys.argv[1])
 if not __debug__:raise SystemExit("Run without -O")
-assert plistlib.loads((app/'Info.plist').read_bytes())['CFBundleVersion']=='71'
+assert plistlib.loads((app/'Info.plist').read_bytes())['CFBundleVersion']=='73'
 def sha(d):return hashlib.sha256(d).hexdigest()
 source=(project/'FJTX4Launcher/ArchiveStore.swift').read_text()
 chips={int(c,16) for c in re.findall(r'\("[^"]+",0x\w+,0x(\w+)',source)}
@@ -14,7 +14,7 @@ chips.update([0x91b64be3,0x94416d67,0xc2ea0cfd,0x9036d879,0x5a86cff2])
 names=set(re.findall(r'\("([^"]+)",0x',source))|set('neogeo.zip sm1.sm1 sp-s3.sp1 sfix.sfix 000-lo.lo pacman.zip mslug.zip dino.zip wof.zip dynwar.zip game.zip fixture.zip game.json saves.json probe.bin testflight.ipa'.split())
 names.update(re.findall(r'executableName:"([^"]+)"',source))
 names={n.lower() for n in names}
-allowed=['Web/runtime/wine-root.zip','Web/overlay/traditional-fonts.zip']
+allowed=['Web/legal/FBNeo-source.zip','Web/runtime/wine-root.zip','Web/overlay/traditional-fonts.zip']
 # Check named chip records in upstream drivers by size AND checksum.
 roms=set()
 for driver in (work/'Arcade/iphoneos/src/burn/drv').rglob('*.cpp'):
@@ -47,6 +47,16 @@ assert notice in linked
 for f in (project/'FJTX4Launcher').iterdir():
  if f.suffix in ('.swift','.c','.h','.mm'):
   assert notice in f.read_text().splitlines()[0] and f.name in (legal/notice).read_text()
+with zipfile.ZipFile(legal/'FBNeo-source.zip') as package:
+    members=package.namelist()
+    assert len(set(members))==len(members)
+    assert all(not Path(n).is_absolute() and '..' not in Path(n).parts for n in members)
+    deps=json.loads(package.read('dependencies.json'))
+    assert len(deps)==131
+    for group in deps.values():
+        for dep in group:
+            assert package.read('Arcade/iphoneos/'+dep)==(work/'Arcade/iphoneos'/dep).read_bytes(),dep
+    assert package.read('Arcade/iphoneos/src/license.txt')==(legal/'FBNeo.txt').read_bytes()
 assert (legal/'FBNeo.txt').read_bytes()==(work/'Arcade/iphoneos/src/license.txt').read_bytes()
 
 assert b'FBNeo' in (app/'FJTX4Launcher').read_bytes()

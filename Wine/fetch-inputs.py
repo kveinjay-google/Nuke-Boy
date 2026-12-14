@@ -4,8 +4,9 @@ from pathlib import Path
 p=argparse.ArgumentParser(description=__doc__)
 p.add_argument('directory',type=Path)
 p.add_argument('--check',action='store_true')
+p.add_argument('--graphics',action='store_true',help='Select v59 graphics sources instead of the Tiny Core ledger')
 args=p.parse_args()
-items=json.loads(Path(__file__).with_name('inputs.json').read_text())
+items=json.loads(Path(__file__).with_name('graphics.json' if args.graphics else 'inputs.json').read_text())
 for name,item in items.items():
  path=args.directory/name
  if not path.resolve().is_relative_to(args.directory.resolve()):raise ValueError(name)

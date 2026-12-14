@@ -21,6 +21,7 @@ python3 Wine/assemble.py MPEG1Fix/wine-root-before54.zip MPEG1Fix/overlay MPEG1F
 python3 GodotNative/device.py "$GODOT_TAR" "$IOS_ZIP" GodotNative/Templates
 python3 Validation71/complete.py
 (cd Arcade && bash build-core.sh iphoneos)
+python3 Arcade/pack-source.py Arcade "$web/legal/FBNeo-source.zip"
 xcodebuild -project NukeBoyRelease/FJTX4Launcher.xcodeproj -scheme FJTX4Launcher -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$DERIVED" -xcconfig Arcade/Private.xcconfig -jobs 3 DEVELOPMENT_TEAM="$TEAM" PRODUCT_BUNDLE_IDENTIFIER="$QA_ID" -allowProvisioningUpdates build
 app="$DERIVED/Build/Products/Release-iphoneos/FJTX4Launcher.app"
 codesign --verify --deep --strict "$app"

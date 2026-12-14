@@ -15,7 +15,7 @@ drivers:
 	perl $(FBNEO_SCRIPTS_DIR)/gamelist.pl -o $(FBNEO_GENERATED_DIR)/driverlist.h -l $(MAIN_FBNEO_DIR)/../gamelist.txt $(SOURCES_CXX)
 MAKE
 build() {
- make -j3 platform=ios-arm64 IOSSDK="$path" CC="clang -target $target -isysroot $path" CXX="clang++ -target $target -isysroot $path" SUBSET=nuke STATIC_LINKING=1 TARGET="$root/$sdk.a" EXTERNAL_ZLIB=1 INCLUDE_CHD_SUPPORT=1 INCLUDE_7Z_SUPPORT=0 "$@"
+ make -j3 GIT_VERSION=0db1ffd GIT_DATE= platform=ios-arm64 IOSSDK="$path" CC="clang -target $target -isysroot $path" CXX="clang++ -target $target -isysroot $path" SUBSET=nuke STATIC_LINKING=1 TARGET="$root/$sdk.a" EXTERNAL_ZLIB=1 INCLUDE_CHD_SUPPORT=1 INCLUDE_7Z_SUPPORT=0 "$@"
 }
 sed -n "213,235p" Makefile.common | sed "s/^[[:space:]]*//" >> Makefile.nuke
 build drivers

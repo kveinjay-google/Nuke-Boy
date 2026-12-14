@@ -14,7 +14,28 @@ private struct BoardSave:Codable {
     private var board:OpaquePointer?
     private var workDir:URL?
     private var fbOpen=false
-    private var action:UInt32=0
+    // Capture edges between display callbacks. Each action advances independently
+    // on emulated frames, including catch-up frames on a slow display.
+    private struct ActionLatch {
+        var held=false, active=false
+        var presses=0, extraFrame=false
+        mutating func set(_ down:Bool) {
+            if down && !held {presses=min(presses+1,8)}
+            held=down
+        }
+        mutating func sample()->Bool {
+            if extraFrame {extraFrame=false;return true}
+            if active && (presses>0 || !held) {active=false;return false}
+            if !active && presses>0 {presses-=1;active=true;extraFrame=true}
+            return active
+        }
+    }
+    private var actions=[ActionLatch](repeating:ActionLatch(),count:10)
+    private func sampleActions()->UInt32 {
+        var pad:UInt32=0
+        for bit in [0,1,8,9] where actions[bit].sample() {pad |= 1<<bit}
+        return pad
+    }
     private var hz=60.0
     private var size:Int {fbOpen ? nf_size():nb_state_size()}
     private let game:GameArchive
@@ -57,12 +78,25 @@ private struct BoardSave:Codable {
             func alias(_ original:URL,_ destination:URL)throws {
                 try fm.linkItem(at:original,to:destination)
             }
+            if game.profileID=="wofa" {
+                try alias(ArchiveStore.wofParent(),root.appendingPathComponent("wof.zip"))
+            }
             if game.profileID=="mslug" {
                 guard fm.fileExists(atPath:ArchiveStore.neoBIOS.path) else {throw LauncherError.message("请在游戏管理中导入自备的 neogeo.zip BIOS，再启动合金弹头。")}
                 try alias(ArchiveStore.neoBIOS,root.appendingPathComponent("neogeo.zip"))
             }
             try alias(zip.url,path)
-            guard nf_open(path.path) else {throw LauncherError.message("FBNeo 无法载入 "+game.profile.executableName+"，请检查母版和 BIOS。")}
+            var launch=path
+            let patches=ArchiveStore.root(for:game).appendingPathComponent("wofa")
+            if game.profileID=="wofa",fm.fileExists(atPath:patches.path) {
+                let local=root.appendingPathComponent("wofa")
+                try fm.createDirectory(at:local,withIntermediateDirectories:false)
+                for (file,bytes) in try ArchiveStore.translation(patches) {
+                    try bytes.write(to:local.appendingPathComponent(file))
+                }
+                launch=local.appendingPathComponent("wofa.dat")
+            }
+            guard nf_open(launch.path) else {throw LauncherError.message("FBNeo 无法载入 "+game.profile.executableName+"，请检查母版和 BIOS。")}
             fbOpen=true
             hz=nf_fps()
             guard hz>40,hz<75,nf_rate()>8000,nf_rate()<96000,let pcm=AVAudioFormat(standardFormatWithSampleRate:nf_rate(),channels:1) else {throw LauncherError.message("街机音画参数异常")}
@@ -124,7 +158,7 @@ private struct BoardSave:Codable {
         nb_free(board)
         if let workDir {try? FileManager.default.removeItem(at:workDir)}
     }
-    func clear(){stick=0;keys=0;action=0;coin=0;start=0}
+    func clear(){stick=0;keys=0;actions=Array(repeating:ActionLatch(),count:10);coin=0;start=0}
     func move(_ v:CGSize) {
         if fbOpen {
             stick=(v.width < -0.32 ? 2:v.width>0.32 ? 4:0)
@@ -143,7 +177,7 @@ private struct BoardSave:Codable {
     }
     func button(_ name:String,_ down:Bool) {
         guard let bit=([ "A":0,"B":8,"C":1,"D":9] as [String:Int])[name] else {if down {pulse(name)};return}
-        if down {action |= 1<<bit} else {action &= ~(1<<bit)}
+        actions[bit].set(down)
     }
     func pulse(_ name:String) {
         if name=="投币" {coin=5}
@@ -158,7 +192,7 @@ private struct BoardSave:Codable {
             var mask=stick==0 ? keys:stick
             if coin>0 {mask|=32;coin-=1}
             if start>0 {mask|=64;start-=1}
-            var pad=action
+            var pad=sampleActions()
             for (source,dest) in [(0,4),(1,6),(2,7),(3,5),(5,2),(6,3)] where mask & (1<<source) != 0 {pad |= 1<<dest}
             let count=fbOpen ? nf_frame(pad,&pixels,&samples):nb_frame(board,mask,&pixels,&samples)
             if count>0,engine.isRunning,queued<4,let buf=AVAudioPCMBuffer(pcmFormat:format,frameCapacity:AVAudioFrameCount(count)) {

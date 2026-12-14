@@ -11071,17 +11071,20 @@ class Mapper119 extends mapper4 {
     this.chrRamSlots = [-1, -1, -1, -1, -1, -1, -1, -1];
   }
 
+  // NUKE BOY modification: mapper 74 maps banks 8/9 to CHR RAM.
+  usesRam(arg) { return !!(arg & 0x40); }
+  romBank(arg) { return arg & 0x3f; }
   executeCommand(cmd, arg) {
     switch (cmd) {
       case mapper4.CMD_SEL_2_1K_VROM_0000: {
         // Select 2 consecutive 1KB banks at $0000/$0400 (or $1000/$1400)
         let base = this.chrAddressSelect === 0 ? 0x0000 : 0x1000;
-        if (arg & 0x40) {
+        if (this.usesRam(arg)) {
           let bank = arg & 0x06; // 2KB-aligned within CHR RAM
           this.load1kChrRamBank(bank, base);
           this.load1kChrRamBank(bank + 1, base + 0x0400);
         } else {
-          let bank = arg & 0x3f;
+          let bank = this.romBank(arg);
           this.saveChrRamSlot(base);
           this.saveChrRamSlot(base + 0x0400);
           this.chrRamSlots[base >> 10] = -1;
@@ -11094,12 +11097,12 @@ class Mapper119 extends mapper4 {
 
       case mapper4.CMD_SEL_2_1K_VROM_0800: {
         let base = this.chrAddressSelect === 0 ? 0x0800 : 0x1800;
-        if (arg & 0x40) {
+        if (this.usesRam(arg)) {
           let bank = arg & 0x06;
           this.load1kChrRamBank(bank, base);
           this.load1kChrRamBank(bank + 1, base + 0x0400);
         } else {
-          let bank = arg & 0x3f;
+          let bank = this.romBank(arg);
           this.saveChrRamSlot(base);
           this.saveChrRamSlot(base + 0x0400);
           this.chrRamSlots[base >> 10] = -1;
@@ -11112,48 +11115,48 @@ class Mapper119 extends mapper4 {
 
       case mapper4.CMD_SEL_1K_VROM_1000: {
         let base = this.chrAddressSelect === 0 ? 0x1000 : 0x0000;
-        if (arg & 0x40) {
+        if (this.usesRam(arg)) {
           this.load1kChrRamBank(arg & 0x07, base);
         } else {
           this.saveChrRamSlot(base);
           this.chrRamSlots[base >> 10] = -1;
-          this.load1kVromBank(arg & 0x3f, base);
+          this.load1kVromBank(this.romBank(arg), base);
         }
         break;
       }
 
       case mapper4.CMD_SEL_1K_VROM_1400: {
         let base = this.chrAddressSelect === 0 ? 0x1400 : 0x0400;
-        if (arg & 0x40) {
+        if (this.usesRam(arg)) {
           this.load1kChrRamBank(arg & 0x07, base);
         } else {
           this.saveChrRamSlot(base);
           this.chrRamSlots[base >> 10] = -1;
-          this.load1kVromBank(arg & 0x3f, base);
+          this.load1kVromBank(this.romBank(arg), base);
         }
         break;
       }
 
       case mapper4.CMD_SEL_1K_VROM_1800: {
         let base = this.chrAddressSelect === 0 ? 0x1800 : 0x0800;
-        if (arg & 0x40) {
+        if (this.usesRam(arg)) {
           this.load1kChrRamBank(arg & 0x07, base);
         } else {
           this.saveChrRamSlot(base);
           this.chrRamSlots[base >> 10] = -1;
-          this.load1kVromBank(arg & 0x3f, base);
+          this.load1kVromBank(this.romBank(arg), base);
         }
         break;
       }
 
       case mapper4.CMD_SEL_1K_VROM_1C00: {
         let base = this.chrAddressSelect === 0 ? 0x1c00 : 0x0c00;
-        if (arg & 0x40) {
+        if (this.usesRam(arg)) {
           this.load1kChrRamBank(arg & 0x07, base);
         } else {
           this.saveChrRamSlot(base);
           this.chrRamSlots[base >> 10] = -1;
-          this.load1kVromBank(arg & 0x3f, base);
+          this.load1kVromBank(this.romBank(arg), base);
         }
         break;
       }
@@ -11267,6 +11270,36 @@ class Mapper119 extends mapper4 {
       }
     }
   }
+}
+
+class Mapper74 extends Mapper119 {
+  static mapperName = "MMC3 mixed CHR (74)";
+  usesRam(arg) { return this.waixing ? arg < 8 : (arg & 0xfe) === 8; }
+  write(address, value) {
+    if (!this.waixing || address < 0x8000) return super.write(address, value);
+    // This board decodes four command bits instead of three.
+    if ((address & 0xe001) === 0x8000) {
+      super.write(address, value);
+      this.command = value & 15;
+      return;
+    }
+    if ((address & 0xe001) === 0x8001 && this.command >= 8) {
+      if (this.command === 8 || this.command === 9) {
+        this.load8kRomBank(value, this.command === 8 ? 0xc000 : 0xe000);
+      } else if (this.command === 10 || this.command === 11) {
+        const base = (this.command === 10 ? 0x400 : 0xc00) ^ (this.chrAddressSelect << 12);
+        if (this.usesRam(value)) this.load1kChrRamBank(value, base);
+        else {
+          this.saveChrRamSlot(base);
+          this.chrRamSlots[base >> 10] = -1;
+          this.load1kVromBank(value, base);
+        }
+      }
+      return;
+    }
+    super.write(address, value);
+  }
+  romBank(arg) { return arg; }
 }
 
 /* harmony default export */ const mapper119 = (Mapper119);
@@ -11448,6 +11481,7 @@ class Mapper241 extends mapper0 {
   79: mapper79,
   94: mapper94,
   118: mapper118,
+  74: Mapper74,
   119: mapper119,
   140: mapper140,
   180: mapper180,

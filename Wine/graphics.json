@@ -1,0 +1,17 @@
+{
+  "box.tgz": {
+    "url": "https://codeload.github.com/danoon2/Boxedwine/tar.gz/332eed878d5ade72751b5e114b0ef33697e68183",
+    "sha256": "d2f92d102feed3f41f106674949b34d1cefa3837d16bad275b771372e45b3d58",
+    "bytes": 24179450
+  },
+  "cnc.tgz": {
+    "url": "https://codeload.github.com/FunkyFr3sh/cnc-ddraw/tar.gz/a902db06e9830a9feafda69da05c766a81722b9b",
+    "sha256": "2fdde1c80c3bb90beab304cc9e848368a16eb8df7b0d18a6f677a680d7ed7c37",
+    "bytes": 604589
+  },
+  "voodoo.tgz": {
+    "url": "https://codeload.github.com/danoon2/psVoodoo/tar.gz/67fcb0a0eb1be9c5f77d04250ad715b2f481754b",
+    "sha256": "a604da51ccb2f5e4e94efb633893d2f7e3f61581d55268bf5f2104855bb06600",
+    "bytes": 107958
+  }
+}

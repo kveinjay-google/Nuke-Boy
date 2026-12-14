@@ -8,14 +8,36 @@ let nes,config,audio,gain,node,disposed=false,raf=0,previous=0,credit=0,frames=0
 let left=[],right=[],fallback=[],fallbackOffset=0;
 const keys={A:0,B:1,Select:2,Start:3,ArrowUp:4,ArrowDown:5,ArrowLeft:6,ArrowRight:7};
 const held=new Set(),sources=new Map();
+// Preserve short action presses through actual emulation steps, not wall time.
+const pendingButtons=new Map();
+function applyButton(name,down){
+ if(down)nes.buttonDown(1,keys[name]);else nes.buttonUp(1,keys[name]);
+}
+function sampleButtons(){
+ for(const [name,state] of pendingButtons){
+  if(state.extra){state.extra=false;continue;}
+  if(state.active && (state.presses || !held.has(name))){
+   state.active=false;applyButton(name,false);
+   if(!state.presses)pendingButtons.delete(name);
+  }else if(!state.active && state.presses){
+   state.presses--;state.active=true;state.extra=true;applyButton(name,true);
+  }
+ }
+}
 function button(name,down,source='button'){
  if(!nes||!(name in keys))return;
  if(!sources.has(name))sources.set(name,new Set());const owners=sources.get(name);
  if(down)owners.add(source);else owners.delete(source);
- if(owners.size){held.add(name);nes.buttonDown(1,keys[name]);}else{held.delete(name);nes.buttonUp(1,keys[name]);}
+ const active=owners.size>0;
+ if(name.startsWith('Arrow'))applyButton(name,active);
+ else if(active && !held.has(name)){
+  const state=pendingButtons.get(name)||{presses:0,active:false,extra:false};
+  state.presses=Math.min(8,state.presses+1);pendingButtons.set(name,state);
+ }
+ if(active)held.add(name);else held.delete(name);
  if(down)audio?.resume().catch(()=>{});
 }
-function stop(){sources.clear();for(const name of held)nes?.buttonUp(1,keys[name]);held.clear();}
+function stop(){for(const name of pendingButtons.keys())applyButton(name,false);pendingButtons.clear();sources.clear();for(const name of held)nes?.buttonUp(1,keys[name]);held.clear();}
 function fit(){const stage=document.getElementById('stage'),ratios={original:4/3,wide:16/9,classicWide:16/10,ultrawide:21/9},ratio=ratios[prefs.aspect]||4/3;
  if(prefs.aspect==='screen'){canvas.style.width=stage.clientWidth+'px';canvas.style.height=stage.clientHeight+'px';return;}
  const scale=(prefs.aspect==='crop'?Math.max:Math.min)(stage.clientWidth/ratio,stage.clientHeight);canvas.style.width=scale*ratio+'px';canvas.style.height=scale+'px';}
@@ -44,11 +66,13 @@ try{
  nes.loadROM(new Uint8Array(data));nes.setFramerate(60.0988);
  const saved=await(await fetch('api/saves')).json();
  if(saved.length){const entry=saved[0];if(entry.format!=='nuke-fc-v1'||entry.rom!==config.archiveID||entry.core!=='jsnes-3.1.0')throw Error('存档与此卡带或核心版本不匹配。请先备份并移走存档。');nes.fromJSON(entry.state);stop();}
+ // The enhanced Waixing cartridge reports mapper 74 but has extended banking.
+ if(config.archiveID==='636c83c9a9e857e367dea0ca85e151c5970287cf3be694381c4f25fcb8828ba0') nes.mmap.waixing=true;
  window.__NukeFC={core:nes,config,held,audioFailures,get frames(){return frames;}};
  native({diagnosticLog:'[fc-start] '+JSON.stringify({core:'jsnes-3.1.0',restored:saved.length>0,audioState:audio.state,audioFallback:audioFailures})+'\n'});
  window.FJTX4ApplySettings(prefs);await audio.resume().catch(()=>{});
  const step=1000/60.0988;
- function tick(now){if(disposed)return;raf=requestAnimationFrame(tick);if(document.hidden){previous=0;return;}if(!previous)previous=now-step;credit+=Math.min(50,now-previous);previous=now;let count=0;try{while(credit>=step&&count<3){nes.frame();frames++;credit-=step;count++;}flushAudio();if(!ready&&frames>=2){ready=true;lastSave=now;native({gameReady:true,status:'FC / NES'});}if(now-lastHUD>1000){hud.textContent='FC · '+Math.round((frames-hudFrames)*1000/Math.max(1,now-lastHUD))+' FPS · JSNES';hudFrames=frames;lastHUD=now;}if(ready&&now-lastSave>15000&&!saving)window.FJTX4Save().catch(()=>{});}catch(error){failure(error);}}
+ function tick(now){if(disposed)return;raf=requestAnimationFrame(tick);if(document.hidden){previous=0;return;}if(!previous)previous=now-step;credit+=Math.min(50,now-previous);previous=now;let count=0;try{while(credit>=step&&count<3){sampleButtons();nes.frame();frames++;credit-=step;count++;}flushAudio();if(!ready&&frames>=2){ready=true;lastSave=now;native({gameReady:true,status:'FC / NES'});}if(now-lastHUD>1000){hud.textContent='FC · '+Math.round((frames-hudFrames)*1000/Math.max(1,now-lastHUD))+' FPS · JSNES';hudFrames=frames;lastHUD=now;}if(ready&&now-lastSave>15000&&!saving)window.FJTX4Save().catch(()=>{});}catch(error){failure(error);}}
  raf=requestAnimationFrame(tick);
  document.addEventListener('visibilitychange',()=>{stop();previous=0;credit=0;if(document.hidden){window.FJTX4Save().catch(()=>{});audio.suspend().catch(()=>{});}else{node.port?.postMessage({reset:true});fallback=[];fallbackOffset=0;audio.resume().catch(()=>{});}});
  window.addEventListener('keydown',e=>{if(e.repeat)return;window.FJTX4Input.setKey(e.key,e.keyCode,true);e.preventDefault();});window.addEventListener('keyup',e=>window.FJTX4Input.setKey(e.key,e.keyCode,false));

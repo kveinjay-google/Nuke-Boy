@@ -197,7 +197,7 @@ private let offlineDiagnosticsEnabled = false
     private var joystickInputActive = false
     func fcButton(_ button:String,_ down:Bool) {
         if let arcade {arcade.button(button,down);return}
-        guard game?.profile.fc == true,["A","B","Start","Select"].contains(button) else {return}
+        guard game?.profile.fc == true || game?.profile.gba == true,["A","B","Start","Select","L","R"].contains(button) else {return}
         webView?.evaluateJavaScript("window.FJTX4Input?.button('\(button)',\(down ? "true":"false"))")
     }
     func moveJoystick(_ vector:CGSize) {
@@ -271,10 +271,26 @@ private let offlineDiagnosticsEnabled = false
         guard !running,!importing,!urls.isEmpty else {return}
         importing=true;progress=0;error=nil
         Task {
+            let inputs=urls
+            let scoped=inputs.filter {$0.startAccessingSecurityScopedResource()}
+            defer {scoped.forEach {$0.stopAccessingSecurityScopedResource()}}
+            let urls:[URL]
+            do {urls=try await Task.detached {try ArchiveStore.importCandidates(inputs)}.value}
+            catch {self.error=error.localizedDescription;importing=false;return}
+            guard !urls.isEmpty else {self.error="没有找到 ZIP、NES 或 GBA 文件";importing=false;return}
+            var failures=[String]()
             var last:GameArchive?
             for (index,url) in urls.enumerated() {
                 do {
+                    if url.lastPathComponent.lowercased()=="gba_bios.zip" {
+                        try await Task.detached {try ArchiveStore.importGBABIOS(url)}.value
+                        progressText="GBA BIOS 已导入";progress=Double(index+1)/Double(urls.count);continue
+                    }
                     #if NUKE_FB
+                    if url.lastPathComponent=="wofa.dat" {
+                        try await Task.detached {try ArchiveStore.installTranslation(url)}.value
+                        progressText="亚洲版汉化已导入";progress=Double(index+1)/Double(urls.count);continue
+                    }
                     if url.lastPathComponent.lowercased()=="neogeo.zip" {
                         try await Task.detached {try ArchiveStore.importBIOS(url)}.value
                         progressText="Neo Geo BIOS 已导入";progress=Double(index+1)/Double(urls.count);continue
@@ -284,8 +300,9 @@ private let offlineDiagnosticsEnabled = false
                         try ArchiveStore.importArchive(url) {value,text in Task { @MainActor in self.progress=(Double(index)+value)/Double(urls.count);self.progressText=text }}
                     }.value
                     last=result;games=ArchiveStore.library()
-                } catch {self.error=error.localizedDescription;break}
+                } catch {failures.append(url.lastPathComponent+" · "+error.localizedDescription)}
             }
+            if !failures.isEmpty {self.error=failures.joined(separator:"\n")}
             importing=false
             if let last {select(last)}
             #if targetEnvironment(simulator)
@@ -412,8 +429,14 @@ private let offlineDiagnosticsEnabled = false
         guard let game,!running,!importing else { return }
         san11Mode = game.profileID == "san11pk" ? mode : .standard
         if game.profile.nativeGodot,!preferencesStore.bool(forKey:"nativeGodotDefaultsV1") {preferencesStore.set(true,forKey:"handheldLayout");preferencesStore.set("gamepad",forKey:"controlDeckMode");preferencesStore.set(true,forKey:"nativeGodotDefaultsV1")}
-        if game.profile.arcade,!preferencesStore.bool(forKey:"fcDefaultsV1") {preferencesStore.set("night",forKey:"handheldTheme")}
-        if (game.profile.fc || game.profile.arcade),!preferencesStore.bool(forKey:"fcDefaultsV1") {
+        if (game.profile.gba || game.profile.fc || game.profile.arcade),!preferencesStore.bool(forKey:"deckSkinsV1") {
+            let current=preferencesStore.string(forKey:"handheldTheme") ?? ""
+            if FCSkin(rawValue:current)==nil {
+                preferencesStore.set(game.profile.gba ? "indigo":game.profile.fc ? "classic":"carbon",forKey:"handheldTheme")
+            }
+            preferencesStore.set(true,forKey:"deckSkinsV1")
+        }
+        if (game.profile.gba || game.profile.fc || game.profile.arcade),!preferencesStore.bool(forKey:"fcDefaultsV1") {
             preferencesStore.set(true,forKey:"handheldLayout");preferencesStore.set("gamepad",forKey:"controlDeckMode");preferencesStore.set(false,forKey:"handheldScreenFill");preferencesStore.set("original",forKey:"displayAspect");preferencesStore.set(true,forKey:"fcDefaultsV1")
         }
         let audioSession = AVAudioSession.sharedInstance()
@@ -531,7 +554,8 @@ private let offlineDiagnosticsEnabled = false
                     recordRuntimeEvent("Native Godot 4.7.2 started")
                     return
                 }
-                if game.profile.fc {_ = try ArchiveStore.loadFC(game)}
+                if game.profile.gba {try ArchiveStore.checkGBA(game)}
+                else if game.profile.fc {_ = try ArchiveStore.loadFC(game)}
                 else {try ArchiveStore.validateResources(GameZIP(ArchiveStore.root(for:game).appendingPathComponent("game.zip")),profileID:game.profileID,executable:game.executable)}
                 let server = try LocalServer(game:game); self.server = server
                 #if targetEnvironment(simulator)
@@ -741,10 +765,11 @@ struct LauncherView: View {
     @AppStorage("controlLighting") private var controlLighting = true
     @State private var fcPicker=false
     private var fcSkin:FCSkin {FCSkin(rawValue:handheldTheme) ?? .classic}
-    private var isFC:Bool {model.game?.profile.fc == true || model.game?.profile.arcade == true}
+    private var isFC:Bool {model.game?.profile.gba == true || model.game?.profile.fc == true || model.game?.profile.arcade == true}
     private var consoleTheme: ConsoleTheme { isFC ? fcSkin.theme : ConsoleTheme(ivory:handheldTheme == "ivory") }
     @AppStorage("handheldArrangement") private var handheldArrangement = "auto"
     @AppStorage("controlDeckMode") private var controlDeckMode="gamepad"
+    @AppStorage("portraitScreenFillV1") private var portraitScreenFill=true
     @AppStorage("handheldScreenFill") private var handheldScreenFill = true
     @AppStorage("handheldLayout") private var handheldLayout = true
     @AppStorage("outputResolution") private var outputResolution = "native"
@@ -870,7 +895,7 @@ struct LauncherView: View {
         .persistentSystemOverlays(.hidden)
         .preferredColorScheme(launcherLight ? .light : .dark)
         .tint(vermilion)
-        .fileImporter(isPresented:$picker,allowedContentTypes:[.zip,UTType(importedAs:"com.nukehour.nukeboy.nes",conformingTo:.data)],allowsMultipleSelection:true) { result in
+        .fileImporter(isPresented:$picker,allowedContentTypes:[.folder,.zip,UTType(importedAs:"com.nukehour.nukeboy.gba",conformingTo:.data),UTType(importedAs:"com.nukehour.nukeboy.nes",conformingTo:.data)],allowsMultipleSelection:true) { result in
             switch result { case .success(let urls): selectedTab = .home; model.importGames(urls); case .failure(let error): model.error = error.localizedDescription }
         }
         .alert("暂时无法完成",isPresented:Binding(get:{model.error != nil},set:{if !$0 {model.error = nil}})) {
@@ -931,7 +956,7 @@ struct LauncherView: View {
         .onChange(of:controlDeckMode) {_,_ in
             model.setDirections([]);model.webView?.evaluateJavaScript("window.FJTX4Input?.stop()")
             handheldLayout=true
-            if !model.running {homePresentation=controlDeckMode == "keyboard" ? "desktop" : "posters"}
+            if !model.running && !isFC {homePresentation=controlDeckMode == "keyboard" ? "desktop" : "posters"}
         }
         .onChange(of:dividerAdjustmentEnabled) {_,enabled in if !enabled {dividerLiveFraction=nil;dividerDragStart=nil}}
         .onChange(of:handheldArrangement) { _, _ in model.setDirections([]) }
@@ -1005,8 +1030,7 @@ struct LauncherView: View {
             if let flag=ProcessInfo.processInfo.arguments.first(where:{$0.hasPrefix("--library-settings=")}) {let page=String(flag.dropFirst("--library-settings=".count));settingsInitialCategory=page=="resources" ? "games" : page=="guide" ? "help" : "appearance";settingsPresented=true}
             if ProcessInfo.processInfo.arguments.contains("--import-library") {
                 let directory=ArchiveStore.documents.appendingPathComponent("Imports")
-                let urls=((try? FileManager.default.contentsOfDirectory(at:directory,includingPropertiesForKeys:nil)) ?? []).filter {$0.pathExtension.lowercased()=="zip"}.sorted {$0.lastPathComponent<$1.lastPathComponent}
-                model.importGames(urls)
+                model.importGames([directory])
             }
             if let flag = ProcessInfo.processInfo.arguments.first(where:{$0.hasPrefix("--launcher-tab=")}) {
                 selectedTab = flag.hasSuffix("resources") ? .resources : flag.hasSuffix("guide") ? .guide : flag.hasSuffix("settings") ? .settings : .home
@@ -1148,19 +1172,19 @@ struct LauncherView: View {
             })
             .sheet(isPresented:$fcPicker) {
                 NavigationStack {
-                    FCSkinPicker(selection:$handheldTheme).navigationTitle(model.game?.profile.arcade == true ? "街机手柄皮肤":"FC 手柄皮肤").navigationBarTitleDisplayMode(.inline)
+                    FCSkinPicker(selection:$handheldTheme).navigationTitle("按键面板皮肤").navigationBarTitleDisplayMode(.inline)
                         .toolbar {Button("完成") {fcPicker=false}.accessibilityIdentifier("fcSkinDone")}
                 }.presentationDetents([.medium,.large])
             }
             .confirmationDialog("游戏菜单",isPresented:$gameMenuPresented,titleVisibility:.hidden) {
                 if viewportPortrait {
-                Button(controlDeckMode == "keyboard" ? "切换为手柄" : "切换为 NUKE DESK") {
+                Button(controlDeckMode == "keyboard" ? "切换为手柄" : (isFC ? "切换为游戏键盘":"切换为 NUKE DESK")) {
                     model.setDirections([]);model.webView?.evaluateJavaScript("window.FJTX4Input?.stop()")
                     handheldLayout=true;controlDeckMode = controlDeckMode == "keyboard" ? "gamepad" : "keyboard"
                 }
                 }
                 Button("显示方式") {model.setDirections([]);displayModePresented=true}
-                if isFC {Button(model.game?.profile.arcade == true ? "街机手柄皮肤":"FC 手柄皮肤") {fcPicker=true}}
+                if isFC {Button("按键面板皮肤") {fcPicker=true}}
                 Button("编辑按键布局",action:beginControlEditing)
                 Button("设置") {settingsInitialCategory="display";settingsPresented=true}
                 Button("返回主页",role:.destructive) {confirmHome=true}
@@ -1168,11 +1192,17 @@ struct LauncherView: View {
             }
     }
     private var quickDisplayMode:String {
+        if viewportPortrait {return portraitScreenFill ? "stretch":"window"}
         if handheldLayout {return handheldScreenFill ? "stretch" : "window"}
         return displayAspect == "screen" ? "stretch" : "full"
     }
     private func applyQuickDisplayMode(_ mode:String) {
         model.setDirections([])
+        if viewportPortrait {
+            portraitScreenFill = mode=="stretch"
+            displayModePresented=false
+            return
+        }
         switch mode {
         case "full":handheldLayout=false;handheldScreenFill=false;displayAspect="original"
         case "window":handheldLayout=true;handheldScreenFill=false;displayAspect="original"
@@ -1183,7 +1213,7 @@ struct LauncherView: View {
     private var displayModeMenu:some View {
         VStack(alignment:.leading,spacing:10) {
             Text("显示方式").font(.headline).padding(.bottom,4)
-            ForEach(["full","window","stretch"],id:\.self) { mode in
+            ForEach(viewportPortrait ? ["window","stretch"]:["full","window","stretch"],id:\.self) { mode in
                 Button {applyQuickDisplayMode(mode)} label: {
                     HStack(spacing:14) {
                         Image(systemName:mode == "full" ? "arrow.up.left.and.arrow.down.right" : mode == "window" ? "rectangle.inset.filled" : "arrow.left.and.right.righttriangle.left.righttriangle.right")
@@ -1207,17 +1237,18 @@ struct LauncherView: View {
             let portrait=size.width<size.height
             let keyboardActive=portrait && controlDeckMode == "keyboard"
             let panelEnabled=handheldLayout || portrait
-            let canvasPreferences=RuntimePreferences(aspect:panelEnabled ? (handheldScreenFill ? "screen" : "original") : displayAspect,volume:preferences.volume,muted:preferences.muted,showPerformance:preferences.showPerformance,resolution:preferences.resolution,powerMode:preferences.powerMode,thermalLevel:thermalLevel,lowPower:lowPower)
+            let fillScreen=portrait ? portraitScreenFill:handheldScreenFill
+            let canvasPreferences=RuntimePreferences(aspect:panelEnabled ? (fillScreen ? "screen" : "original") : displayAspect,volume:preferences.volume,muted:preferences.muted,showPerformance:preferences.showPerformance,resolution:preferences.resolution,powerMode:preferences.powerMode,thermalLevel:thermalLevel,lowPower:lowPower)
             let docked=panelEnabled && (portrait || (keyboardActive || handheldArrangement == "stacked" || (handheldArrangement == "auto" && size.width < size.height*1.1)))
-            let bezel:CGFloat=panelEnabled ? 2 : 0
+            let bezel:CGFloat=portrait && fillScreen ? 0:(panelEnabled ? 2 : 0)
             let sideMinimum:CGFloat=compactControls ? 132 : 160
             let gameRatio=model.game?.profileID=="pacman" ? CGFloat(224.0/288.0) : model.game?.profile.nativeGodot == true ? CGFloat(16.0/9.0) : CGFloat(4.0/3.0)
             let divisionY=docked ? min(size.height-180,(portraitUpperLimit(in:geometry) ?? size.height*(keyboardActive && size.height<480 ? 0.35 : 0.5))) : size.height
             let hingeHeight:CGFloat=docked ? (portrait ? 44 : 20) : 0
             let screenRegionHeight=docked ? max(1,divisionY-hingeHeight/2) : size.height
             let controlTop=docked ? divisionY+hingeHeight/2 : 0
-            let gameHeight=panelEnabled ? (docked ? (handheldScreenFill ? max(1,screenRegionHeight-bezel*2) : min(size.width/gameRatio,max(1,screenRegionHeight-bezel*2))) : min(size.height-bezel*2,max(120,(size.width-sideMinimum*2-bezel*2)/gameRatio))) : size.height
-            let gameWidth=panelEnabled ? (docked && handheldScreenFill ? size.width-bezel*2 : min(size.width-bezel*2,gameHeight*gameRatio)) : size.width
+            let gameHeight=panelEnabled ? (docked ? (fillScreen ? max(1,screenRegionHeight-bezel*2) : min(size.width/gameRatio,max(1,screenRegionHeight-bezel*2))) : min(size.height-bezel*2,max(120,(size.width-sideMinimum*2-bezel*2)/gameRatio))) : size.height
+            let gameWidth=panelEnabled ? (docked && fillScreen ? size.width-bezel*2 : min(size.width-bezel*2,gameHeight*gameRatio)) : size.width
             let railHeight=docked ? max(0,size.height-controlTop) : size.height
             let remaining=panelEnabled ? max(0,size.width-gameWidth-bezel*2) : 0
             let rightWidth=docked ? size.width*0.58 : (panelEnabled ? remaining/2 : 0)
@@ -1263,16 +1294,22 @@ struct LauncherView: View {
                 }.frame(width:gameWidth,height:gameHeight)
                     .background(.black).clipped().allowsHitTesting(!editingControls && dividerDragStart == nil).padding(bezel)
                     .background(LinearGradient(colors:[Color(white:0.29),Color(white:0.035),Color(white:0.12)],startPoint:.topLeading,endPoint:.bottomTrailing))
-                    .overlay(Rectangle().strokeBorder(.white.opacity(panelEnabled ? 0.22 : 0),lineWidth:0.5).allowsHitTesting(false))
-                    .position(x:docked ? size.width/2 : leftWidth+gameWidth/2+bezel,y:docked ? (handheldScreenFill ? gameHeight/2+bezel : screenRegionHeight/2) : size.height/2)
+                    .overlay(Rectangle().strokeBorder(.white.opacity(bezel>0 ? 0.22 : 0),lineWidth:0.5).allowsHitTesting(false))
+                    .position(x:docked ? size.width/2 : leftWidth+gameWidth/2+bezel,y:docked ? (fillScreen ? gameHeight/2+bezel : screenRegionHeight/2) : size.height/2)
                 if panelEnabled && !keyboardActive {
                     consoleRail(left:false,width:rightWidth,height:railHeight,retro:docked).frame(width:rightWidth,height:railHeight)
                         .position(x:size.width-rightWidth/2,y:railY)
                 }
                 if panelEnabled && keyboardActive {
-                    LaptopKeyboardDeck(ivory:consoleTheme.ivory,key:{name,code,down in
+                    Group {
+                        if isFC,let profile=model.game?.profileID {
+                            ConsoleKeyboard(profile:profile,key:model.setVirtualKey,skin:fcSkin)
+                        } else {
+                        LaptopKeyboardDeck(ivory:consoleTheme.ivory,key:{name,code,down in
                             if name == "Escape" {if down {model.setDirections([]);confirmHome=true}} else {model.setVirtualKey(name,code,down)}
                         },move:model.movePointer,click:model.mouseClick,wheel:model.mouseWheel)
+                        }
+                    }
                         .frame(width:size.width,height:railHeight)
                         .position(x:size.width/2,y:railY)
                 }
@@ -1346,8 +1383,8 @@ struct LauncherView: View {
             }.font(.system(size:10,weight:.semibold)).buttonStyle(.bordered).padding(.top,46)
           }
           Group {
-          if model.game?.profile.fc == true || model.game?.profile.arcade == true {
-              FCConsoleRail(arcade:model.game?.profile.arcade == true ? model.game?.profileID:nil,left:left,width:width,height:height,skin:fcSkin,lighting:controlLighting,editing:editingControls,positions:customPositions,joystick:model.moveJoystick,button:model.fcButton)
+          if model.game?.profile.gba == true || model.game?.profile.fc == true || model.game?.profile.arcade == true {
+              FCConsoleRail(arcade:(model.game?.profile.gba == true || model.game?.profile.arcade == true) ? model.game?.profileID:nil,left:left,width:width,height:height,skin:fcSkin,lighting:controlLighting,editing:editingControls,positions:customPositions,joystick:model.moveJoystick,button:model.fcButton)
           } else if customControlsEnabled {
             VStack(spacing:left ? 0 : 16) {
             EditableConsoleRail(left:left,width:width,height:left ? height : height-(showMouseModule ? 100 : 0),leading:leading,trailing:trailing,theme:railTheme,lighting:controlLighting,rpg:model.game?.profileID == "mm7",primaryLabel:model.game?.profileID == "mm7" ? "法术" : model.game?.profile.primaryAction == "portrait" ? "掷骰" : "左键",editing:editingControls,positions:customPositions,joystickChange:model.moveJoystick,action:{ id in
@@ -1436,18 +1473,31 @@ struct LauncherView: View {
 
 // FC input uses held edges, unlike PC mouse-click actions. X/Y are Select/Start.
 private enum FCSkin:String,CaseIterable {
-    case classic,night,ice,rally
+    case carbon,polar,indigo,classic,split,night,ice,rally
     var name:String {
-        switch self {case .classic:return "红白经典";case .night:return "午夜街机";case .ice:return "冰川晶透";case .rally:return "竞速黄"}
+        switch self {
+        case .carbon:return "曜石黑 · Xbox"
+        case .polar:return "极地白 · PS5"
+        case .indigo:return "晶透紫 · GBA"
+        case .classic:return "红白机 · 经典"
+        case .split:return "霓虹双色 · Switch"
+        case .night:return "午夜街机"
+        case .ice:return "冰川晶透"
+        case .rally:return "竞速黄"
+        }
     }
-    var pale:Bool { self != .night }
-    private func rgb(_ value:Int)->Color {
+    var pale:Bool {[.classic,.polar,.rally,.ice].contains(self)}
+    func rgb(_ value:Int)->Color {
         Color(red:Double(value>>16)/255,green:Double(value>>8 & 255)/255,blue:Double(value & 255)/255)
     }
     var colors:[Color] {
         let values:[Int]
         switch self {
-        case .classic:values=[0xfff4d9,0xe4d6be,0xc9b699]
+        case .carbon:values=[0x33363b,0x191c1f,0x0d1013]
+        case .polar:values=[0xffffff,0xe6eaf1,0xaeb6c3]
+        case .indigo:values=[0x7564dc,0x403690,0x25205c]
+        case .split:values=[0x34363c,0x17191d,0x101115]
+        case .classic:values=[0xfff5db,0xece0c5,0xdac9aa]
         case .night:values=[0x343447,0x151321,0x252239]
         case .ice:values=[0xd9f9ff,0x86cce1,0x5997c5]
         case .rally:values=[0xffdb55,0xffb11f,0xe8800b]
@@ -1455,27 +1505,132 @@ private enum FCSkin:String,CaseIterable {
         return values.map(rgb)
     }
     var accent:Color {
-        switch self {case .classic:return rgb(0x972339);case .night:return rgb(0xff4076);case .ice:return rgb(0x1462aa);case .rally:return rgb(0x20242b)}
+        switch self {
+        case .carbon:return rgb(0x93ed49)
+        case .polar:return rgb(0x096bfd)
+        case .indigo:return rgb(0xbac0ff)
+        case .split:return rgb(0x4cdef6)
+        case .classic:return rgb(0x9b1634)
+        case .night:return rgb(0xff4076)
+        case .ice:return rgb(0x1462aa)
+        case .rally:return rgb(0x20242b)
+        }
     }
     var glow:Color {
-        switch self {case .classic:return rgb(0xff6932);case .night:return rgb(0x57ffef);case .ice:return .white;case .rally:return rgb(0xfff39d)}
+        switch self {
+        case .classic:return rgb(0xff502c)
+        case .night:return rgb(0x57ffef)
+        case .ice:return .white
+        case .rally:return rgb(0xfff39d)
+        case .indigo:return rgb(0x8efbff)
+        case .polar:return rgb(0x218cff)
+        default:return accent
+        }
     }
     func cap(_ key:String)->Color {
-        if key.count>1 {return self == .ice ? rgb(0x34678d):rgb(0x323136)}
-        if key=="B" {
-            switch self {case .night:return rgb(0x684ce3);case .ice:return rgb(0x138696);case .rally:return rgb(0xb73214);default:break}
+        let action=["A","B","C"].contains(key)
+        switch self {
+        case .carbon,.split:return rgb(0x202328)
+        case .polar:return key.count>1 ? rgb(0x222733):rgb(0xe5eaf4)
+        case .indigo:return action ? rgb(0xd22475):rgb(0xc3c7dc)
+        case .classic:return action ? rgb(0xb31232):rgb(0x272326)
+        case .ice:return key=="B" ? rgb(0x138696):rgb(0x34678d)
+        case .night:return key=="B" ? rgb(0x684ce3):key.count>1 ? rgb(0x323136):accent
+        case .rally:return key=="B" ? rgb(0xb73214):accent
         }
-        return accent
+    }
+    func ink(_ key:String)->Color {
+        if self == .carbon {
+            switch key {case "A":return rgb(0x96eb53);case "B":return rgb(0xff6257);case "C":return rgb(0x5fb5ff);default:break}
+        }
+        if self == .polar && key.count==1 {return rgb(0x384255)}
+        if self == .indigo && !["A","B","C"].contains(key) {return rgb(0x302b58)}
+        return .white
     }
     var theme:ConsoleTheme {ConsoleTheme(highlight:glow,ivory:pale)}
 }
 
+private struct DeckInset:Shape {
+    func path(in r:CGRect)->Path {
+        var p=Path()
+        p.move(to:CGPoint(x:r.width*0.28,y:0))
+        p.addCurve(to:CGPoint(x:r.width*0.48,y:r.height*0.36),control1:CGPoint(x:r.width*0.37,y:r.height*0.03),control2:CGPoint(x:r.width*0.37,y:r.height*0.36))
+        p.addLine(to:CGPoint(x:r.width*0.52,y:r.height*0.36))
+        p.addCurve(to:CGPoint(x:r.width*0.72,y:0),control1:CGPoint(x:r.width*0.63,y:r.height*0.36),control2:CGPoint(x:r.width*0.63,y:r.height*0.03))
+        p.closeSubpath()
+        return p
+    }
+}
+
+private struct DeckCap:View {
+    let skin:FCSkin
+    let label:String
+    let w:CGFloat
+    let h:CGFloat
+    let pressed:Bool
+    let lighting:Bool
+    @Environment(\.accessibilityReduceMotion) private var reduce
+    private var action:Bool {["A","B","C"].contains(label)}
+    private var arrow:Bool {["←","↑","↓","→"].contains(label)}
+    private var lamp:Color {
+        if skin == .carbon && action {return skin.ink(label)}
+        if skin == .split && (action || label=="R") {return skin.rgb(0xff644c)}
+        return skin.glow
+    }
+    var body:some View {
+        let pill=action || (skin == .split && arrow) || label.count>1
+        let form=RoundedRectangle(cornerRadius:pill ? h/2 : h*0.24,style:.continuous)
+        let lit=pressed && lighting
+        let depth=min(h*0.083,5)
+        ZStack {
+            form.fill(.black.opacity(0.83))
+                .overlay(form.strokeBorder(.white.opacity(0.22),lineWidth:1))
+                .shadow(color:.white.opacity(0.35),radius:0.6,y:1)
+            form.strokeBorder(lit ? lamp:Color.clear,lineWidth:2)
+                .shadow(color:lit ? lamp:.clear,radius:6)
+                .shadow(color:lit ? lamp:.clear,radius:12)
+            ZStack {
+                form.fill(skin.cap(label)).shadow(color:.black.opacity(0.76),radius:pressed ? 0:1,y:pressed ? 0:depth)
+                form.fill(LinearGradient(colors:[.white.opacity(0.28),.white.opacity(0.025),.clear,.black.opacity(0.19)],startPoint:.topLeading,endPoint:.bottom))
+                form.strokeBorder(LinearGradient(colors:[.white.opacity(0.53),.white.opacity(0.05),.black.opacity(0.4)],startPoint:.top,endPoint:.bottom),lineWidth:1)
+                Text(label).font(.system(size:min(label.count>1 ? 16:30,h*(label.count>1 ? 0.37:0.45)),weight:.bold,design:skin == .classic ? .default:.rounded))
+                    .foregroundStyle(skin.ink(label)).lineLimit(1).minimumScaleFactor(0.55).padding(.horizontal,3)
+                    .shadow(color:lit ? lamp:.clear,radius:4)
+            }
+            .padding(max(2,h*0.063))
+            .scaleEffect(pressed && !reduce ? 0.94:1)
+            .offset(y:pressed || reduce ? 0:-depth*0.65)
+        }
+        .frame(width:w,height:h)
+        .animation(reduce ? nil:pressed ? .easeOut(duration:0.055):.spring(response:0.24,dampingFraction:0.64),value:pressed)
+    }
+}
+
 private struct FCShell:View {
+    private static let indigo:UIImage? = Bundle.main.url(forResource:"indigo-shell",withExtension:"png",subdirectory:"Web/art").flatMap {UIImage(contentsOfFile:$0.path)}
     let skin:FCSkin
     var body:some View {
         ZStack {
             LinearGradient(colors:skin.colors,startPoint:.topLeading,endPoint:.bottomTrailing)
             switch skin {
+            case .carbon:
+                LinearGradient(colors:[.clear,.black.opacity(0.28),.clear],startPoint:.leading,endPoint:.trailing)
+                VStack {
+                    Capsule().fill(skin.accent.opacity(0.82)).frame(width:54,height:2).shadow(color:skin.accent,radius:5)
+                    Spacer()
+                }
+            case .polar:
+                DeckInset().fill(Color(white:0.1))
+                    .overlay(DeckInset().stroke(skin.glow,lineWidth:2).shadow(color:skin.glow,radius:4))
+            case .indigo:
+                if let texture=Self.indigo {
+                    Image(uiImage:texture).resizable().opacity(0.84)
+                        .frame(maxWidth:.infinity,maxHeight:.infinity)
+                }
+            case .split:
+                LinearGradient(colors:[0x04c8e5,0x159aca,0x496eab,0x93679b,0xef5264,0xff493d].map(skin.rgb),
+                               startPoint:UnitPoint(x:0.04,y:0.35),endPoint:UnitPoint(x:0.96,y:0.65))
+                EllipticalGradient(colors:[.white.opacity(0.14),.clear],center:.topLeading,endRadiusFraction:0.86)
             case .classic:
                 VStack(spacing:3) {
                     Rectangle().fill(skin.accent).frame(height:14)
@@ -1484,22 +1639,15 @@ private struct FCShell:View {
                     Rectangle().fill(skin.accent).frame(height:6)
                 }
             case .night:
-                Canvas {ctx,size in
-                    for i in stride(from:CGFloat(0),to:size.width+size.height,by:8) {
-                        var p=Path();p.move(to:CGPoint(x:i,y:0));p.addLine(to:CGPoint(x:i-size.height,y:size.height))
-                        ctx.stroke(p,with:.color(.white.opacity(0.045)),lineWidth:1)
-                    }
-                }
-                RoundedRectangle(cornerRadius:18).strokeBorder(LinearGradient(colors:[skin.accent,.clear,skin.glow],startPoint:.topLeading,endPoint:.bottomTrailing),lineWidth:1.5).padding(7)
+                EllipticalGradient(colors:[skin.accent.opacity(0.16),.clear],center:.bottomTrailing,endRadiusFraction:0.78)
             case .ice:
                 ForEach(0..<3,id:\.self) {i in
                     RoundedRectangle(cornerRadius:CGFloat(26-i*4)).strokeBorder(.white.opacity(0.32),lineWidth:i==0 ? 3:1).padding(CGFloat(5+i*5))
                 }
                 LinearGradient(colors:[.white.opacity(0.36),.clear,.white.opacity(0.2),.clear],startPoint:.topLeading,endPoint:.bottom)
             case .rally:
-                HStack(spacing:5) {
-                    Rectangle().frame(width:5);Rectangle().frame(width:24);Rectangle().frame(width:3)
-                }.foregroundStyle(skin.accent.opacity(0.87)).rotationEffect(.degrees(18)).scaleEffect(1.6).offset(x:12)
+                EllipticalGradient(colors:[skin.rgb(0xffed94),skin.rgb(0xffcb32),skin.rgb(0xf3990e)],center:UnitPoint(x:0.38,y:0.16),endRadiusFraction:0.91)
+                LinearGradient(colors:[.white.opacity(0.12),.clear,.orange.opacity(0.18)],startPoint:.topLeading,endPoint:.bottomTrailing)
             }
         }.clipped().overlay(LinearGradient(colors:[.white.opacity(0.24),.clear,.clear,.black.opacity(0.15)],startPoint:.top,endPoint:.bottom))
         .allowsHitTesting(false)
@@ -1523,7 +1671,7 @@ private struct FCSkinPicker:View {
                                     Image(systemName:"plus").font(.system(size:36,weight:.black)).foregroundStyle(Color(white:0.16)).shadow(radius:2,y:2)
                                     Spacer()
                                     ForEach(["B","A"],id:\.self) {key in
-                                        Circle().fill(skin.cap(key).gradient).frame(width:22,height:22).shadow(radius:2,y:2).offset(y:key=="A" ? -5:5)
+                                        DeckCap(skin:skin,label:key,w:25,h:25,pressed:false,lighting:false).offset(y:key=="A" ? -5:5)
                                     }
                                 }.padding(.horizontal,16)
                             }.frame(height:80).clipShape(RoundedRectangle(cornerRadius:14))
@@ -1546,6 +1694,7 @@ private struct FCArrowPad:View {
     @Environment(\.scenePhase) private var phase
     private func send(_ v:CGSize) {
         guard v != vector else {return}
+        if v != .zero {KeyFeedback.tap()}
         vector=v;change(v)
     }
     var body:some View {
@@ -1558,7 +1707,10 @@ private struct FCArrowPad:View {
                     .offset(y:-size*0.32).rotationEffect(.degrees(Double(i)*90))
             }
             Circle().fill(.black.opacity(0.28)).frame(width:size*0.15,height:size*0.15)
-        }.frame(width:size,height:size).contentShape(Circle())
+        }.frame(width:size,height:size)
+        .overlay(Circle().strokeBorder(vector != .zero && lighting ? skin.glow:.clear,lineWidth:2).shadow(color:skin.glow,radius:5))
+        .scaleEffect(vector == .zero ? 1:0.965).animation(.easeOut(duration:0.09),value:vector)
+        .contentShape(Circle())
         .gesture(DragGesture(minimumDistance:0).onChanged {v in
             let x=v.location.x-size/2,y=v.location.y-size/2
             let limit=max(size*0.08,max(abs(x),abs(y))*0.42)
@@ -1583,11 +1735,12 @@ private struct FCConsoleRail:View {
     @State private var selected:String?
     @State private var origins:[String:CGPoint]=[:]
     private var controls:[String] {
+        if arcade=="gba" {return left ? ["joystick","L"]:["A","B","R","Select","Start"]}
         if left {return ["joystick"]}
         if let arcade {
             switch arcade {
             case "pacman":return ["投币","开始"]
-            case "dino","wof":return ["A","B","投币","开始"]
+            case "dino","wof","wofa":return ["A","B","投币","开始"]
             default:return ["A","B","C","投币","开始"]
             }
         }
@@ -1595,6 +1748,15 @@ private struct FCConsoleRail:View {
     }
     private var saved:[String:ControlPosition] {(try? JSONDecoder().decode([String:ControlPosition].self,from:Data(positions.utf8))) ?? [:]}
     private func fallback(_ id:String)->ControlPosition {
+        if arcade=="gba" {
+            switch id {
+            case "L","R":return ControlPosition(x:0.5,y:0.13)
+            case "A":return ControlPosition(x:0.72,y:0.42)
+            case "B":return ControlPosition(x:0.28,y:0.53)
+            case "joystick":return ControlPosition(x:0.5,y:0.59)
+            default:return ControlPosition(x:id=="Select" ? 0.28:0.72,y:0.84)
+            }
+        }
         switch id {case "joystick":return ControlPosition(x:0.5,y:0.5)
         case "A":return ControlPosition(x:0.72,y:arcade == nil ? 0.34:0.29)
         case "B":return ControlPosition(x:0.28,y:arcade == nil ? 0.49:0.44)
@@ -1609,7 +1771,7 @@ private struct FCConsoleRail:View {
         ZStack {
             ForEach(controls,id:\.self) {id in
                 Group {
-                    if id == "joystick" && (skin == .classic || skin == .rally) {
+                    if id == "joystick" && (skin == .classic || skin == .indigo || skin == .rally) {
                         FCArrowPad(size:diameter(id),skin:skin,lighting:lighting,change:joystick)
                     } else if id == "joystick" {GameJoystick(diameter:diameter(id),theme:theme,lighting:lighting,change:joystick)}
                     else {FCHeldButton(name:id,diameter:diameter(id),skin:skin,lighting:lighting,change:{button(id,$0)})}
@@ -1633,21 +1795,12 @@ private struct FCHeldButton:View {
     let change:(Bool)->Void
     @State private var held=false
     @Environment(\.scenePhase) private var phase
-    private func set(_ value:Bool) {guard value != held else{return};held=value;change(value)}
+    private func set(_ value:Bool) {guard value != held else{return};held=value;change(value);if value {KeyFeedback.tap()}}
     var body:some View {
         let aux=name.count>1
         let h=aux ? max(24,diameter*0.48):diameter
-        let shape=RoundedRectangle(cornerRadius:skin == .rally ? h*0.29:h/2,style:.continuous)
-        let cap=skin.cap(name)
-        Text(name).font(.system(size:aux ? 10:23,weight:.bold,design:skin == .night ? .monospaced:.rounded))
-            .minimumScaleFactor(0.7).lineLimit(1).foregroundStyle(.white)
-            .frame(width:diameter,height:h)
-            .background(cap.gradient,in:shape)
-            .overlay(shape.strokeBorder(held && lighting ? skin.glow:.white.opacity(0.31),lineWidth:held ? 2:1))
-            .shadow(color:held && lighting ? skin.glow:.black.opacity(0.55),radius:held ? 8:2,y:held ? 0:3)
-            .scaleEffect(held ? 0.93:1)
-            .padding(4).background(.black.opacity(0.36),in:shape)
-            .animation(.easeOut(duration:0.09),value:held)
+        DeckCap(skin:skin,label:name,w:diameter,h:h,pressed:held,lighting:lighting)
+            .background(Color.clear)
             .frame(width:diameter,height:diameter).contentShape(Circle())
             .gesture(DragGesture(minimumDistance:0).onChanged {_ in set(true)}.onEnded {_ in set(false)})
             .onChange(of:phase) {_,p in if p != .active {set(false)}}.onDisappear {set(false)}
@@ -1664,6 +1817,8 @@ private enum PosterArtwork {
         "dino":"poster-arcade-dino",
         "dynwar":"poster-arcade-dynwar",
         "wof":"poster-arcade-wof",
+        "wofa":"poster-arcade-wof",
+        "gba":"poster-gba-platform-v1",
         "fc":"poster-fc-platform-v1",
         "fjtx4":"poster-fjtx4-v1",
         "rich4":"poster-rich4-v1",
@@ -1845,7 +2000,7 @@ private enum CarouselPhysics {
 }
 
 private enum ArcadeNames {
-    static let english=["pacman":"Pac-Man","mslug":"Metal Slug","dino":"Cadillacs and Dinosaurs","dynwar":"Dynasty Wars","wof":"Warriors of Fate"]
+    static let english=["pacman":"Pac-Man","mslug":"Metal Slug","dino":"Cadillacs and Dinosaurs","dynwar":"Dynasty Wars","wofa":"Warriors of Fate · Asia","wof":"Warriors of Fate"]
 }
 private struct PlatformBadge:View {
     let platform:GamePlatform
@@ -1853,6 +2008,7 @@ private struct PlatformBadge:View {
     private var tint:Color {
         switch platform {
         case .pc:return Color(red:0.15,green:0.32,blue:0.52)
+        case .gba:return Color.indigo
         case .fc:return Color(red:0.62,green:0.16,blue:0.21)
         case .arcade:return Color(red:0.42,green:0.23,blue:0.64)
         case .other:return Color(white:0.32)
@@ -1992,7 +2148,7 @@ private struct GamePosterWall: View {
                                             .accessibilityIdentifier("gameDetailDiagnostics")
                                     }
                                 }
-                                Text(ArcadeNames.english[selected.profileID] ?? (selected.profileID == "fc" ? "FC / NES · NTSC" : selected.profileID == "m3k41hd" ? "The Millionaire of Three Kingdoms 4.1 HD" : selected.profileID == "m3k4196" ? "The Millionaire of Three Kingdoms IV HD" : selected.profileID == "fjtx4" ? "The Millionaire of 3 Kingdoms IV" : selected.profileID == "san11pk" ? "Romance of the Three Kingdoms XI PK" : selected.profileID == "san9pk" ? "Romance of the Three Kingdoms IX PK" : selected.profileID == "mm7" ? "Might and Magic VII: For Blood and Honor" : selected.profileID == "rich4" ? "Richman 4" : selected.profile.platform.rawValue)).font(.system(size: 11, weight: .medium)).foregroundStyle(label.opacity(0.5))
+                                Text(ArcadeNames.english[selected.profileID] ?? (selected.profileID == "gba" ? "Game Boy Advance" : selected.profileID == "fc" ? "FC / NES · NTSC" : selected.profileID == "m3k41hd" ? "The Millionaire of Three Kingdoms 4.1 HD" : selected.profileID == "m3k4196" ? "The Millionaire of Three Kingdoms IV HD" : selected.profileID == "fjtx4" ? "The Millionaire of 3 Kingdoms IV" : selected.profileID == "san11pk" ? "Romance of the Three Kingdoms XI PK" : selected.profileID == "san9pk" ? "Romance of the Three Kingdoms IX PK" : selected.profileID == "mm7" ? "Might and Magic VII: For Blood and Honor" : selected.profileID == "rich4" ? "Richman 4" : selected.profile.platform.rawValue)).font(.system(size: 11, weight: .medium)).foregroundStyle(label.opacity(0.5))
                             }
                             HStack(spacing: 7) { ForEach(visibleIndicators, id: \.self) { index in Capsule().fill(index == focus ? mint : label.opacity(0.18)).frame(width: index == focus ? 18 : 5, height: 4) } }.accessibilityHidden(true)
                         }.frame(maxWidth:240).lineLimit(1).minimumScaleFactor(0.7)
@@ -2380,6 +2536,7 @@ struct GameJoystick: View {
             .animation(reduceMotion ? nil : .easeOut(duration:0.18),value:touching)
             .contentShape(Circle())
             .gesture(DragGesture(minimumDistance:0).onChanged { value in
+                if !touching && theme.highlight != nil {KeyFeedback.tap()}
                 touching = true
                 let radius=diameter*0.26,x=value.location.x-diameter/2,y=value.location.y-diameter/2
                 let length=max(1,sqrt(x*x+y*y)),factor=min(1,radius/length)
@@ -2679,19 +2836,23 @@ private struct NukeBoyBootScreen: View {
     }
 }
 
+@MainActor private enum KeyFeedback {
+    static let generator=UIImpactFeedbackGenerator(style:.soft)
+    static func tap() {
+        guard !ProcessInfo.processInfo.arguments.contains("--quiet-test"),
+              UserDefaults.standard.object(forKey:"keyHaptics") as? Bool ?? true else {return}
+        generator.impactOccurred(intensity:0.35)
+        generator.prepare()
+    }
+}
+
 @MainActor private final class NukeBoySounds {
     static let shared = NukeBoySounds()
     private var players: [String:AVAudioPlayer] = [:]
     private var lastTurn = -Double.infinity
-    private var keyPlayers:[AVAudioPlayer]=[]
-    private var keyVoice=0
     private init() {
         // Shared defaults for startup, cover switching and docking sounds.
         UserDefaults.standard.register(defaults:["interfaceSoundsEnabled":true,"interfaceSoundVolume":1.0])
-        if let url=Bundle.main.url(forResource:"interface-key",withExtension:"wav",subdirectory:"Web/audio") {
-            keyPlayers=(0..<4).compactMap {_ in try? AVAudioPlayer(contentsOf:url)}
-            keyPlayers.forEach {$0.prepareToPlay()}
-        }
         for name in ["startup","turn","settle"] {
             if let url=Bundle.main.url(forResource:"interface-"+name,withExtension:"wav",subdirectory:"Web/audio"),let player=try? AVAudioPlayer(contentsOf:url) {
                 player.volume = name == "startup" ? 0.85 : name == "turn" ? 0.40 : 0.48
@@ -2706,18 +2867,14 @@ private struct NukeBoyBootScreen: View {
         let quiet = ProcessInfo.processInfo.arguments.contains("--quiet-test")
         #endif
         guard !quiet,UserDefaults.standard.object(forKey:"interfaceSoundsEnabled") == nil || UserDefaults.standard.bool(forKey:"interfaceSoundsEnabled") else {return}
-        let player:AVAudioPlayer
-        if name == "key" {
-            guard !keyPlayers.isEmpty else {return}
-            player=keyPlayers[keyVoice];keyVoice=(keyVoice+1)%keyPlayers.count
-        } else {guard let value=players[name] else {return};player=value}
+        guard let player=players[name] else {return}
         let now=ProcessInfo.processInfo.systemUptime
         if name == "turn" {guard now-lastTurn>=0.085 else {return};lastTurn=now}
         let session=AVAudioSession.sharedInstance()
         if session.category != .ambient {try? session.setCategory(.ambient,options:.mixWithOthers)}
         try? session.setActive(true)
         let volume=UserDefaults.standard.object(forKey:"interfaceSoundVolume") == nil ? 1 : UserDefaults.standard.double(forKey:"interfaceSoundVolume")
-        player.volume=Float(max(0,min(1,volume)))*(name == "key" ? 0.55 : name == "startup" ? 0.85 : name == "turn" ? 0.40 : 0.48)
+        player.volume=Float(max(0,min(1,volume)))*(name == "startup" ? 0.85 : name == "turn" ? 0.40 : 0.48)
         player.currentTime=0;player.play()
     }
 }
@@ -2771,6 +2928,7 @@ private struct SatinControlStyle:ButtonStyle {
 }
 
 private struct NukeSettingsView:View {
+    @AppStorage("keyHaptics") private var keyHaptics=true
     @AppStorage("san11VideoMode") private var san11VideoMode="auto"
     @State private var guideTopic="start"
     @AppStorage("powerMode") private var powerMode="auto"
@@ -2780,6 +2938,7 @@ private struct NukeSettingsView:View {
         get {prefs.deck.wrappedValue}
         nonmutating set {prefs.deck.wrappedValue=newValue}
     }
+    @AppStorage("portraitScreenFillV1") private var portraitScreenFill=true
     @AppStorage("handheldScreenFill") private var handheldScreenFill=true
     @AppStorage("dividerAdjustmentEnabled",store:.standard) private var dividerAdjustmentEnabled=false
     @AppStorage("manualPortraitHeight",store:.standard) private var manualPortraitHeight=true
@@ -2956,7 +3115,7 @@ private struct NukeSettingsView:View {
                 row("画面比例") {
                     Picker("画面比例",selection:prefs.aspect) {Text("原始").tag("original");Text("16:9").tag("wide");Text("16:10").tag("classicWide");Text("21:9").tag("ultrawide");Text("铺满").tag("screen");Text("裁切").tag("crop")}.pickerStyle(.menu).disabled(prefs.handheld.wrappedValue)
                 };line
-                row("掌机屏幕铺满") {Toggle("掌机屏幕铺满",isOn:$handheldScreenFill).labelsHidden().disabled(!prefs.handheld.wrappedValue)};line
+                row(settingsPortrait ? "竖屏铺满上屏":"横屏掌机铺满") {Toggle("铺满",isOn:settingsPortrait ? $portraitScreenFill:$handheldScreenFill).labelsHidden().disabled(!settingsPortrait && !prefs.handheld.wrappedValue)};line
                 row("输出分辨率") {Picker("输出分辨率",selection:prefs.resolution) {Text("\(model.game?.profile.width ?? 640) × \(model.game?.profile.height ?? 480) · 原生").tag("native");Text("960 × 720").tag("960x720");Text("1280 × 960").tag("1280x960");Text("随设备").tag("device")}.pickerStyle(.menu)};line
                 row("显示方式") {displayModePicker}
             }
@@ -2994,10 +3153,10 @@ private struct NukeSettingsView:View {
             TabView {
                 ScrollView {group("掌机面板") {
                     row("调整分界线") {Toggle("调整分界线",isOn:$dividerAdjustmentEnabled).labelsHidden().accessibilityIdentifier("dividerAdjustmentEnabled")};line
-                    row("控制面板") {Picker("控制面板",selection:Binding(get:{controlDeckMode},set:{controlDeckMode=$0;prefs.handheld.wrappedValue=true})) {Text("手柄").tag("gamepad");Text("NUKE DESK · 仅竖屏").tag("keyboard").disabled(!settingsPortrait)}.pickerStyle(.menu)};line
+                    row("控制面板") {Picker("控制面板",selection:Binding(get:{controlDeckMode},set:{controlDeckMode=$0;prefs.handheld.wrappedValue=true})) {Text("手柄").tag("gamepad");Text(model.game?.profile.platform == .pc ? "NUKE DESK · 仅竖屏":"游戏键盘 · 仅竖屏").tag("keyboard").disabled(!settingsPortrait)}.pickerStyle(.menu)};line
                     row("掌机布局") {Picker("掌机布局",selection:prefs.arrangement) {Text("自动").tag("auto");Text("左右握持").tag("sides");Text("上下屏").tag("stacked")}.pickerStyle(.menu)};line
-                    if model.game?.profile.fc == true || model.game?.profile.arcade == true {
-                    row(model.game?.profile.arcade == true ? "街机手柄皮肤":"FC 手柄皮肤") {Picker("FC 手柄皮肤",selection:Binding(get:{FCSkin(rawValue:prefs.panel.wrappedValue) ?? .classic},set:{prefs.panel.wrappedValue=$0.rawValue})) {ForEach(FCSkin.allCases,id:\.self) {skin in Text(skin.name).tag(skin)}}.pickerStyle(.menu)}
+                    if model.game?.profile.gba == true || model.game?.profile.fc == true || model.game?.profile.arcade == true {
+                    row("按键面板皮肤") {Picker("掌机手柄皮肤",selection:Binding(get:{FCSkin(rawValue:prefs.panel.wrappedValue) ?? .classic},set:{prefs.panel.wrappedValue=$0.rawValue})) {ForEach(FCSkin.allCases,id:\.self) {skin in Text(skin.name).tag(skin)}}.pickerStyle(.menu)}
                 } else {row("面板材质") {Picker("面板材质",selection:prefs.panel) {Text("石墨黑").tag("graphite");Text("暖瓷白").tag("ivory")}.pickerStyle(.menu)}}
                 }}.scrollBounceBehavior(.basedOnSize).padding(.bottom,24)
                 ScrollView {group("摇杆") {
@@ -3014,6 +3173,7 @@ private struct NukeSettingsView:View {
                 ScrollView {group("触摸与自定义") {
                     row("鼠标按键模块") {Toggle("鼠标按键模块",isOn:prefs.mouseModule).labelsHidden()};line
                     row("触摸光效") {Toggle("触摸光效",isOn:prefs.lighting).labelsHidden()};line
+                row("按键轻震") {Toggle("按键轻震",isOn:$keyHaptics).labelsHidden().accessibilityIdentifier("keyHaptics")};line
                     row("自定义位置") {Toggle("自定义位置",isOn:prefs.custom).labelsHidden()}
                     Button("编辑按键位置",action:editControls).buttonStyle(SatinControlStyle(light:light)).disabled(!model.running || !prefs.handheld.wrappedValue).padding(.horizontal,12).padding(.bottom,12)
                 }}.scrollBounceBehavior(.basedOnSize).padding(.bottom,24)
@@ -3143,7 +3303,7 @@ private struct NukeSettingsView:View {
                 row("画面比例") {
                     Picker("画面比例",selection:prefs.aspect) {Text("原始").tag("original");Text("16:9").tag("wide");Text("16:10").tag("classicWide");Text("21:9").tag("ultrawide");Text("铺满").tag("screen");Text("裁切").tag("crop")}.pickerStyle(.menu).disabled(prefs.handheld.wrappedValue)
                 };line
-                row("掌机屏幕铺满") {Toggle("掌机屏幕铺满",isOn:$handheldScreenFill).labelsHidden().disabled(!prefs.handheld.wrappedValue)};line
+                row(settingsPortrait ? "竖屏铺满上屏":"横屏掌机铺满") {Toggle("铺满",isOn:settingsPortrait ? $portraitScreenFill:$handheldScreenFill).labelsHidden().disabled(!settingsPortrait && !prefs.handheld.wrappedValue)};line
                 row("输出分辨率") {Picker("输出分辨率",selection:prefs.resolution) {Text("\(model.game?.profile.width ?? 640) × \(model.game?.profile.height ?? 480) · 原生").tag("native");Text("960 × 720").tag("960x720");Text("1280 × 960").tag("1280x960");Text("随设备").tag("device")}.pickerStyle(.menu)};line
                 row("显示方式") {displayModePicker}
             }
@@ -3183,14 +3343,14 @@ private struct NukeSettingsView:View {
         (narrowLayout ? AnyLayout(VStackLayout(alignment:.leading,spacing:12)) : AnyLayout(HStackLayout(alignment:.top,spacing:14))) {
             group("摇杆与面板") {
                 row("调整分界线") {Toggle("调整分界线",isOn:$dividerAdjustmentEnabled).labelsHidden().accessibilityIdentifier("dividerAdjustmentEnabled")};line
-                row("控制面板") {Picker("控制面板",selection:Binding(get:{controlDeckMode},set:{controlDeckMode=$0;prefs.handheld.wrappedValue=true})) {Text("手柄").tag("gamepad");Text("NUKE DESK · 仅竖屏").tag("keyboard").disabled(!settingsPortrait)}.pickerStyle(.menu)};line
+                row("控制面板") {Picker("控制面板",selection:Binding(get:{controlDeckMode},set:{controlDeckMode=$0;prefs.handheld.wrappedValue=true})) {Text("手柄").tag("gamepad");Text(model.game?.profile.platform == .pc ? "NUKE DESK · 仅竖屏":"游戏键盘 · 仅竖屏").tag("keyboard").disabled(!settingsPortrait)}.pickerStyle(.menu)};line
                     row("掌机布局") {Picker("掌机布局",selection:prefs.arrangement) {Text("自动").tag("auto");Text("左右握持").tag("sides");Text("上下屏").tag("stacked")}.pickerStyle(.menu)};line
                 row("摇杆用途") {Picker("摇杆用途",selection:prefs.joystick) {Text("光标").tag("cursor");Text("视角").tag("camera")}.pickerStyle(.menu)};line
                 row("光标速度") {Text(String(format:"%.1f×",prefs.cursorSpeed.wrappedValue)).monospacedDigit()}
                 Slider(value:prefs.cursorSpeed,in:0.5...2,step:0.1).disabled(prefs.joystick.wrappedValue != "cursor").padding(.horizontal,15).padding(.bottom,12)
                 line
-                if model.game?.profile.fc == true || model.game?.profile.arcade == true {
-                    row(model.game?.profile.arcade == true ? "街机手柄皮肤":"FC 手柄皮肤") {Picker("FC 手柄皮肤",selection:Binding(get:{FCSkin(rawValue:prefs.panel.wrappedValue) ?? .classic},set:{prefs.panel.wrappedValue=$0.rawValue})) {ForEach(FCSkin.allCases,id:\.self) {skin in Text(skin.name).tag(skin)}}.pickerStyle(.menu)}
+                if model.game?.profile.gba == true || model.game?.profile.fc == true || model.game?.profile.arcade == true {
+                    row("按键面板皮肤") {Picker("掌机手柄皮肤",selection:Binding(get:{FCSkin(rawValue:prefs.panel.wrappedValue) ?? .classic},set:{prefs.panel.wrappedValue=$0.rawValue})) {ForEach(FCSkin.allCases,id:\.self) {skin in Text(skin.name).tag(skin)}}.pickerStyle(.menu)}
                 } else {row("面板材质") {Picker("面板材质",selection:prefs.panel) {Text("石墨黑").tag("graphite");Text("暖瓷白").tag("ivory")}.pickerStyle(.menu)}}
             }.frame(maxWidth:.infinity)
             group("按键与触摸") {
@@ -3198,6 +3358,7 @@ private struct NukeSettingsView:View {
                 row("按键排列") {Picker("按键排列",selection:prefs.layout) {Text("斜列").tag("slanted");Text("菱形").tag("diamond");Text("两列").tag("grid");Text("纵向").tag("column")}.pickerStyle(.menu)};line
                 row("鼠标按键模块") {Toggle("鼠标按键模块",isOn:prefs.mouseModule).labelsHidden()};line
                 row("触摸光效") {Toggle("触摸光效",isOn:prefs.lighting).labelsHidden()};line
+                row("按键轻震") {Toggle("按键轻震",isOn:$keyHaptics).labelsHidden().accessibilityIdentifier("keyHaptics")};line
                 row("触摸板左右键") {Toggle("显示触摸板左右键",isOn:$showTrackpadButtons).labelsHidden().accessibilityIdentifier("showTrackpadButtons")};line
                     row("按键中文标注") {Toggle("按键中文标注",isOn:$showChineseButtonLabels).labelsHidden().accessibilityIdentifier("showChineseButtonLabels")};line
                 row("自定义位置") {Toggle("自定义位置",isOn:prefs.custom).labelsHidden()}
@@ -3250,9 +3411,9 @@ private struct NukeSettingsView:View {
     private func resetPage() {
         switch category {
         case .appearance:homePresentation="posters";theme="light";reducedMotion=false;reflection=true
-        case .display:san11VideoMode="auto";powerMode="auto";handheldScreenFill=true;prefs.aspect.wrappedValue="original";prefs.resolution.wrappedValue="native";prefs.handheld.wrappedValue=true;prefs.performance.wrappedValue=false
+        case .display:san11VideoMode="auto";powerMode="auto";portraitScreenFill=true;handheldScreenFill=true;prefs.aspect.wrappedValue="original";prefs.resolution.wrappedValue="native";prefs.handheld.wrappedValue=true;prefs.performance.wrappedValue=false
         case .audio:prefs.volume.wrappedValue=1;prefs.muted.wrappedValue=false;sounds=true;interfaceVolume=1
-        case .controls:prefs.joystick.wrappedValue="cursor";prefs.cursorSpeed.wrappedValue=1;prefs.confirm.wrappedValue="click";prefs.layout.wrappedValue="slanted";prefs.panel.wrappedValue="graphite";prefs.lighting.wrappedValue=true;prefs.custom.wrappedValue=false;prefs.mouseModule.wrappedValue=false;prefs.arrangement.wrappedValue="auto"
+        case .controls:prefs.joystick.wrappedValue="cursor";prefs.cursorSpeed.wrappedValue=1;prefs.confirm.wrappedValue="click";prefs.layout.wrappedValue="slanted";prefs.panel.wrappedValue="graphite";prefs.lighting.wrappedValue=true;keyHaptics=true;prefs.custom.wrappedValue=false;prefs.mouseModule.wrappedValue=false;prefs.arrangement.wrappedValue="auto"
         default:break
         }
     }
@@ -3297,18 +3458,25 @@ private struct NukeLegalView:View {
     private let files=["Privacy-Policy.txt","Usage-and-Rights.txt","Third-Party-Notices.txt","Runtime-Licenses.txt","Launcher-GPL-2.0.txt","FBNeo-Linking-Exception.txt","Arcade-Dependencies.txt","Fonts.txt","Emscripten-LICENSE.txt","MoltenVK-Apache-2.0.txt","JSNES-Apache-2.0.txt","Chips.txt","FBNeo.txt","Godot-LICENSE.txt","Godot-COPYRIGHT.txt","GStreamer-LGPL-2.1.txt","libmpeg2-GPL-2.0.txt","Boxedwine-GPL-2.0.txt","Wine-LGPL-2.1.txt","FFmpeg-LGPL-2.1.txt","BrowserFS-LICENSE.txt","JSZip-LICENSE.txt","Noto-OFL.txt","GeneralUser-GS-LICENSE.txt","glibc-copyright.txt"]
     var body:some View {
         NavigationStack {
-            List(files,id:\.self) {file in
-                NavigationLink(file.replacingOccurrences(of:".txt",with:"")) {
-                    ScrollView {
-                        Text(contents(file)).font(.system(size:12,design:.monospaced)).textSelection(.enabled).frame(maxWidth:.infinity,alignment:.leading).padding(20)
-                    }.navigationTitle(file)
+            List {
+                if let source=Bundle.main.url(forResource:"FBNeo-source",withExtension:"zip",subdirectory:"Web/legal") {
+                    ShareLink(item:source) {Label("导出 FBNeo 街机核心源码",systemImage:"square.and.arrow.up")}
+                }
+                ForEach(files,id:\.self) {file in
+                    NavigationLink(file.replacingOccurrences(of:".txt",with:"")) {
+                        ScrollView {
+                            Text(contents(file)).font(.system(size:12,design:.monospaced)).textSelection(.enabled).frame(maxWidth:.infinity,alignment:.leading).padding(20)
+                        }.navigationTitle(file)
+                    }
                 }
             }.navigationTitle("隐私与开源声明").toolbar {ToolbarItem(placement:.topBarTrailing) {Button("完成") {dismiss()}}}
         }
     }
     private func contents(_ file:String)->String {
-        guard let url=Bundle.main.url(forResource:file,withExtension:nil,subdirectory:"Web/legal"),let text=try? String(contentsOf:url,encoding:.utf8) else {return "许可文本不可用"}
-        return text
+        guard let url=Bundle.main.url(forResource:file,withExtension:nil,subdirectory:"Web/legal"),let data=try? Data(contentsOf:url) else {return "许可文本不可用"}
+        if let text=String(data:data,encoding:.utf8) {return text}
+        if file=="FBNeo.txt",let text=String(data:data,encoding:.isoLatin1) {return text}
+        return "许可文本不可用"
     }
 }
 
@@ -3356,6 +3524,101 @@ private struct KeyboardAmbientGlow:View {
                 .shadow(color:color.opacity(strength*1.5),radius:8)
                 .padding(-4)
         }.allowsHitTesting(false).accessibilityHidden(true)
+    }
+}
+
+// Game keyboards use the same key codes as the desktop deck.
+private struct ConsoleKey:Identifiable {
+    let id:String
+    let name:String
+    let code:Int
+    init(_ id:String,_ name:String,_ code:Int){self.id=id;self.name=name;self.code=code}
+    static func actions(_ profile:String)->[ConsoleKey] {
+        switch profile {
+        case "pacman": return []
+        case "mslug","dynwar":return [ConsoleKey("A","z",90),ConsoleKey("B","x",88),ConsoleKey("C","c",67)]
+        default:return [ConsoleKey("B","x",88),ConsoleKey("A","z",90)]
+        }
+    }
+    static func system(_ profile:String)->[ConsoleKey] {
+        if profile=="gba" || profile=="fc" {return [ConsoleKey("Select","Shift",16),ConsoleKey("Start","Enter",13)]}
+        return [ConsoleKey("投币","5",53),ConsoleKey("开始","1",49)]
+    }
+    static let shoulders=[ConsoleKey("L","a",65),ConsoleKey("R","s",83)]
+    static let arrows=[ConsoleKey("←","ArrowLeft",37),ConsoleKey("↑","ArrowUp",38),ConsoleKey("↓","ArrowDown",40),ConsoleKey("→","ArrowRight",39)]
+}
+private struct ConsoleKeyboard:View {
+    let profile:String
+    let key:(String,Int,Bool)->Void
+    @Environment(\.scenePhase) private var phase
+    @AppStorage("controlLighting") private var lighting=true
+    @State private var held=Set<Int>()
+    private var actions:[ConsoleKey] {ConsoleKey.actions(profile)}
+    private var system:[ConsoleKey] {ConsoleKey.system(profile)}
+    let skin:FCSkin
+    private var accent:Color {skin == .polar || skin == .split ? Color.white:skin.accent}
+    private func send(_ item:ConsoleKey,_ down:Bool) {
+        guard held.contains(item.code) != down else {return}
+        if down {held.insert(item.code);KeyFeedback.tap()} else {held.remove(item.code)}
+        key(item.name,item.code,down)
+    }
+    private func release() {
+        for item in ConsoleKey.arrows+ConsoleKey.shoulders+actions+system {send(item,false)}
+    }
+    private func cap(_ item:ConsoleKey,_ w:CGFloat,_ h:CGFloat,small:Bool=false)->some View {
+        let pressed=held.contains(item.code)
+        return DeckCap(skin:skin,label:item.id,w:w,h:h,pressed:pressed,lighting:lighting)
+            .background(Color.clear).contentShape(Rectangle())
+            .gesture(DragGesture(minimumDistance:0).onChanged {_ in send(item,true)}.onEnded {_ in send(item,false)})
+            .accessibilityLabel(item.id).accessibilityIdentifier("virtualKey_"+item.id)
+    }
+    var body:some View {
+        GeometryReader {g in
+            let w=g.size.width,h=g.size.height
+            let rowLimit=(h*0.363-max(37,min(52,h*0.125))/2-10)/1.61
+            let side=max(18,min(86,w*0.139,h*0.174,rowLimit))
+            let spacing=side+max(5,side*0.105)
+            let center=actions.isEmpty ? w*0.5:w*0.25
+            let y=h*(profile=="gba" ? 0.478:0.44)
+            let aux=max(37,min(52,h*0.125))
+            ZStack {
+                FCShell(skin:skin)
+                if !actions.isEmpty {
+                    let plate=side*3.21
+                    Circle().fill(.black.opacity(0.12))
+                        .overlay(Circle().strokeBorder(.white.opacity(0.16)))
+                        .frame(width:plate,height:plate).position(x:center,y:y)
+                    if skin == .classic && actions.count==2 {
+                        Capsule().fill(skin.accent).frame(width:spacing+side*1.36,height:side*1.28)
+                            .rotationEffect(.radians(-atan2(side*0.5,spacing))).position(x:w*0.75,y:y)
+                    }
+                }
+                Text("Nuke Boy")
+                    .font(.system(size:min(16,w*0.034),weight:.bold,design:.rounded)).tracking(1.2)
+                    .foregroundStyle(accent)
+                    .padding(.horizontal,9).padding(.vertical,3)
+                    .shadow(color:skin == .split ? .black.opacity(0.35):.clear,radius:1,y:1)
+                    .position(x:w/2,y:h*0.1)
+                ForEach(ConsoleKey.arrows) {a in
+                    cap(a,side,side).position(x:center+(a.code==37 ? -spacing:a.code==39 ? spacing:0),
+                                             y:y+(a.code==38 ? -spacing:a.code==40 ? spacing:0))
+                }
+                if profile=="gba" {
+                    cap(ConsoleKey.shoulders[0],side*1.65,aux).position(x:w*0.2,y:h*0.115)
+                    cap(ConsoleKey.shoulders[1],side*1.65,aux).position(x:w*0.8,y:h*0.115)
+                }
+                ForEach(actions.indices,id:\.self) {i in
+                    let three=actions.count==3
+                    let x=w*0.75 + (CGFloat(i)-(three ? 1:0.5))*spacing
+                    let offset:CGFloat=three ? (i==1 ? -0.26:0.15):(i==0 ? 0.25:-0.25)
+                    cap(actions[i],side,side).position(x:x,y:y+offset*side)
+                }
+                ForEach(0..<2,id:\.self) {i in
+                    cap(system[i],min(130,w*0.24),aux,small:true)
+                        .position(x:w*(i==0 ? 0.34:0.66),y:h*0.846)
+                }
+            }
+        }.onDisappear(perform:release).onChange(of:phase){_,v in if v != .active {release()}}
     }
 }
 
@@ -3423,7 +3686,7 @@ private struct LaptopKeyboardDeck:View {
                                     .gesture(DragGesture(minimumDistance:0).onChanged {_ in
                                         guard !pressed.contains(label) else {return}
                                         pressed.insert(label)
-                                        NukeBoySounds.shared.play("key")
+                                        KeyFeedback.tap()
                                         let k=mapping(label)
                                         if ["Shift","Ctrl","Alt"].contains(label) {
                                             if modifiers.contains(label) {modifiers.remove(label);key(k.0,k.1,false)}
@@ -4370,7 +4633,8 @@ private struct NukeGuideTopic:Identifiable {
         .init(id:"package",title:"准备 ZIP",icon:"shippingbox",sections:[
             ("压缩完整的安装目录","先在电脑上合法安装并确认游戏文件齐全，再把整个游戏文件夹压缩成一个 ZIP。保留原目录、数据、动画、音乐、字体及游戏需要的其他文件；不要只放 EXE、快捷方式或安装程序。"),
             ("一个 ZIP，只放一款游戏","主程序可在 ZIP 根目录或子文件夹内，程序会按文件名识别。不要把多个游戏或两套主程序放进同一个 ZIP，也不要把另一个 ZIP、RAR、7z、ISO 当作游戏目录放进去。"),
-            ("街机 ROM",GameProfile.extraBoards.isEmpty ? "支持美版 pacman.zip 完整十芯片包。投币后按开始，使用方向键移动。" : "导入完整母版 ZIP：mslug、dino、dynwar、wof 或美版 pacman。合金弹头另需先导入 neogeo.zip（含 sp-s3.sp1、sm1.sm1、sfix.sfix）。按投币，再按开始。键盘用 5、1、方向键和 Z/X/C。每15秒与退出时自动存档。"),
+            ("街机 ROM",GameProfile.extraBoards.isEmpty ? "支持美版 pacman.zip 完整十芯片包。投币后按开始，使用方向键移动。" : "导入完整母版 ZIP：mslug、dino、dynwar、wof（亚洲版 wofa 需同时导入 wof）或美版 pacman。合金弹头另需先导入 neogeo.zip（含 sp-s3.sp1、sm1.sm1、sfix.sfix）。按投币，再按开始。键盘用 5、1、方向键和 Z/X/C。每15秒与退出时自动存档。"),
+            ("GBA 卡带","将自备的 16 KiB 原机 BIOS 或 GBA.js 的 resources/bios.bin 压缩为 gba_bios.zip，在游戏管理中导入一次。再导入 .gba 或只含一款游戏的 ZIP，最大 32 MiB。手柄支持方向、A/B、L/R、Start 和 Select。请在游戏内存档并正常退出，暂不支持即时存档。"),
             ("FC / NES 卡带","可以直接导入 .nes，或只含一份 .nes 的 ZIP。首版支持普通 iNES、NTSC 时序和已支持的 Mapper；最大16 MiB。暂不支持 NES 2.0、PAL、FDS、UNIF、密码包或多 ROM 合集。不提供 ROM 或 BIOS。"),
             ("压缩格式","使用不加密、不分卷的普通 ZIP，采用「存储」或 Deflate 压缩，文件名优先用 UTF-8。当前不支持 ZIP64、密码包、分卷 ZIP、RAR 或 7z。不要仅修改扩展名把其他格式伪装成 ZIP。"),
             ("大小与空间","单个文件和生成的优化包须低于 4 GiB；过大包或文件过多可能超过普通 ZIP 的限制。导入会复制文件，并可能展开优化资源、转换音乐，请预留明显多于原包大小的空闲空间；空间不足时先清理无关文件。"),
@@ -4381,7 +4645,7 @@ private struct NukeGuideTopic:Identifiable {
             ("识别成功不等于所有版本保证可玩","当前只为列出的游戏建立了适配配置。程序检测主程序，并不自动证明整个资源包完整或所有关卡已测试。缺资源、依赖联网启动或发行平台验证的版本可能无法运行。请使用自己的完整游戏文件，不要下载不明修改包。")]),
         .init(id:"import",title:"一步步导入",icon:"square.and.arrow.down",sections:[
             ("1 · 将 ZIP 放到手机","通过你习惯的文件传输方式，把 ZIP 存入 iPhone「文件」App。若位于云盘，先下载到本机，确认能读取完整文件。"),
-            ("2 · 选择导入游戏","在 NUKE BOY 打开「设置 → 游戏管理 → 导入游戏」，在文件选择器中选中 ZIP；FC 卡带也可以直接选择 .nes 文件。可一次选择多个包，但每个包应只含一款游戏。游戏运行时请先保存并退出，再管理文件。"),
+            ("2 · 选择导入游戏","在 NUKE BOY 打开「设置 → 游戏管理 → 导入游戏」，在文件选择器中选中 ZIP；FC 和 GBA 卡带可直接选择 .nes 和 .gba 文件。可直接选择文件夹或一次选择多个包，但每个包应只含一款游戏。游戏运行时请先保存并退出，再管理文件。"),
             ("3 · 等待资源准备完成","导入会识别主程序、复制 ZIP，部分游戏还会优化资源或准备背景音乐。首次处理大包会比以后启动慢。保持程序在前台，等待进度完成，不要连续重复导入。"),
             ("4 · 检查并启动","游戏管理中应出现文件夹式游戏条目、名称和大小；首页出现对应海报或程序坞图标。点击即可启动。同一份已导入 ZIP 会被识别为已有资源，不必反复导入。"),
             ("如果提示无法识别","核对「支持哪些游戏」中的 EXE 名字及版本；在电脑上解压检查它确实在 ZIP 内。不要重命名其他游戏的 EXE，也不要把安装器当成本体。")]),

@@ -568,5 +568,15 @@
     "url": "https://archive.debian.org/debian/pool/main/g/glibc/glibc_2.19-18+deb8u10.debian.tar.xz",
     "sha256": "b5110a37901189fc092748592b117fb10684b9c92a876ea64d4030ffa00d01c1",
     "bytes": 1059340
+  },
+  "14.x/x86/tcz/src/zstd/zstd-1.5.5.tar.gz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/14.x/x86/tcz/src/zstd/zstd-1.5.5.tar.gz",
+    "sha256": "9c4396cc829cfae319a6e2615202e82aad41372073482fce286fac78646d3ee4",
+    "bytes": 2368543
+  },
+  "15.x/x86/release/src/toolchain/xz-5.4.5.tar.xz": {
+    "url": "https://distro.ibiblio.org/tinycorelinux/15.x/x86/release/src/toolchain/xz-5.4.5.tar.xz",
+    "sha256": "da9dec6c12cf2ecf269c31ab65b5de18e8e52b96f35d5bcd08c12b43e6878803",
+    "bytes": 1680520
   }
 }

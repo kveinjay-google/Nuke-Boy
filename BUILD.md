@@ -13,6 +13,7 @@ The original libretro/FBNeo master tarball has Git archive ID 0f5d20dc8d202b508f
     curl -fL "https://codeload.github.com/libretro/FBNeo/tar.gz/$rev" -o fb.tgz
     test "$(gzip -dc fb.tgz | git get-tar-commit-id)" = "$rev" || exit 1
     bash build-core.sh iphoneos
+    python3 pack-source.py . ../NukeBoyRelease/FJTX4Launcher/Web/legal/FBNeo-source.zip
     diff -u reference/src/burner/libretro/Makefile.nuke iphoneos/src/burner/libretro/Makefile.nuke
     diff -u reference/src/dep/generated/driverlist.h iphoneos/src/dep/generated/driverlist.h
     cd ..
